@@ -3,6 +3,7 @@ __pycache__/
 /artifacts/cache/
 /artifacts/model/
 /artifacts/corpus/
+/artifacts/checks/
 /.env
 /.env.*
 *.vhdx

@@ -7,6 +7,7 @@
 !requirements/bentoml.txt
 !scripts/
 !scripts/smoke.py
+!scripts/check_configurations.py
 !services/
 !services/Dockerfile
 !services/fastapi/

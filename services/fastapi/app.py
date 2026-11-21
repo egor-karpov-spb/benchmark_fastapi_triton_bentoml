@@ -27,6 +27,11 @@ def readiness():
 @app.post("/infer")
 def infer(payload: InferenceRequest, request: Request) -> list[list[float]]:
     try:
-        return request.app.state.model.predict_one(payload.input).tolist()
+        return request.app.state.model.predict(payload.input).tolist()
     except (ValueError, TypeError, OverflowError) as error:
         raise HTTPException(status_code=422, detail=str(error)) from error
+
+
+@app.post("/execution_counts")
+def execution_counts(request: Request) -> dict[int, int]:
+    return request.app.state.model.execution_counts()

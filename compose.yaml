@@ -11,6 +11,29 @@ x-onnx-bind: &onnx-bind
   bind:
     create_host_path: false
 
+x-triton: &triton
+  <<: *service-budget
+  image: nvcr.io/nvidia/tritonserver:25.10-py3@sha256:2bac7e5c76cde2afc8d3ae6de7543c94741c6205595edc86a103166254332103
+  command: ["tritonserver", "--model-repository=/models", "--disable-auto-complete-config", "--allow-grpc=false", "--exit-on-error=true"]
+
+x-triton-model: &triton-model
+  <<: *onnx-bind
+  target: /models/resnet18/1/model.onnx
+
+x-bentoml: &bentoml
+  <<: *service-budget
+  image: serving-benchmark-bentoml
+  build:
+    context: .
+    dockerfile: services/Dockerfile
+    target: server
+    args:
+      SERVICE: bentoml
+  command: ["bentoml", "serve", "services.bentoml.service:InferenceService", "--host", "0.0.0.0", "--port", "8000"]
+  volumes:
+    - <<: *onnx-bind
+      target: /model/resnet18.onnx
+
 services:
   fastapi:
     <<: *service-budget
@@ -26,33 +49,38 @@ services:
         target: /model/resnet18.onnx
 
   triton:
-    <<: *service-budget
-    image: nvcr.io/nvidia/tritonserver:25.10-py3@sha256:2bac7e5c76cde2afc8d3ae6de7543c94741c6205595edc86a103166254332103
-    command: ["tritonserver", "--model-repository=/models", "--disable-auto-complete-config", "--allow-grpc=false", "--exit-on-error=true"]
+    <<: *triton
     volumes:
-      - <<: *onnx-bind
-        target: /models/resnet18/1/model.onnx
-      - type: bind
+      - *triton-model
+      - &triton-config
+        type: bind
         source: ./services/triton/config.pbtxt
         target: /models/resnet18/config.pbtxt
         read_only: true
         bind:
           create_host_path: false
 
+  triton-batch:
+    <<: *triton
+    profiles: ["batching"]
+    volumes:
+      - *triton-model
+      - <<: *triton-config
+        source: ./services/triton/config_batch.pbtxt
+
   bentoml:
-    <<: *service-budget
-    build:
-      context: .
-      dockerfile: services/Dockerfile
-      target: server
-      args:
-        SERVICE: bentoml
-    command: ["bentoml", "serve", "services.bentoml.service:InferenceService", "--host", "0.0.0.0", "--port", "8000"]
+    <<: *bentoml
     environment:
       BENTOML_DO_NOT_TRACK: "true"
-    volumes:
-      - <<: *onnx-bind
-        target: /model/resnet18.onnx
+      BENCH_BENTO_MAX_BATCH_SIZE: "1"
+
+  bentoml-batch:
+    <<: *bentoml
+    profiles: ["batching"]
+    environment:
+      BENTOML_DO_NOT_TRACK: "true"
+      BENCH_BENTO_MAX_BATCH_SIZE: "4"
+      BENCH_BENTO_MAX_LATENCY_MS: "180"
 
   smoke:
     profiles: ["checks"]

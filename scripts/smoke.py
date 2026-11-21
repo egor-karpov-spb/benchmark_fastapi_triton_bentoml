@@ -12,11 +12,14 @@ CORPUS = Path("/corpus")
 TRITON_MODEL = "/v2/models/resnet18"
 
 
-def read_json(url, body=None):
-    if body is None:
+def encode_json(value):
+    return json.dumps(value, allow_nan=False, separators=(",", ":")).encode()
+
+
+def read_json(url, payload=None):
+    if payload is None:
         request = Request(url)
     else:
-        payload = json.dumps(body, allow_nan=False, separators=(",", ":")).encode()
         request = Request(url, payload, {"Content-Type": "application/json"})
     with urlopen(request, timeout=10) as response:
         raw = response.read()
@@ -44,17 +47,25 @@ def load_reference(path, expected_sha):
     return np.load(path, allow_pickle=False)
 
 
-def infer(url, service, tensor):
+def encode_inference(service, tensor):
+    if tensor.shape != (1, 3, 224, 224):
+        raise ValueError("The HTTP client sends exactly one image per request")
     if service != "triton":
-        return np.asarray(read_json(f"{url}/infer", {"input": tensor.tolist()}), dtype=np.float32)
+        return encode_json({"input": tensor.tolist()})
 
-    body = {
+    return encode_json({
         "inputs": [
             {"name": "input", "shape": list(tensor.shape), "datatype": "FP32", "data": tensor.ravel().tolist()}
         ],
         "outputs": [{"name": "logits"}],
-    }
-    response = read_json(f"{url}{TRITON_MODEL}/infer", body)
+    })
+
+
+def infer(url, service, payload):
+    if service != "triton":
+        return np.asarray(read_json(f"{url}/infer", payload), dtype=np.float32)
+
+    response = read_json(f"{url}{TRITON_MODEL}/infer", payload)
     output, = response["outputs"]
     if output["name"] != "logits" or output["datatype"] != "FP32":
         raise ValueError(f"Unexpected Triton output {output['name']} ({output['datatype']})")
@@ -67,6 +78,24 @@ def triton_counts(url):
     return int(record["inference_count"]), int(record["execution_count"])
 
 
+def load_corpus():
+    report = json.loads((CORPUS / "correctness.json").read_text(encoding="utf-8"))
+    if not report["passed"]:
+        raise ValueError("The saved direct ONNX Runtime correctness check failed")
+    tensors = load_reference(CORPUS / "inputs.npy", report["inputs_sha256"])
+    reference = load_reference(CORPUS / "reference_logits.npy", report["logits_sha256"])
+    return report, tensors, reference
+
+
+def compare_logits(actual, expected, report, label):
+    if actual.shape != (1, 1000) or not np.isfinite(actual).all():
+        raise ValueError(f"{label} returned invalid logits with shape {actual.shape}")
+    difference = float(np.max(np.abs(actual - expected)))
+    if not np.allclose(actual, expected, rtol=report["rtol"], atol=report["atol"]):
+        raise ValueError(f"{label} disagrees with the reference (max absolute error {difference})")
+    return difference
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("service", choices=("fastapi", "triton", "bentoml"))
@@ -74,11 +103,7 @@ def main():
     url = f"http://{service}:8000"
     readiness = f"{TRITON_MODEL}/ready" if service == "triton" else "/readyz"
     wait_ready(url + readiness)
-    report = json.loads((CORPUS / "correctness.json").read_text(encoding="utf-8"))
-    if not report["passed"]:
-        raise ValueError("The saved direct ONNX Runtime correctness check failed")
-    tensors = load_reference(CORPUS / "inputs.npy", report["inputs_sha256"])
-    reference = load_reference(CORPUS / "reference_logits.npy", report["logits_sha256"])
+    report, tensors, reference = load_corpus()
 
     config = None
     if service == "triton":
@@ -92,14 +117,8 @@ def main():
 
     discrepancies = []
     for index in (0, 1, 0):
-        expected = reference[index : index + 1]
-        actual = infer(url, service, tensors[index : index + 1])
-        if actual.shape != (1, 1000) or not np.isfinite(actual).all():
-            raise ValueError(f"{service} returned invalid logits with shape {actual.shape}")
-        difference = float(np.max(np.abs(actual - expected)))
-        if not np.allclose(actual, expected, rtol=report["rtol"], atol=report["atol"]):
-            raise ValueError(f"{service} disagrees with the reference (max absolute error {difference})")
-        discrepancies.append(difference)
+        actual = infer(url, service, encode_inference(service, tensors[index : index + 1]))
+        discrepancies.append(compare_logits(actual, reference[index : index + 1], report, service))
 
     result = {
         "service": service,

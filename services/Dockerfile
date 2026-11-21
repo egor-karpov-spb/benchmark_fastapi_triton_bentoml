@@ -4,7 +4,7 @@ WORKDIR /app
 
 FROM base AS smoke
 RUN pip install --no-cache-dir numpy==2.2.6
-COPY scripts/smoke.py scripts/smoke.py
+COPY scripts/smoke.py scripts/check_configurations.py scripts/
 ENTRYPOINT ["python", "scripts/smoke.py"]
 
 FROM base AS server

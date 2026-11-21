@@ -11,6 +11,14 @@ x-onnx-bind: &onnx-bind
   bind:
     create_host_path: false
 
+x-corpus-bind: &corpus-bind
+  type: bind
+  source: ./artifacts/corpus
+  target: /corpus
+  read_only: true
+  bind:
+    create_host_path: false
+
 x-triton: &triton
   <<: *service-budget
   image: nvcr.io/nvidia/tritonserver:25.10-py3@sha256:2bac7e5c76cde2afc8d3ae6de7543c94741c6205595edc86a103166254332103
@@ -91,9 +99,20 @@ services:
     cpus: 2
     mem_limit: 1g
     volumes:
+      - *corpus-bind
+
+  loadgen:
+    profiles: ["measurement"]
+    build:
+      context: .
+      dockerfile: services/Dockerfile
+      target: loadgen
+    cpus: 2
+    mem_limit: 1g
+    volumes:
+      - *corpus-bind
       - type: bind
-        source: ./artifacts/corpus
-        target: /corpus
-        read_only: true
+        source: ./results
+        target: /results
         bind:
           create_host_path: false

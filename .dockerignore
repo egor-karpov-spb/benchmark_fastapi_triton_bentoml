@@ -1,10 +1,16 @@
 **
 !common/
 !common/ort_model.py
+!common/configurations.py
+!common/corpus.py
+!common/http_contract.py
+!benchmark/
+!benchmark/*.py
 !requirements/
 !requirements/serving.txt
 !requirements/fastapi.txt
 !requirements/bentoml.txt
+!requirements/loadgen.txt
 !scripts/
 !scripts/smoke.py
 !scripts/check_configurations.py

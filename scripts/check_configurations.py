@@ -7,24 +7,10 @@ from urllib.error import HTTPError
 
 import numpy as np
 
-from smoke import (
-    TRITON_MODEL,
-    compare_logits,
-    encode_inference,
-    encode_json,
-    infer,
-    load_corpus,
-    read_json,
-    wait_ready,
-)
-
-CONFIGURATIONS = {
-    "fastapi_no_batch": ("fastapi", "fastapi", 1),
-    "triton_no_batch": ("triton", "triton", 1),
-    "bentoml_no_batch": ("bentoml", "bentoml", 1),
-    "triton_batch": ("triton-batch", "triton", 4),
-    "bentoml_batch": ("bentoml-batch", "bentoml", 4),
-}
+from common.configurations import CONFIGURATIONS, TRITON_MODEL
+from common.corpus import load_corpus
+from common.http_contract import encode_inference, encode_json, readiness_path
+from smoke import compare_logits, infer, read_json, wait_ready
 WAVE_SIZES = (1, 2, 3, 2) + (4,) * 14
 
 
@@ -92,7 +78,7 @@ def main():
     configuration = parser.parse_args().configuration
     service, backend, max_batch_size = CONFIGURATIONS[configuration]
     url = f"http://{service}:8000"
-    wait_ready(url + (f"{TRITON_MODEL}/ready" if backend == "triton" else "/readyz"))
+    wait_ready(url + readiness_path(backend))
     triton_config = verify_triton_config(url, max_batch_size) if backend == "triton" else None
     report, tensors, reference = load_corpus()
     if len(tensors) != sum(WAVE_SIZES):

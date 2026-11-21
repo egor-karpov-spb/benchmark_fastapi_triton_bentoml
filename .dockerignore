@@ -1,0 +1,15 @@
+**
+!common/
+!common/ort_model.py
+!requirements/
+!requirements/serving.txt
+!requirements/fastapi.txt
+!requirements/bentoml.txt
+!scripts/
+!scripts/smoke.py
+!services/
+!services/Dockerfile
+!services/fastapi/
+!services/fastapi/app.py
+!services/bentoml/
+!services/bentoml/service.py

@@ -1,0 +1,71 @@
+name: serving-benchmark
+
+x-service-budget: &service-budget
+  cpus: 4
+  mem_limit: 4g
+
+x-onnx-bind: &onnx-bind
+  type: bind
+  source: ./artifacts/model/resnet18.onnx
+  read_only: true
+  bind:
+    create_host_path: false
+
+services:
+  fastapi:
+    <<: *service-budget
+    build:
+      context: .
+      dockerfile: services/Dockerfile
+      target: server
+      args:
+        SERVICE: fastapi
+    command: ["uvicorn", "services.fastapi.app:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1", "--no-access-log"]
+    volumes:
+      - <<: *onnx-bind
+        target: /model/resnet18.onnx
+
+  triton:
+    <<: *service-budget
+    image: nvcr.io/nvidia/tritonserver:25.10-py3@sha256:2bac7e5c76cde2afc8d3ae6de7543c94741c6205595edc86a103166254332103
+    command: ["tritonserver", "--model-repository=/models", "--disable-auto-complete-config", "--allow-grpc=false", "--exit-on-error=true"]
+    volumes:
+      - <<: *onnx-bind
+        target: /models/resnet18/1/model.onnx
+      - type: bind
+        source: ./services/triton/config.pbtxt
+        target: /models/resnet18/config.pbtxt
+        read_only: true
+        bind:
+          create_host_path: false
+
+  bentoml:
+    <<: *service-budget
+    build:
+      context: .
+      dockerfile: services/Dockerfile
+      target: server
+      args:
+        SERVICE: bentoml
+    command: ["bentoml", "serve", "services.bentoml.service:InferenceService", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      BENTOML_DO_NOT_TRACK: "true"
+    volumes:
+      - <<: *onnx-bind
+        target: /model/resnet18.onnx
+
+  smoke:
+    profiles: ["checks"]
+    build:
+      context: .
+      dockerfile: services/Dockerfile
+      target: smoke
+    cpus: 2
+    mem_limit: 1g
+    volumes:
+      - type: bind
+        source: ./artifacts/corpus
+        target: /corpus
+        read_only: true
+        bind:
+          create_host_path: false

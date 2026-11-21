@@ -1,0 +1,3 @@
+-r serving.txt
+annotated-doc==0.0.7
+fastapi==0.163.1

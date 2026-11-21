@@ -1,0 +1,2 @@
+configs/frozen/*.json text eol=lf
+configs/frozen/*.sha256 text eol=lf

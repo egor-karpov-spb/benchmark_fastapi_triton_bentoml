@@ -1,0 +1,1318 @@
+{
+  "experiment": "resnet18-cpu-json-v1",
+  "protocol_version": 1,
+  "created_utc": "2026-11-21T15:40:35.980354+00:00",
+  "source_commit": "dee2ef347d79cfff4526e780fdc1b7eeae628191",
+  "environment": {
+    "recorded_date": "2026-11-21",
+    "host": {
+      "os": "Windows Home",
+      "build": "26300.9974",
+      "architecture": "x64",
+      "cpu": "AMD Ryzen 7 6800H",
+      "logical_cpus": 16,
+      "visible_memory_gib": 15.19
+    },
+    "wsl": {
+      "version": "3.0.5.0",
+      "reported_kernel_version": "6.18.58.1-1",
+      "configured_logical_cpus": 8,
+      "configured_memory_gib": 8
+    },
+    "docker": {
+      "desktop_version": "4.99.0",
+      "desktop_build": 245822,
+      "engine_version": "29.9.3",
+      "engine_platform": "linux/amd64",
+      "compose_version": "v5.7.0",
+      "engine_visible_logical_cpus": 8,
+      "engine_visible_memory_bytes": 8329523200,
+      "hello_world_digest": "sha256:1e4c05b897a751332ce85c7e9449da2d93514ea2dea6dbb0e2753c9e949b2bfa"
+    }
+  },
+  "engine": {
+    "NCPU": 8,
+    "MemTotal": 8329527296,
+    "OSType": "linux",
+    "Architecture": "x86_64",
+    "KernelVersion": "6.18.58.1-microsoft-standard-WSL2",
+    "CgroupVersion": "2",
+    "engine": "29.9.3",
+    "compose": "5.7.0"
+  },
+  "images": {
+    "fastapi": {
+      "name": "serving-benchmark-fastapi",
+      "id": "sha256:718246b0db151fa5d2a3b2e14738e7338ed42347d10aa678a4570a7e2cd818b7",
+      "repo_digests": [
+        "serving-benchmark-fastapi@sha256:718246b0db151fa5d2a3b2e14738e7338ed42347d10aa678a4570a7e2cd818b7"
+      ]
+    },
+    "triton": {
+      "name": "nvcr.io/nvidia/tritonserver:25.10-py3@sha256:2bac7e5c76cde2afc8d3ae6de7543c94741c6205595edc86a103166254332103",
+      "id": "sha256:2bac7e5c76cde2afc8d3ae6de7543c94741c6205595edc86a103166254332103",
+      "repo_digests": [
+        "nvcr.io/nvidia/tritonserver@sha256:2bac7e5c76cde2afc8d3ae6de7543c94741c6205595edc86a103166254332103"
+      ]
+    },
+    "bentoml": {
+      "name": "serving-benchmark-bentoml",
+      "id": "sha256:97ade9133ca621651eb62bdea9b81016c9f46f5990897691c7f00ecade493edb",
+      "repo_digests": [
+        "serving-benchmark-bentoml@sha256:97ade9133ca621651eb62bdea9b81016c9f46f5990897691c7f00ecade493edb"
+      ]
+    },
+    "loadgen": {
+      "name": "serving-benchmark-loadgen",
+      "id": "sha256:f67b7274c71cd509a9242be574701743ecfc5f16553e1e5793149800f8d862be",
+      "repo_digests": [
+        "serving-benchmark-loadgen@sha256:f67b7274c71cd509a9242be574701743ecfc5f16553e1e5793149800f8d862be"
+      ]
+    }
+  },
+  "resources": {
+    "service_cpu": 4,
+    "service_memory_bytes": 4294967296,
+    "client_cpu": 3,
+    "client_memory_bytes": 1073741824
+  },
+  "versions": {
+    "fastapi": "0.163.1",
+    "uvicorn": "0.54.0",
+    "bentoml": "1.4.40",
+    "triton_release": "25.10-py3",
+    "onnxruntime": "1.23.1",
+    "loadgen": {
+      "python": "3.12.12",
+      "numpy": "2.2.6",
+      "httpx": "0.28.1",
+      "httpcore": "1.0.9"
+    }
+  },
+  "model": {
+    "architecture": "resnet18",
+    "opset": 17,
+    "sha256": "97fe9d9e940ce91f1e96b8c2aa1dd64d6b4e7fc8e951e588a785bfb9feaea915",
+    "versions": {
+      "onnx": "1.19.1",
+      "torch": "2.6.0+cpu",
+      "torchvision": "0.21.0+cpu"
+    },
+    "weights": "ResNet18_Weights.IMAGENET1K_V1",
+    "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+    "weights_url": "https://download.pytorch.org/models/resnet18-f37072fd.pth"
+  },
+  "checksums": {
+    "artifacts/model/resnet18.onnx": "97fe9d9e940ce91f1e96b8c2aa1dd64d6b4e7fc8e951e588a785bfb9feaea915",
+    "artifacts/model/resnet18.json": "4a2ac496bd1a8c7b0e90ca9f416010daeb42fec3194bbf409dadee481ffc7823",
+    "artifacts/corpus/inputs.json": "8b2b6d627be523482eebc0f00c1c43ebb9a92c1a294ca8cc1c5f2282f8e4bab9",
+    "artifacts/corpus/inputs.npy": "1e04c02e14a64e89464a07c12695b9ba94d542b44ab10fa799bdc6d286c4e29a",
+    "artifacts/corpus/reference_logits.npy": "2284dc6808a540579cb87412218d198d2be98cfa2d6c4a57cd164dd0fb643890",
+    "artifacts/corpus/correctness.json": "ed4c576e99437ea756566d042c8750a4e711e2a464d7704e5324ba94fd780090",
+    "compose.yaml": "8f7f1ca73d98344a723023a18e7ccff6d8940abefc621703119c0ba5da9803c3",
+    "services/Dockerfile": "2e88ed499e2ab341d60e20140fa8eb4a86bbe03ff9077a788b217c9c07b5be81",
+    "services/triton/config.pbtxt": "9c3e1267f51fd24bb61b732968854bd167e324e3f8326109c18b10e25fc374b6",
+    "services/triton/config_batch.pbtxt": "c533841c0f00c47015f6ac9bff6041a1e21ad28bfa05fd7a130a9ca9ea270b22",
+    "requirements/serving.txt": "a9b28727947a8fa83c5f1cfc9b28ab2bac7af3a0ad2f1e8250182c016a91307c",
+    "requirements/fastapi.txt": "5874a81f89ef282f8e6491effab27aedf39c87b60552a9af2c48b3fa6aa194b4",
+    "requirements/bentoml.txt": "037131c7f39a9f5eed53d6b2da71b74b148adf00ff77709da258bea692deeb81",
+    "requirements/loadgen.txt": "075c413313a118ee26087be655af1ba027482c81c8bcb86a50676e8d5d676015"
+  },
+  "transport": {
+    "protocol": "HTTP/1.1",
+    "encoding": "JSON",
+    "network": "Compose project bridge",
+    "targets": {
+      "fastapi_no_batch": "http://fastapi:8000/infer",
+      "triton_no_batch": "http://triton:8000/v2/models/resnet18/infer",
+      "bentoml_no_batch": "http://bentoml:8000/infer",
+      "triton_batch": "http://triton-batch:8000/v2/models/resnet18/infer",
+      "bentoml_batch": "http://bentoml-batch:8000/infer"
+    },
+    "request": {
+      "dtype": "float32",
+      "shape": [
+        1,
+        3,
+        224,
+        224
+      ],
+      "tensor": "input",
+      "fastapi_bentoml": "named nested array",
+      "triton": "native protocol flat data"
+    },
+    "response": {
+      "dtype": "float32",
+      "shape": [
+        1,
+        1000
+      ],
+      "tensor": "logits",
+      "fastapi_bentoml": "nested array",
+      "triton": "native protocol output envelope"
+    },
+    "request_body_bytes_by_corpus_id": {
+      "fastapi": {
+        "Pasture/Pasture_278.jpg": 3018939,
+        "Highway/Highway_835.jpg": 2985448,
+        "Residential/Residential_1472.jpg": 3044277,
+        "River/River_1070.jpg": 3049088,
+        "Highway/Highway_943.jpg": 3031121,
+        "Industrial/Industrial_307.jpg": 2841498,
+        "AnnualCrop/AnnualCrop_2528.jpg": 3017915,
+        "River/River_2265.jpg": 3008789,
+        "River/River_1274.jpg": 3020198,
+        "Industrial/Industrial_1039.jpg": 2947950,
+        "Residential/Residential_1719.jpg": 3048932,
+        "Residential/Residential_2379.jpg": 3044283,
+        "Industrial/Industrial_311.jpg": 2858678,
+        "AnnualCrop/AnnualCrop_2644.jpg": 2860189,
+        "SeaLake/SeaLake_1923.jpg": 3003601,
+        "Residential/Residential_99.jpg": 3052323,
+        "Pasture/Pasture_694.jpg": 3017995,
+        "Industrial/Industrial_2229.jpg": 2951548,
+        "HerbaceousVegetation/HerbaceousVegetation_2814.jpg": 2985037,
+        "Residential/Residential_2140.jpg": 3037827,
+        "Forest/Forest_2764.jpg": 3024646,
+        "HerbaceousVegetation/HerbaceousVegetation_694.jpg": 2944655,
+        "HerbaceousVegetation/HerbaceousVegetation_1569.jpg": 3030028,
+        "Highway/Highway_1822.jpg": 3020673,
+        "PermanentCrop/PermanentCrop_760.jpg": 3066001,
+        "PermanentCrop/PermanentCrop_592.jpg": 3017761,
+        "Forest/Forest_2894.jpg": 3028942,
+        "HerbaceousVegetation/HerbaceousVegetation_1319.jpg": 3049370,
+        "SeaLake/SeaLake_890.jpg": 3005989,
+        "River/River_695.jpg": 3035372,
+        "Industrial/Industrial_1757.jpg": 2970886,
+        "HerbaceousVegetation/HerbaceousVegetation_172.jpg": 3035132,
+        "Pasture/Pasture_709.jpg": 3022842,
+        "Pasture/Pasture_1951.jpg": 3019033,
+        "SeaLake/SeaLake_2406.jpg": 3002261,
+        "Pasture/Pasture_389.jpg": 3061512,
+        "Forest/Forest_2362.jpg": 3044403,
+        "PermanentCrop/PermanentCrop_345.jpg": 3031406,
+        "PermanentCrop/PermanentCrop_471.jpg": 3063646,
+        "Forest/Forest_2297.jpg": 3005019,
+        "Industrial/Industrial_631.jpg": 3001773,
+        "HerbaceousVegetation/HerbaceousVegetation_1042.jpg": 3042474,
+        "Residential/Residential_1771.jpg": 3053794,
+        "River/River_886.jpg": 3004144,
+        "HerbaceousVegetation/HerbaceousVegetation_1047.jpg": 3029521,
+        "AnnualCrop/AnnualCrop_537.jpg": 3040877,
+        "Industrial/Industrial_2267.jpg": 2994704,
+        "Forest/Forest_1114.jpg": 3016210,
+        "AnnualCrop/AnnualCrop_2341.jpg": 2906988,
+        "HerbaceousVegetation/HerbaceousVegetation_1921.jpg": 2953639,
+        "AnnualCrop/AnnualCrop_2252.jpg": 3017353,
+        "Industrial/Industrial_1736.jpg": 2990400,
+        "Industrial/Industrial_226.jpg": 2968204,
+        "Residential/Residential_1600.jpg": 3042918,
+        "Forest/Forest_1880.jpg": 2989316,
+        "HerbaceousVegetation/HerbaceousVegetation_724.jpg": 3015134,
+        "River/River_1961.jpg": 3009297,
+        "SeaLake/SeaLake_641.jpg": 3009493,
+        "HerbaceousVegetation/HerbaceousVegetation_2010.jpg": 3055945,
+        "PermanentCrop/PermanentCrop_178.jpg": 2987443,
+        "HerbaceousVegetation/HerbaceousVegetation_2193.jpg": 2986410,
+        "Residential/Residential_860.jpg": 3014591,
+        "Highway/Highway_808.jpg": 3030925,
+        "Industrial/Industrial_1720.jpg": 2879375
+      },
+      "triton": {
+        "Pasture/Pasture_278.jpg": 3017684,
+        "Highway/Highway_835.jpg": 2984193,
+        "Residential/Residential_1472.jpg": 3043022,
+        "River/River_1070.jpg": 3047833,
+        "Highway/Highway_943.jpg": 3029866,
+        "Industrial/Industrial_307.jpg": 2840243,
+        "AnnualCrop/AnnualCrop_2528.jpg": 3016660,
+        "River/River_2265.jpg": 3007534,
+        "River/River_1274.jpg": 3018943,
+        "Industrial/Industrial_1039.jpg": 2946695,
+        "Residential/Residential_1719.jpg": 3047677,
+        "Residential/Residential_2379.jpg": 3043028,
+        "Industrial/Industrial_311.jpg": 2857423,
+        "AnnualCrop/AnnualCrop_2644.jpg": 2858934,
+        "SeaLake/SeaLake_1923.jpg": 3002346,
+        "Residential/Residential_99.jpg": 3051068,
+        "Pasture/Pasture_694.jpg": 3016740,
+        "Industrial/Industrial_2229.jpg": 2950293,
+        "HerbaceousVegetation/HerbaceousVegetation_2814.jpg": 2983782,
+        "Residential/Residential_2140.jpg": 3036572,
+        "Forest/Forest_2764.jpg": 3023391,
+        "HerbaceousVegetation/HerbaceousVegetation_694.jpg": 2943400,
+        "HerbaceousVegetation/HerbaceousVegetation_1569.jpg": 3028773,
+        "Highway/Highway_1822.jpg": 3019418,
+        "PermanentCrop/PermanentCrop_760.jpg": 3064746,
+        "PermanentCrop/PermanentCrop_592.jpg": 3016506,
+        "Forest/Forest_2894.jpg": 3027687,
+        "HerbaceousVegetation/HerbaceousVegetation_1319.jpg": 3048115,
+        "SeaLake/SeaLake_890.jpg": 3004734,
+        "River/River_695.jpg": 3034117,
+        "Industrial/Industrial_1757.jpg": 2969631,
+        "HerbaceousVegetation/HerbaceousVegetation_172.jpg": 3033877,
+        "Pasture/Pasture_709.jpg": 3021587,
+        "Pasture/Pasture_1951.jpg": 3017778,
+        "SeaLake/SeaLake_2406.jpg": 3001006,
+        "Pasture/Pasture_389.jpg": 3060257,
+        "Forest/Forest_2362.jpg": 3043148,
+        "PermanentCrop/PermanentCrop_345.jpg": 3030151,
+        "PermanentCrop/PermanentCrop_471.jpg": 3062391,
+        "Forest/Forest_2297.jpg": 3003764,
+        "Industrial/Industrial_631.jpg": 3000518,
+        "HerbaceousVegetation/HerbaceousVegetation_1042.jpg": 3041219,
+        "Residential/Residential_1771.jpg": 3052539,
+        "River/River_886.jpg": 3002889,
+        "HerbaceousVegetation/HerbaceousVegetation_1047.jpg": 3028266,
+        "AnnualCrop/AnnualCrop_537.jpg": 3039622,
+        "Industrial/Industrial_2267.jpg": 2993449,
+        "Forest/Forest_1114.jpg": 3014955,
+        "AnnualCrop/AnnualCrop_2341.jpg": 2905733,
+        "HerbaceousVegetation/HerbaceousVegetation_1921.jpg": 2952384,
+        "AnnualCrop/AnnualCrop_2252.jpg": 3016098,
+        "Industrial/Industrial_1736.jpg": 2989145,
+        "Industrial/Industrial_226.jpg": 2966949,
+        "Residential/Residential_1600.jpg": 3041663,
+        "Forest/Forest_1880.jpg": 2988061,
+        "HerbaceousVegetation/HerbaceousVegetation_724.jpg": 3013879,
+        "River/River_1961.jpg": 3008042,
+        "SeaLake/SeaLake_641.jpg": 3008238,
+        "HerbaceousVegetation/HerbaceousVegetation_2010.jpg": 3054690,
+        "PermanentCrop/PermanentCrop_178.jpg": 2986188,
+        "HerbaceousVegetation/HerbaceousVegetation_2193.jpg": 2985155,
+        "Residential/Residential_860.jpg": 3013336,
+        "Highway/Highway_808.jpg": 3029670,
+        "Industrial/Industrial_1720.jpg": 2878120
+      },
+      "bentoml": {
+        "Pasture/Pasture_278.jpg": 3018939,
+        "Highway/Highway_835.jpg": 2985448,
+        "Residential/Residential_1472.jpg": 3044277,
+        "River/River_1070.jpg": 3049088,
+        "Highway/Highway_943.jpg": 3031121,
+        "Industrial/Industrial_307.jpg": 2841498,
+        "AnnualCrop/AnnualCrop_2528.jpg": 3017915,
+        "River/River_2265.jpg": 3008789,
+        "River/River_1274.jpg": 3020198,
+        "Industrial/Industrial_1039.jpg": 2947950,
+        "Residential/Residential_1719.jpg": 3048932,
+        "Residential/Residential_2379.jpg": 3044283,
+        "Industrial/Industrial_311.jpg": 2858678,
+        "AnnualCrop/AnnualCrop_2644.jpg": 2860189,
+        "SeaLake/SeaLake_1923.jpg": 3003601,
+        "Residential/Residential_99.jpg": 3052323,
+        "Pasture/Pasture_694.jpg": 3017995,
+        "Industrial/Industrial_2229.jpg": 2951548,
+        "HerbaceousVegetation/HerbaceousVegetation_2814.jpg": 2985037,
+        "Residential/Residential_2140.jpg": 3037827,
+        "Forest/Forest_2764.jpg": 3024646,
+        "HerbaceousVegetation/HerbaceousVegetation_694.jpg": 2944655,
+        "HerbaceousVegetation/HerbaceousVegetation_1569.jpg": 3030028,
+        "Highway/Highway_1822.jpg": 3020673,
+        "PermanentCrop/PermanentCrop_760.jpg": 3066001,
+        "PermanentCrop/PermanentCrop_592.jpg": 3017761,
+        "Forest/Forest_2894.jpg": 3028942,
+        "HerbaceousVegetation/HerbaceousVegetation_1319.jpg": 3049370,
+        "SeaLake/SeaLake_890.jpg": 3005989,
+        "River/River_695.jpg": 3035372,
+        "Industrial/Industrial_1757.jpg": 2970886,
+        "HerbaceousVegetation/HerbaceousVegetation_172.jpg": 3035132,
+        "Pasture/Pasture_709.jpg": 3022842,
+        "Pasture/Pasture_1951.jpg": 3019033,
+        "SeaLake/SeaLake_2406.jpg": 3002261,
+        "Pasture/Pasture_389.jpg": 3061512,
+        "Forest/Forest_2362.jpg": 3044403,
+        "PermanentCrop/PermanentCrop_345.jpg": 3031406,
+        "PermanentCrop/PermanentCrop_471.jpg": 3063646,
+        "Forest/Forest_2297.jpg": 3005019,
+        "Industrial/Industrial_631.jpg": 3001773,
+        "HerbaceousVegetation/HerbaceousVegetation_1042.jpg": 3042474,
+        "Residential/Residential_1771.jpg": 3053794,
+        "River/River_886.jpg": 3004144,
+        "HerbaceousVegetation/HerbaceousVegetation_1047.jpg": 3029521,
+        "AnnualCrop/AnnualCrop_537.jpg": 3040877,
+        "Industrial/Industrial_2267.jpg": 2994704,
+        "Forest/Forest_1114.jpg": 3016210,
+        "AnnualCrop/AnnualCrop_2341.jpg": 2906988,
+        "HerbaceousVegetation/HerbaceousVegetation_1921.jpg": 2953639,
+        "AnnualCrop/AnnualCrop_2252.jpg": 3017353,
+        "Industrial/Industrial_1736.jpg": 2990400,
+        "Industrial/Industrial_226.jpg": 2968204,
+        "Residential/Residential_1600.jpg": 3042918,
+        "Forest/Forest_1880.jpg": 2989316,
+        "HerbaceousVegetation/HerbaceousVegetation_724.jpg": 3015134,
+        "River/River_1961.jpg": 3009297,
+        "SeaLake/SeaLake_641.jpg": 3009493,
+        "HerbaceousVegetation/HerbaceousVegetation_2010.jpg": 3055945,
+        "PermanentCrop/PermanentCrop_178.jpg": 2987443,
+        "HerbaceousVegetation/HerbaceousVegetation_2193.jpg": 2986410,
+        "Residential/Residential_860.jpg": 3014591,
+        "Highway/Highway_808.jpg": 3030925,
+        "Industrial/Industrial_1720.jpg": 2879375
+      }
+    },
+    "sampled_success_response_bytes": {
+      "fastapi": {
+        "min": 19270,
+        "max": 19661,
+        "samples": 2055
+      },
+      "triton": {
+        "min": 19386,
+        "max": 19779,
+        "samples": 5760
+      },
+      "bentoml": {
+        "min": 20269,
+        "max": 20660,
+        "samples": 5430
+      }
+    },
+    "pool": "Persistent connections with both pool limits equal to the in-flight cap."
+  },
+  "numerical_validation": {
+    "rtol": 0.0001,
+    "atol": 1e-05,
+    "items": 64
+  },
+  "modes": {
+    "fastapi_no_batch": {
+      "layout": "p4_t1",
+      "replicas": 4,
+      "intra_op_threads": 1,
+      "inter_op_threads": 1,
+      "execution_mode": "sequential",
+      "graph_optimization": "all",
+      "spin_wait": "ORT defaults",
+      "provider": "CPUExecutionProvider",
+      "max_batch_size": 1,
+      "batch_latency": null,
+      "batch_latency_option": null
+    },
+    "triton_no_batch": {
+      "layout": "p2_t2",
+      "replicas": 2,
+      "intra_op_threads": 2,
+      "inter_op_threads": 1,
+      "execution_mode": "sequential",
+      "graph_optimization": "all",
+      "spin_wait": "ORT defaults",
+      "provider": "CPUExecutionProvider",
+      "max_batch_size": 1,
+      "batch_latency": null,
+      "batch_latency_option": null
+    },
+    "bentoml_no_batch": {
+      "layout": "p2_t2",
+      "replicas": 2,
+      "intra_op_threads": 2,
+      "inter_op_threads": 1,
+      "execution_mode": "sequential",
+      "graph_optimization": "all",
+      "spin_wait": "ORT defaults",
+      "provider": "CPUExecutionProvider",
+      "max_batch_size": 1,
+      "batch_latency": null,
+      "batch_latency_option": null
+    },
+    "triton_batch": {
+      "layout": "p2_t2",
+      "replicas": 2,
+      "intra_op_threads": 2,
+      "inter_op_threads": 1,
+      "execution_mode": "sequential",
+      "graph_optimization": "all",
+      "spin_wait": "ORT defaults",
+      "provider": "CPUExecutionProvider",
+      "max_batch_size": 4,
+      "batch_latency": 5000,
+      "batch_latency_option": "max_queue_delay_microseconds"
+    },
+    "bentoml_batch": {
+      "layout": "p2_t2",
+      "replicas": 2,
+      "intra_op_threads": 2,
+      "inter_op_threads": 1,
+      "execution_mode": "sequential",
+      "graph_optimization": "all",
+      "spin_wait": "ORT defaults",
+      "provider": "CPUExecutionProvider",
+      "max_batch_size": 8,
+      "batch_latency": 180,
+      "batch_latency_option": "max_latency_ms"
+    }
+  },
+  "batch_semantics": {
+    "triton": "native dynamic batching queue delay in microseconds",
+    "bentoml": "native adaptive dispatcher latency parameter in milliseconds"
+  },
+  "rates": [
+    4,
+    8,
+    17,
+    24,
+    33,
+    41
+  ],
+  "repetitions": 3,
+  "order_seed": 20261121,
+  "order": [
+    {
+      "configuration": "fastapi_no_batch",
+      "rate": 4,
+      "repetition": 1,
+      "seed": 202601,
+      "duration_s": 250
+    },
+    {
+      "configuration": "bentoml_no_batch",
+      "rate": 4,
+      "repetition": 1,
+      "seed": 202601,
+      "duration_s": 250
+    },
+    {
+      "configuration": "triton_batch",
+      "rate": 4,
+      "repetition": 1,
+      "seed": 202601,
+      "duration_s": 250
+    },
+    {
+      "configuration": "triton_no_batch",
+      "rate": 4,
+      "repetition": 1,
+      "seed": 202601,
+      "duration_s": 250
+    },
+    {
+      "configuration": "bentoml_batch",
+      "rate": 4,
+      "repetition": 1,
+      "seed": 202601,
+      "duration_s": 250
+    },
+    {
+      "configuration": "bentoml_no_batch",
+      "rate": 8,
+      "repetition": 1,
+      "seed": 202601,
+      "duration_s": 125
+    },
+    {
+      "configuration": "triton_batch",
+      "rate": 8,
+      "repetition": 1,
+      "seed": 202601,
+      "duration_s": 125
+    },
+    {
+      "configuration": "triton_no_batch",
+      "rate": 8,
+      "repetition": 1,
+      "seed": 202601,
+      "duration_s": 125
+    },
+    {
+      "configuration": "fastapi_no_batch",
+      "rate": 8,
+      "repetition": 1,
+      "seed": 202601,
+      "duration_s": 125
+    },
+    {
+      "configuration": "bentoml_batch",
+      "rate": 8,
+      "repetition": 1,
+      "seed": 202601,
+      "duration_s": 125
+    },
+    {
+      "configuration": "bentoml_no_batch",
+      "rate": 17,
+      "repetition": 1,
+      "seed": 202601,
+      "duration_s": 120
+    },
+    {
+      "configuration": "triton_batch",
+      "rate": 17,
+      "repetition": 1,
+      "seed": 202601,
+      "duration_s": 120
+    },
+    {
+      "configuration": "bentoml_batch",
+      "rate": 17,
+      "repetition": 1,
+      "seed": 202601,
+      "duration_s": 120
+    },
+    {
+      "configuration": "triton_no_batch",
+      "rate": 17,
+      "repetition": 1,
+      "seed": 202601,
+      "duration_s": 120
+    },
+    {
+      "configuration": "fastapi_no_batch",
+      "rate": 17,
+      "repetition": 1,
+      "seed": 202601,
+      "duration_s": 120
+    },
+    {
+      "configuration": "bentoml_batch",
+      "rate": 24,
+      "repetition": 1,
+      "seed": 202601,
+      "duration_s": 120
+    },
+    {
+      "configuration": "triton_batch",
+      "rate": 24,
+      "repetition": 1,
+      "seed": 202601,
+      "duration_s": 120
+    },
+    {
+      "configuration": "fastapi_no_batch",
+      "rate": 24,
+      "repetition": 1,
+      "seed": 202601,
+      "duration_s": 120
+    },
+    {
+      "configuration": "triton_no_batch",
+      "rate": 24,
+      "repetition": 1,
+      "seed": 202601,
+      "duration_s": 120
+    },
+    {
+      "configuration": "bentoml_no_batch",
+      "rate": 24,
+      "repetition": 1,
+      "seed": 202601,
+      "duration_s": 120
+    },
+    {
+      "configuration": "bentoml_batch",
+      "rate": 33,
+      "repetition": 1,
+      "seed": 202601,
+      "duration_s": 120
+    },
+    {
+      "configuration": "fastapi_no_batch",
+      "rate": 33,
+      "repetition": 1,
+      "seed": 202601,
+      "duration_s": 120
+    },
+    {
+      "configuration": "triton_no_batch",
+      "rate": 33,
+      "repetition": 1,
+      "seed": 202601,
+      "duration_s": 120
+    },
+    {
+      "configuration": "bentoml_no_batch",
+      "rate": 33,
+      "repetition": 1,
+      "seed": 202601,
+      "duration_s": 120
+    },
+    {
+      "configuration": "triton_batch",
+      "rate": 33,
+      "repetition": 1,
+      "seed": 202601,
+      "duration_s": 120
+    },
+    {
+      "configuration": "bentoml_no_batch",
+      "rate": 41,
+      "repetition": 1,
+      "seed": 202601,
+      "duration_s": 120
+    },
+    {
+      "configuration": "bentoml_batch",
+      "rate": 41,
+      "repetition": 1,
+      "seed": 202601,
+      "duration_s": 120
+    },
+    {
+      "configuration": "fastapi_no_batch",
+      "rate": 41,
+      "repetition": 1,
+      "seed": 202601,
+      "duration_s": 120
+    },
+    {
+      "configuration": "triton_batch",
+      "rate": 41,
+      "repetition": 1,
+      "seed": 202601,
+      "duration_s": 120
+    },
+    {
+      "configuration": "triton_no_batch",
+      "rate": 41,
+      "repetition": 1,
+      "seed": 202601,
+      "duration_s": 120
+    },
+    {
+      "configuration": "triton_no_batch",
+      "rate": 4,
+      "repetition": 2,
+      "seed": 202602,
+      "duration_s": 250
+    },
+    {
+      "configuration": "triton_batch",
+      "rate": 4,
+      "repetition": 2,
+      "seed": 202602,
+      "duration_s": 250
+    },
+    {
+      "configuration": "bentoml_batch",
+      "rate": 4,
+      "repetition": 2,
+      "seed": 202602,
+      "duration_s": 250
+    },
+    {
+      "configuration": "bentoml_no_batch",
+      "rate": 4,
+      "repetition": 2,
+      "seed": 202602,
+      "duration_s": 250
+    },
+    {
+      "configuration": "fastapi_no_batch",
+      "rate": 4,
+      "repetition": 2,
+      "seed": 202602,
+      "duration_s": 250
+    },
+    {
+      "configuration": "bentoml_no_batch",
+      "rate": 8,
+      "repetition": 2,
+      "seed": 202602,
+      "duration_s": 125
+    },
+    {
+      "configuration": "fastapi_no_batch",
+      "rate": 8,
+      "repetition": 2,
+      "seed": 202602,
+      "duration_s": 125
+    },
+    {
+      "configuration": "triton_batch",
+      "rate": 8,
+      "repetition": 2,
+      "seed": 202602,
+      "duration_s": 125
+    },
+    {
+      "configuration": "bentoml_batch",
+      "rate": 8,
+      "repetition": 2,
+      "seed": 202602,
+      "duration_s": 125
+    },
+    {
+      "configuration": "triton_no_batch",
+      "rate": 8,
+      "repetition": 2,
+      "seed": 202602,
+      "duration_s": 125
+    },
+    {
+      "configuration": "triton_no_batch",
+      "rate": 17,
+      "repetition": 2,
+      "seed": 202602,
+      "duration_s": 120
+    },
+    {
+      "configuration": "bentoml_batch",
+      "rate": 17,
+      "repetition": 2,
+      "seed": 202602,
+      "duration_s": 120
+    },
+    {
+      "configuration": "fastapi_no_batch",
+      "rate": 17,
+      "repetition": 2,
+      "seed": 202602,
+      "duration_s": 120
+    },
+    {
+      "configuration": "triton_batch",
+      "rate": 17,
+      "repetition": 2,
+      "seed": 202602,
+      "duration_s": 120
+    },
+    {
+      "configuration": "bentoml_no_batch",
+      "rate": 17,
+      "repetition": 2,
+      "seed": 202602,
+      "duration_s": 120
+    },
+    {
+      "configuration": "bentoml_no_batch",
+      "rate": 24,
+      "repetition": 2,
+      "seed": 202602,
+      "duration_s": 120
+    },
+    {
+      "configuration": "triton_batch",
+      "rate": 24,
+      "repetition": 2,
+      "seed": 202602,
+      "duration_s": 120
+    },
+    {
+      "configuration": "fastapi_no_batch",
+      "rate": 24,
+      "repetition": 2,
+      "seed": 202602,
+      "duration_s": 120
+    },
+    {
+      "configuration": "bentoml_batch",
+      "rate": 24,
+      "repetition": 2,
+      "seed": 202602,
+      "duration_s": 120
+    },
+    {
+      "configuration": "triton_no_batch",
+      "rate": 24,
+      "repetition": 2,
+      "seed": 202602,
+      "duration_s": 120
+    },
+    {
+      "configuration": "fastapi_no_batch",
+      "rate": 33,
+      "repetition": 2,
+      "seed": 202602,
+      "duration_s": 120
+    },
+    {
+      "configuration": "triton_batch",
+      "rate": 33,
+      "repetition": 2,
+      "seed": 202602,
+      "duration_s": 120
+    },
+    {
+      "configuration": "triton_no_batch",
+      "rate": 33,
+      "repetition": 2,
+      "seed": 202602,
+      "duration_s": 120
+    },
+    {
+      "configuration": "bentoml_no_batch",
+      "rate": 33,
+      "repetition": 2,
+      "seed": 202602,
+      "duration_s": 120
+    },
+    {
+      "configuration": "bentoml_batch",
+      "rate": 33,
+      "repetition": 2,
+      "seed": 202602,
+      "duration_s": 120
+    },
+    {
+      "configuration": "fastapi_no_batch",
+      "rate": 41,
+      "repetition": 2,
+      "seed": 202602,
+      "duration_s": 120
+    },
+    {
+      "configuration": "bentoml_no_batch",
+      "rate": 41,
+      "repetition": 2,
+      "seed": 202602,
+      "duration_s": 120
+    },
+    {
+      "configuration": "triton_no_batch",
+      "rate": 41,
+      "repetition": 2,
+      "seed": 202602,
+      "duration_s": 120
+    },
+    {
+      "configuration": "bentoml_batch",
+      "rate": 41,
+      "repetition": 2,
+      "seed": 202602,
+      "duration_s": 120
+    },
+    {
+      "configuration": "triton_batch",
+      "rate": 41,
+      "repetition": 2,
+      "seed": 202602,
+      "duration_s": 120
+    },
+    {
+      "configuration": "triton_no_batch",
+      "rate": 4,
+      "repetition": 3,
+      "seed": 202603,
+      "duration_s": 250
+    },
+    {
+      "configuration": "bentoml_no_batch",
+      "rate": 4,
+      "repetition": 3,
+      "seed": 202603,
+      "duration_s": 250
+    },
+    {
+      "configuration": "triton_batch",
+      "rate": 4,
+      "repetition": 3,
+      "seed": 202603,
+      "duration_s": 250
+    },
+    {
+      "configuration": "fastapi_no_batch",
+      "rate": 4,
+      "repetition": 3,
+      "seed": 202603,
+      "duration_s": 250
+    },
+    {
+      "configuration": "bentoml_batch",
+      "rate": 4,
+      "repetition": 3,
+      "seed": 202603,
+      "duration_s": 250
+    },
+    {
+      "configuration": "fastapi_no_batch",
+      "rate": 8,
+      "repetition": 3,
+      "seed": 202603,
+      "duration_s": 125
+    },
+    {
+      "configuration": "bentoml_no_batch",
+      "rate": 8,
+      "repetition": 3,
+      "seed": 202603,
+      "duration_s": 125
+    },
+    {
+      "configuration": "triton_no_batch",
+      "rate": 8,
+      "repetition": 3,
+      "seed": 202603,
+      "duration_s": 125
+    },
+    {
+      "configuration": "bentoml_batch",
+      "rate": 8,
+      "repetition": 3,
+      "seed": 202603,
+      "duration_s": 125
+    },
+    {
+      "configuration": "triton_batch",
+      "rate": 8,
+      "repetition": 3,
+      "seed": 202603,
+      "duration_s": 125
+    },
+    {
+      "configuration": "bentoml_batch",
+      "rate": 17,
+      "repetition": 3,
+      "seed": 202603,
+      "duration_s": 120
+    },
+    {
+      "configuration": "triton_no_batch",
+      "rate": 17,
+      "repetition": 3,
+      "seed": 202603,
+      "duration_s": 120
+    },
+    {
+      "configuration": "bentoml_no_batch",
+      "rate": 17,
+      "repetition": 3,
+      "seed": 202603,
+      "duration_s": 120
+    },
+    {
+      "configuration": "fastapi_no_batch",
+      "rate": 17,
+      "repetition": 3,
+      "seed": 202603,
+      "duration_s": 120
+    },
+    {
+      "configuration": "triton_batch",
+      "rate": 17,
+      "repetition": 3,
+      "seed": 202603,
+      "duration_s": 120
+    },
+    {
+      "configuration": "triton_no_batch",
+      "rate": 24,
+      "repetition": 3,
+      "seed": 202603,
+      "duration_s": 120
+    },
+    {
+      "configuration": "fastapi_no_batch",
+      "rate": 24,
+      "repetition": 3,
+      "seed": 202603,
+      "duration_s": 120
+    },
+    {
+      "configuration": "triton_batch",
+      "rate": 24,
+      "repetition": 3,
+      "seed": 202603,
+      "duration_s": 120
+    },
+    {
+      "configuration": "bentoml_no_batch",
+      "rate": 24,
+      "repetition": 3,
+      "seed": 202603,
+      "duration_s": 120
+    },
+    {
+      "configuration": "bentoml_batch",
+      "rate": 24,
+      "repetition": 3,
+      "seed": 202603,
+      "duration_s": 120
+    },
+    {
+      "configuration": "bentoml_batch",
+      "rate": 33,
+      "repetition": 3,
+      "seed": 202603,
+      "duration_s": 120
+    },
+    {
+      "configuration": "bentoml_no_batch",
+      "rate": 33,
+      "repetition": 3,
+      "seed": 202603,
+      "duration_s": 120
+    },
+    {
+      "configuration": "triton_no_batch",
+      "rate": 33,
+      "repetition": 3,
+      "seed": 202603,
+      "duration_s": 120
+    },
+    {
+      "configuration": "fastapi_no_batch",
+      "rate": 33,
+      "repetition": 3,
+      "seed": 202603,
+      "duration_s": 120
+    },
+    {
+      "configuration": "triton_batch",
+      "rate": 33,
+      "repetition": 3,
+      "seed": 202603,
+      "duration_s": 120
+    },
+    {
+      "configuration": "bentoml_batch",
+      "rate": 41,
+      "repetition": 3,
+      "seed": 202603,
+      "duration_s": 120
+    },
+    {
+      "configuration": "triton_no_batch",
+      "rate": 41,
+      "repetition": 3,
+      "seed": 202603,
+      "duration_s": 120
+    },
+    {
+      "configuration": "triton_batch",
+      "rate": 41,
+      "repetition": 3,
+      "seed": 202603,
+      "duration_s": 120
+    },
+    {
+      "configuration": "fastapi_no_batch",
+      "rate": 41,
+      "repetition": 3,
+      "seed": 202603,
+      "duration_s": 120
+    },
+    {
+      "configuration": "bentoml_no_batch",
+      "rate": 41,
+      "repetition": 3,
+      "seed": 202603,
+      "duration_s": 120
+    }
+  ],
+  "rules": {
+    "slo": {
+      "p95_success_ms": 200,
+      "max_failure_fraction": 0.01
+    },
+    "workload": {
+      "arrival": "open-loop constant rate",
+      "deadline_s": 2,
+      "validation_fraction": 0.01,
+      "in_flight": 256,
+      "pool_keepalive_expiry_s": 30
+    },
+    "timing": {
+      "readiness_s": 120,
+      "warmup_min_s": 30,
+      "warmup_max_s": 90,
+      "warmup_step_s": 10,
+      "warmup_extension_rule": "Extend if the last two 10 s windows differ by over 20% in success throughput or successful p95. Record persistent drift at the maximum.",
+      "measure_min_s": 120,
+      "measure_max_s": 600,
+      "scheduled_target": 1000,
+      "sample_s": 1,
+      "drain_min_s": 2,
+      "recovery_min_s": 15,
+      "recovery_rule": "Verify the previous container exited. Extend recovery while observed load or thermals remain elevated."
+    },
+    "generator": {
+      "minimum_submission_fraction": 0.99,
+      "maximum_rate_relative_error": 0.01,
+      "dispatch_p95_floor_ms": 2,
+      "dispatch_p95_interarrival_fraction": 0.1,
+      "client_mean_cpu_limit_fraction": 0.9,
+      "client_peak_memory_limit_fraction": 0.9,
+      "maximum_resource_sample_gap_s": 2.5,
+      "zero_invalid_outcomes": [
+        "client_cap",
+        "generator_error",
+        "prediction_mismatch",
+        "invalid_response",
+        "oversized_response"
+      ]
+    },
+    "queue": {
+      "first_vs_final_thirds": true,
+      "tolerance_requests": "max(2, 0.05 * rate * 0.2)",
+      "window_s": 10,
+      "inspect_trajectory": true,
+      "server_backlog_verified": false,
+      "interpretation": "Short-run SLO compliance with a client pending proxy."
+    },
+    "accounting": {
+      "cpu": "cgroup v2 usage_usec divided by assigned quota",
+      "memory": "cgroup v2 memory.current, weighted mean and sampled peak",
+      "validate_common_boot_id": true
+    }
+  },
+  "pilot": {
+    "session": "stage07-layout-v1",
+    "common_phase": "common-cpu3-41",
+    "initial_rates": [
+      6,
+      14,
+      28,
+      41,
+      55,
+      69
+    ],
+    "rate_grid_rule": "Round 10%, 25%, 50%, 75%, 100%, and 125% of the largest passing pilot rate. Scale the common grid down after the initial upper rate failed generator validity.",
+    "common_evidence_sha256": "282ee6a9000c3ad2af0bd336f54c34ac7826e2659941b3fd61b3d7dbd853258f",
+    "evidence": {
+      "fastapi_no_batch": {
+        "selection_sha256": "750612a5cc3ee272dd43c62a7245210b8a1842066eeaea3ca3955c4f13837799",
+        "selected_run_id": "20261121T124906Z-0cee678115",
+        "highest_passing_rps": 33,
+        "common_min_run_id": "20261121T153146Z-dd80ee2a28",
+        "common_max_run_id": "20261121T153047Z-a135fdae63",
+        "common_max_passed": false,
+        "common_min_p95_ms": 85.1487906,
+        "common_max_p95_ms": 1857.550247,
+        "common_max_failure_fraction": 0.13414634146341464,
+        "common_max_client": {
+          "dispatch_p95_ms": 2.083625,
+          "before_headers_p95_ms": 3.2270687999999996,
+          "submitted_rps": 41.0,
+          "scheduled": 1230,
+          "submitted": 1230,
+          "scheduler_misses": 0,
+          "client_cap_rejections": 0,
+          "connection_open_attempts": 185,
+          "mean_cpu_percent_of_quota": 6.144692205489055,
+          "peak_memory_bytes": 290037760
+        },
+        "first_higher_valid_failure_rps": null,
+        "native_batch_run_ids": [],
+        "native_batch_statistics": null
+      },
+      "triton_no_batch": {
+        "selection_sha256": "89ac8b98766027c97c48d2d07a58d241ee81b5ed3dbbaaeb9dc0fb9ca67f4c5a",
+        "selected_run_id": "20261121T131241Z-bc1f33e2fc",
+        "highest_passing_rps": 55,
+        "common_min_run_id": "20261121T153244Z-1a87148a9c",
+        "common_max_run_id": "20261121T153341Z-6c77e63a77",
+        "common_max_passed": true,
+        "common_min_p95_ms": 32.15877775,
+        "common_max_p95_ms": 42.02681415,
+        "common_max_failure_fraction": 0.0,
+        "common_max_client": {
+          "dispatch_p95_ms": 1.5037981,
+          "before_headers_p95_ms": 1.0711197,
+          "submitted_rps": 41.0,
+          "scheduled": 1230,
+          "submitted": 1230,
+          "scheduler_misses": 0,
+          "client_cap_rejections": 0,
+          "connection_open_attempts": 0,
+          "mean_cpu_percent_of_quota": 5.585519658003596,
+          "peak_memory_bytes": 270307328
+        },
+        "first_higher_valid_failure_rps": null,
+        "native_batch_run_ids": [],
+        "native_batch_statistics": null
+      },
+      "bentoml_no_batch": {
+        "selection_sha256": "5525617f2f0fd420e1f7b970ce6da0c9132ca9846371f8be1123cc3afc32a0c2",
+        "selected_run_id": "20261121T133110Z-bc60c4fb7b",
+        "highest_passing_rps": 44,
+        "common_min_run_id": "20261121T153439Z-35a5892f93",
+        "common_max_run_id": "20261121T153536Z-99bbd5e94b",
+        "common_max_passed": true,
+        "common_min_p95_ms": 39.32392985,
+        "common_max_p95_ms": 50.1794234,
+        "common_max_failure_fraction": 0.0,
+        "common_max_client": {
+          "dispatch_p95_ms": 1.448672,
+          "before_headers_p95_ms": 0.82715375,
+          "submitted_rps": 41.0,
+          "scheduled": 1230,
+          "submitted": 1230,
+          "scheduler_misses": 0,
+          "client_cap_rejections": 0,
+          "connection_open_attempts": 4,
+          "mean_cpu_percent_of_quota": 5.042764503415859,
+          "peak_memory_bytes": 265768960
+        },
+        "first_higher_valid_failure_rps": 55,
+        "native_batch_run_ids": [],
+        "native_batch_statistics": null
+      },
+      "triton_batch": {
+        "selection_sha256": "d5d6e980ca6432ba9838eb6075fecfab301fc8059d3bc0650b73958f85fbc700",
+        "selected_run_id": "20261121T135121Z-22f1ba7d04",
+        "highest_passing_rps": 55,
+        "common_min_run_id": "20261121T153633Z-c02948e812",
+        "common_max_run_id": "20261121T153732Z-ee0125322c",
+        "common_max_passed": true,
+        "common_min_p95_ms": 38.903462299999994,
+        "common_max_p95_ms": 43.32537485,
+        "common_max_failure_fraction": 0.0,
+        "common_max_client": {
+          "dispatch_p95_ms": 1.9686101,
+          "before_headers_p95_ms": 0.988783,
+          "submitted_rps": 41.0,
+          "scheduled": 1230,
+          "submitted": 1230,
+          "scheduler_misses": 0,
+          "client_cap_rejections": 0,
+          "connection_open_attempts": 1,
+          "mean_cpu_percent_of_quota": 5.282037870847185,
+          "peak_memory_bytes": 270295040
+        },
+        "first_higher_valid_failure_rps": null,
+        "native_batch_run_ids": [
+          "20261121T135121Z-22f1ba7d04"
+        ],
+        "native_batch_statistics": {
+          "execution_count_by_size": {
+            "1": 2488,
+            "2": 1
+          },
+          "mean_batch_size": 1.0004017677782242,
+          "max_batch_size": 2,
+          "fraction_larger_than_one": 0.0004017677782242046
+        }
+      },
+      "bentoml_batch": {
+        "selection_sha256": "b2e5a8c95081f67e10df30bf401415e193e0dc546cfc8a0860a7896a763f62a8",
+        "selected_run_id": "20261121T143347Z-f442be5fa7",
+        "highest_passing_rps": 55,
+        "common_min_run_id": "20261121T153830Z-6e98e73734",
+        "common_max_run_id": "20261121T153927Z-fcde21b127",
+        "common_max_passed": true,
+        "common_min_p95_ms": 39.9305777,
+        "common_max_p95_ms": 52.0154469,
+        "common_max_failure_fraction": 0.0,
+        "common_max_client": {
+          "dispatch_p95_ms": 1.72467185,
+          "before_headers_p95_ms": 0.8907726,
+          "submitted_rps": 41.0,
+          "scheduled": 1230,
+          "submitted": 1230,
+          "scheduler_misses": 0,
+          "client_cap_rejections": 0,
+          "connection_open_attempts": 9,
+          "mean_cpu_percent_of_quota": 4.981518455406496,
+          "peak_memory_bytes": 267866112
+        },
+        "first_higher_valid_failure_rps": null,
+        "native_batch_run_ids": [
+          "20261121T143347Z-f442be5fa7",
+          "20261121T143639Z-90325546a7",
+          "20261121T145258Z-e4403b9794"
+        ],
+        "native_batch_statistics": {
+          "execution_count_by_size": {
+            "1": 2582,
+            "2": 1098,
+            "3": 25,
+            "4": 1
+          },
+          "mean_batch_size": 1.3105774419859686,
+          "max_batch_size": 4,
+          "fraction_larger_than_one": 0.30329195898542904
+        }
+      }
+    },
+    "selection_rule": "Choose the highest valid rate passing p95, failures and the pending proxy. Break ties by p95, mean memory, then replicas. Batch selection requires observed multi-image execution."
+  }
+}

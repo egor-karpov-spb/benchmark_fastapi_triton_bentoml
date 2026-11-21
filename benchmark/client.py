@@ -171,6 +171,25 @@ async def preflight(client, base_url, backend, payload, reference, report):
         raise ValueError("Preflight inference disagrees with the reference")
 
 
+async def verify_triton_layout(client, base_url, runtime):
+    async with asyncio.timeout(5):
+        response = await client.get(base_url + TRITON_MODEL + "/config")
+        response.raise_for_status()
+    config = response.json()
+    group, = config["instance_group"]
+    batches = runtime["max_batch_size"]
+    if (
+        group["kind"] != "KIND_CPU" or group["count"] != runtime["replicas"]
+        or int(config["parameters"]["intra_op_thread_count"]["string_value"]) != runtime["intra_op_threads"]
+        or config["max_batch_size"] != (batches if batches > 1 else 0)
+        or ("dynamic_batching" in config) != (batches > 1)
+    ):
+        raise ValueError("Triton loaded a different CPU layout or batching mode")
+    if batches > 1 and int(config["dynamic_batching"]["max_queue_delay_microseconds"]) != runtime["batch_latency"]:
+        raise ValueError("Triton loaded a different batching queue delay")
+    return config
+
+
 async def framework_snapshot(client, base_url, backend):
     try:
         async with asyncio.timeout(2):
@@ -220,6 +239,10 @@ async def run(directory):
     ) as client:
         if not manifest["expect_unavailable"]:
             await preflight(client, base_url, backend, payloads[0], references[:1], report)
+            if backend == "triton":
+                write_json(directory / "effective_triton_config.json", await verify_triton_layout(
+                    client, base_url, manifest["runtime"],
+                ))
         warmup_outcomes = {}
         if settings["warmup_s"]:
             warmup_settings = settings | {"duration_s": settings["warmup_s"]}

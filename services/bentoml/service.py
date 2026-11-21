@@ -11,6 +11,7 @@ from common.ort_model import ResNet18
 ImageTensor = Annotated[np.ndarray, Shape((1, 3, 224, 224)), DType("float32")]
 MAX_BATCH_SIZE = int(os.environ.get("BENCH_BENTO_MAX_BATCH_SIZE", "1"))
 MAX_LATENCY_MS = int(os.environ.get("BENCH_BENTO_MAX_LATENCY_MS", "180"))
+WORKERS = int(os.environ.get("BENCH_BENTO_WORKERS", "1"))
 BATCH_OPTIONS = (
     {"batchable": True, "batch_dim": (0, 0), "max_batch_size": MAX_BATCH_SIZE, "max_latency_ms": MAX_LATENCY_MS}
     if MAX_BATCH_SIZE > 1
@@ -18,7 +19,7 @@ BATCH_OPTIONS = (
 )
 
 
-@bentoml.service(workers=1, logging={"access": {"enabled": False}})
+@bentoml.service(workers=WORKERS, logging={"access": {"enabled": False}})
 class InferenceService:
     def __init__(self):
         self.model = ResNet18()

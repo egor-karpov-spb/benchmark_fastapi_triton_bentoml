@@ -10,6 +10,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from benchmark.artifacts import read_json, write_json
+from benchmark.layouts import LAYOUTS, describe_layout, render_override
 from benchmark.summary import make_summary, write_table
 from common.configurations import CONFIGURATIONS
 
@@ -27,11 +28,18 @@ def parse_args():
     parser.add_argument("--seed", type=int, default=2026)
     parser.add_argument("--repetition", type=int, default=1)
     parser.add_argument("--experiment-id", default="harness-probe")
+    parser.add_argument("--kind", choices=("probe", "pilot"), default="probe")
+    parser.add_argument("--layout", choices=LAYOUTS)
+    parser.add_argument("--batch-size", type=int, choices=(4, 8))
+    parser.add_argument("--batch-latency", type=int)
+    parser.add_argument("--latency-target", type=float, default=200)
+    parser.add_argument("--client-cpus", type=int, choices=(2, 3), default=2)
     parser.add_argument("--expect-unavailable", action="store_true")
     parser.add_argument("--docker", type=Path)
     args = parser.parse_args()
     if (
-        any(not math.isfinite(value) or value <= 0 for value in (args.rate, args.duration, args.deadline))
+        any(not math.isfinite(value) or value <= 0
+            for value in (args.rate, args.duration, args.deadline, args.latency_target))
         or not math.isfinite(args.warmup) or args.warmup < 0
         or args.in_flight < 1 or args.repetition < 1 or args.rate > 1e9
         or round(args.duration * 1e9) == 0 or round(args.deadline * 1e9) == 0
@@ -68,12 +76,13 @@ def run(args):
         return subprocess.check_output(["git", *parts], cwd=ROOT, text=True, encoding="utf-8").strip()
 
     run_id = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ-") + uuid.uuid4().hex[:10]
-    directory = ROOT / "results" / "probe" / run_id
-    service, _, _ = CONFIGURATIONS[args.configuration]
+    directory = ROOT / "results" / args.kind / run_id
+    service, backend, _ = CONFIGURATIONS[args.configuration]
+    runtime = describe_layout(args.configuration, args.layout, args.batch_size, args.batch_latency)
     model_info = read_json(ROOT / "artifacts/model/resnet18.json")
     manifest = {
         "run_id": run_id,
-        "kind": "probe",
+        "kind": args.kind,
         "experiment_id": args.experiment_id,
         "configuration": args.configuration,
         "repetition": args.repetition,
@@ -87,14 +96,24 @@ def run(args):
         "docker_compose": output("compose", "version", "--short"),
         "loadgen_image": output("image", "inspect", "--format", "{{.Id}}", "serving-benchmark-loadgen:latest"),
         "expect_unavailable": args.expect_unavailable,
+        "runtime": runtime,
         "settings": {
             "rate": args.rate, "duration_s": args.duration, "warmup_s": args.warmup,
             "deadline_s": args.deadline, "in_flight": args.in_flight, "seed": args.seed,
-            "validation_fraction": 0.01, "latency_target_ms": 200, "max_failure_fraction": 0.01,
+            "validation_fraction": 0.01, "latency_target_ms": args.latency_target, "max_failure_fraction": 0.01,
+            "client_cpus": args.client_cpus,
         },
     }
     directory.mkdir(parents=True, exist_ok=False)
     print(f"Run {run_id} result path: {directory}", flush=True)
+    if args.layout or args.batch_size or args.batch_latency or args.client_cpus != 2:
+        override_path = directory / "compose.override.json"
+        write_json(override_path, render_override(ROOT, directory, service, backend, runtime, args.client_cpus))
+        manifest["override_sha256"] = hashlib.sha256(override_path.read_bytes()).hexdigest()
+        model_config = directory / "triton_config.pbtxt"
+        if model_config.is_file():
+            manifest["triton_config_sha256"] = hashlib.sha256(model_config.read_bytes()).hexdigest()
+        profiles[1:1] = ["-f", "compose.yaml", "-f", str(override_path)]
     write_json(directory / "manifest.json", manifest)
     errors = []
     sampler = None
@@ -131,7 +150,7 @@ def run(args):
                     source.write((ROOT / "benchmark/telemetry.py").read_bytes())
             deadline = args.duration + args.warmup + 3 * args.deadline + 180
             call(*profiles, "run", "--rm", "--no-deps", "--pull", "never", "-T", "--name", name,
-                 "loadgen", f"/results/probe/{run_id}", stdout=client_log, stderr=subprocess.STDOUT,
+                 "loadgen", f"/results/{args.kind}/{run_id}", stdout=client_log, stderr=subprocess.STDOUT,
                  timeout=deadline)
         except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
             errors.append(f"{type(error).__name__}: {error}")
@@ -156,6 +175,15 @@ def run(args):
                     sampler.kill()
                     sampler.wait()
 
+    if service_id and backend != "triton" and args.layout:
+        logs = (directory / "service.log").read_text(encoding="utf-8", errors="replace")
+        loads = [
+            line for line in logs.splitlines()
+            if "Loaded resnet18.onnx" in line and f"intra_op={runtime['intra_op_threads']}" in line
+        ]
+        if len(loads) != runtime["replicas"]:
+            errors.append(f"Expected {runtime['replicas']} model loads with selected threads, observed {len(loads)}")
+
     write_json(directory / "runner_status.json", {
         "errors": errors,
         "service_container_id": service_id,
@@ -167,9 +195,10 @@ def run(args):
     summary = make_summary(directory)
     write_table(directory / "summary.csv", summary)
     print((directory / "summary.csv").read_text(encoding="utf-8"), end="", flush=True)
-    if errors:
-        raise SystemExit("The probe did not complete normally. See runner_status.json and client.log.")
+    return directory, summary, errors
 
 
 if __name__ == "__main__":
-    run(parse_args())
+    _, _, errors = run(parse_args())
+    if errors:
+        raise SystemExit("The run did not complete normally. See runner_status.json and client.log.")

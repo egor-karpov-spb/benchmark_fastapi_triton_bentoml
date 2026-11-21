@@ -187,7 +187,7 @@ def make_summary(directory):
             reasons.append(f"{failure}: {outcomes[failure]}")
 
     telemetry = {}
-    for role, cpus, memory in (("service", 4, 4 * 1024**3), ("client", 2, 1024**3)):
+    for role, cpus, memory in (("service", 4, 4 * 1024**3), ("client", settings.get("client_cpus", 2), 1024**3)):
         metrics, errors = resource_metrics(
             read_jsonl(directory / f"resources_{role}.jsonl"), measurement, cpus, memory,
         )

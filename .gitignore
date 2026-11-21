@@ -6,6 +6,7 @@ __pycache__/
 /artifacts/checks/
 /results/probe/
 /results/pilot/
+/results/direct/
 /.env
 /.env.*
 *.vhdx

@@ -140,7 +140,9 @@ def reconcile(arrivals, rows):
     return complete, len(expected.keys() - observed.keys()), issues
 
 
-def make_summary(directory):
+def make_summary(directory, output_directory=None):
+    # Offline analysis may regenerate derived files outside the immutable run.
+    output_directory = directory if output_directory is None else output_directory
     manifest = read_json(directory / "manifest.json")
     settings = manifest["settings"]
     runner = read_json(directory / "runner_status.json")
@@ -153,7 +155,7 @@ def make_summary(directory):
     if not (directory / "measurement.json").is_file():
         summary["validity"] = {"passed": False, "reasons": reasons + ["measurement did not start"]}
         summary["slo"] = {"passed": False, "reasons": ["measurement did not start"]}
-        write_json(directory / "summary.json", summary)
+        write_json(output_directory / "summary.json", summary)
         return summary
     measurement = read_json(directory / "measurement.json")
     try:
@@ -162,7 +164,7 @@ def make_summary(directory):
     except (OSError, JSONDecodeError):
         summary["validity"] = {"passed": False, "reasons": reasons + ["run records are unreadable or incomplete"]}
         summary["slo"] = {"passed": False, "reasons": ["terminal records could not be read"]}
-        write_json(directory / "summary.json", summary)
+        write_json(output_directory / "summary.json", summary)
         return summary
     outcomes = Counter(row["outcome"] for row in rows)
     duration_ns = measurement["duration_ns"]
@@ -203,7 +205,7 @@ def make_summary(directory):
             reasons.append("client reached the provisional CPU or memory headroom threshold")
 
     curve = pending_curve(rows, duration_ns)
-    write_jsonl(directory / "pending.jsonl", curve)
+    write_jsonl(output_directory / "pending.jsonl", curve)
     first = pending_median(curve, 0, duration_ns // 3)
     last = pending_median(curve, 2 * duration_ns // 3, duration_ns)
     tolerated = max(2, 0.05 * rate * settings["latency_target_ms"] / 1000)
@@ -255,7 +257,7 @@ def make_summary(directory):
         "validity": {"passed": not reasons, "reasons": reasons},
         "slo": {"passed": not slo_reasons, "criteria": ["p95 latency", "failure fraction"], "reasons": slo_reasons},
     })
-    write_json(directory / "summary.json", summary)
+    write_json(output_directory / "summary.json", summary)
     return summary
 
 

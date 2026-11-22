@@ -1,0 +1,6 @@
+﻿configuration,highest_tested_passing_rps,next_tested_failing_rps,interpretation,bound,passing_run_ids,failing_run_ids
+fastapi_no_batch,33.0,41.0,short-run SLO compliance; client pending proxy; server backlog unverified,tested pass/fail bracket,attempt-01-046ebc37dc;attempt-01-2f39713191;attempt-01-7e4ee75b01,attempt-01-71d97b7eea;attempt-01-9573a9fa04;attempt-01-6f8da3bd86
+triton_no_batch,41.0,,short-run SLO compliance; client pending proxy; server backlog unverified,lower bound only,attempt-01-18dd787e28;attempt-01-30790fb51f;attempt-01-f5c2a7526b,
+bentoml_no_batch,41.0,,short-run SLO compliance; client pending proxy; server backlog unverified,lower bound only,attempt-01-4f41ee2f26;attempt-01-3a13d55b62;attempt-01-1ad1ad3c23,
+triton_batch,41.0,,short-run SLO compliance; client pending proxy; server backlog unverified,lower bound only,attempt-01-121de4f8f7;attempt-01-5b6cd0dafb;attempt-01-f1505fc12a,
+bentoml_batch,41.0,,short-run SLO compliance; client pending proxy; server backlog unverified,lower bound only,attempt-01-92d21914d8;attempt-01-270858a3c4;attempt-01-6b8b7bf1b7,

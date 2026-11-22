@@ -1,0 +1,1809 @@
+{
+  "frozen_sha256": "45362502a94289c681800b5e237809ce93decaecf71ee68c45fb1ccc9b0e1862",
+  "checked_runs": 90,
+  "failures": [],
+  "analysis_sha256": "1f632beff5b1c7e6fa8807b240e6b6f84ae81506084b4b1c1b32aaf5d6ee1e9b",
+  "metric_code_sha256": "6f366609ab31ca8b39b775b9904b710cd7be415c039bfaba380aa7274117d836",
+  "sources": [
+    {
+      "cell": 1,
+      "source": "results/main/resnet18-cpu-json-v1/001/attempt-01-e8f92cbfbd",
+      "sha256": {
+        "manifest.json": "abb9a33ce7ef8e67dc6e58a8487c42d1c8ac2850b77f77bbbc37e22b13a013a9",
+        "measurement.json": "13923f92ff77e06d4bfba668651c4b89fc198c0539d9f8f34a587340bd63b085",
+        "runner_status.json": "7f7883ba9ad170a4cef3a7b21079ad9ccc158481516b11d79f763b5788aefb18",
+        "arrivals.jsonl": "a2ea7c232c8c6a60cb6925918200829a549a788ef71dfbb4f3e3bba4332bcd22",
+        "requests.jsonl": "20abe4e565d64347145d1583a8f51f547c7904ca4d8f968216047d479de1f086",
+        "resources_service.jsonl": "99d1ddf21f1e80acf65ea7bdc3e9ec228f7161fdcbe812abb1e4b83aa1863004",
+        "resources_client.jsonl": "7f17b76935cfb6f878f12a9b2451e258f0bde24a611ffc756c5f2cea09fc2db9",
+        "framework_counters.json": "67e318c598d22d6f79c0d8ceb426398db1ac47b11e3de6d77e552ed848792003",
+        "summary.json": "339ba8fc46bcf7024404ddb047a27711cef9f01facee44ab0b65a932825ab969",
+        "pending.jsonl": "178fd23c09812ecd30b9cca9348ee9d4608ce6409ad0a7fa116eb77bc1fa5b97",
+        "disposition.json": "25b1b678313a951baf1936838b1bdd45642f612d4d2d571e5852e8ff2aef564b"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 2,
+      "source": "results/main/resnet18-cpu-json-v1/002/attempt-01-93bf61ba47",
+      "sha256": {
+        "manifest.json": "fb255f696ebda52b06cfa0382c0c44024404c75bae5532d7d8d74343b6b9b2a2",
+        "measurement.json": "bfd2b283bda7a1853088e8e2614d0fe222f4acbc2de205ee37ffbd3776a9f83f",
+        "runner_status.json": "48a391677cf6107064f9219209a8598c45eff0caf9662d3484c6f8f6e4a289a1",
+        "arrivals.jsonl": "a2ea7c232c8c6a60cb6925918200829a549a788ef71dfbb4f3e3bba4332bcd22",
+        "requests.jsonl": "41b86db0c42db57fd88cfe6373063e5c3d500650d2629bce80ef8d4ed05a4d5d",
+        "resources_service.jsonl": "e3be5ee9d53490818f3111708b8021a6f7622deb220e2b800bd6d47b02a60636",
+        "resources_client.jsonl": "acb6db73cac35e0efd0a803a1ae62ad419176623db51a74c77aafb936188c9c4",
+        "framework_counters.json": "67e318c598d22d6f79c0d8ceb426398db1ac47b11e3de6d77e552ed848792003",
+        "summary.json": "149c9ffb5a42f1e9319372188313423277f5ccda6b613dbfbfaaeddffe754f27",
+        "pending.jsonl": "568934e79ace3189f9ee727d36db53717899d5676b1723afaf6c9699abd3108b",
+        "disposition.json": "6b8f9b404c56c010864fd684030fbea4b7d7f92f21b6c1cfb556c9443509fccd"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 3,
+      "source": "results/main/resnet18-cpu-json-v1/003/attempt-01-4becef5ff5",
+      "sha256": {
+        "manifest.json": "12f3d56fa57ffebba894f8b53b89fc9497ba55c978c1e1f53b64fdc7f0428649",
+        "measurement.json": "070f3024139d48f58e9a3a93a825918b9a71bbc4ffe6022d0c652db3caffd52c",
+        "runner_status.json": "59ae03d29e78fcb66063b8f83c94fa16431d4e46ae04ad61c8d89cd96590900e",
+        "arrivals.jsonl": "a2ea7c232c8c6a60cb6925918200829a549a788ef71dfbb4f3e3bba4332bcd22",
+        "requests.jsonl": "bc7469974ee4b73c58e9e7152dd1f574c1036367b777d76831175315354e3ade",
+        "resources_service.jsonl": "53df8518c58609e2b21b583491d6c42c6b91bc68181d2b80c43df65203d8a4e1",
+        "resources_client.jsonl": "561b75c9f1a6b5a90d958c71433dc3a1128cbd2af9c20756cb45dc15d5c0c340",
+        "framework_counters.json": "5597bdc83e736af4644983c82d923d5954f5775cf451c1c0a39ce2118a90d472",
+        "summary.json": "b89dac914fa748a80b7e20f56115df9513bd3aa8c42ccfe3deae1f6430b21448",
+        "pending.jsonl": "35676d9f04a5c5673c78a212b73e5231ddbfb24ab1b8c50ba75a17c33101bd1d",
+        "disposition.json": "7a3d27ff92a949895836329394d524fde0d971504bf65142b014326ef3d53352"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 4,
+      "source": "results/main/resnet18-cpu-json-v1/004/attempt-01-f96760ac1c",
+      "sha256": {
+        "manifest.json": "8e61020dca99b07684cf995c1ac04c16b6d48b262ccc4d39b35b36ce0657a448",
+        "measurement.json": "a45902e1614e7afa9e4bc29f722baf44994713e5bf322452f92569c1f49946ed",
+        "runner_status.json": "50ad27a269913f5c0b7a2df0a59bc7d633ff7f641f77346cdded06584fc1ca64",
+        "arrivals.jsonl": "a2ea7c232c8c6a60cb6925918200829a549a788ef71dfbb4f3e3bba4332bcd22",
+        "requests.jsonl": "d276b1d95905fd56c7d9fb9cb51d0433fb414ca58697f2487e92926a5fbad96f",
+        "resources_service.jsonl": "60e0bdb37798b35730f99b873568421fd5e1a15f2f5a948e59306637ef63e607",
+        "resources_client.jsonl": "23e427e0dd83c08aa8fbd577f2c81883598f1518be4be9fab5b012d86ea6060f",
+        "framework_counters.json": "084672c6fd83156d41fbe6e000dd3e19a951ae5d581f821bfd0a302017c48059",
+        "summary.json": "fc1710a8662382f4e4bbbd54e7f1c24050249482359561fa7b0fedd769096082",
+        "pending.jsonl": "a8b26b57e0a9fa7563076baba9d37f5638382d45a27a590ef491553951b58ee0",
+        "disposition.json": "f32692903c54fdbb52ec748bd66509c97b594dca46a1f8501ce7604529e113b1"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 5,
+      "source": "results/main/resnet18-cpu-json-v1/005/attempt-01-c01278da56",
+      "sha256": {
+        "manifest.json": "834c184acd4e83e35e57e4044aa4da0d47c83753b3cece7637e1568345cafe9c",
+        "measurement.json": "3c29db742e0be8ec27a5c6a166573198ff9dea79d68e7d5dc5ff7125f514fc06",
+        "runner_status.json": "a5612ea5bf6f3b41acbf6b221e9658284de913fada2fba5cbf368721a71a0261",
+        "arrivals.jsonl": "a2ea7c232c8c6a60cb6925918200829a549a788ef71dfbb4f3e3bba4332bcd22",
+        "requests.jsonl": "49efe04b79558c1f208ae8fdbd75d06e6da767e90e7d40f9d1cbf64c0e0c128b",
+        "resources_service.jsonl": "b25f657bb132d8dcc959793c0f5f8b6ca15c8b89152e4e60011b3f9e4180db49",
+        "resources_client.jsonl": "58997f3815c9e326b5b90b5d64d511fe131b43e33c6b2c79d9b3ba90d1ad7a03",
+        "framework_counters.json": "67e318c598d22d6f79c0d8ceb426398db1ac47b11e3de6d77e552ed848792003",
+        "summary.json": "510c29716cd93610589d54667347169dea768372e577693a491f9ec4227d8afd",
+        "pending.jsonl": "35259e352f4fa46315f44fd6896ffd855e57d4a2b4f5803a6a41b4387f95a50b",
+        "disposition.json": "6916134b51b51815c22c8d869c377e422167f8432d4607faced631c9833ebafe"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 6,
+      "source": "results/main/resnet18-cpu-json-v1/006/attempt-01-2f0036f099",
+      "sha256": {
+        "manifest.json": "a07e3cc25737b7d830f382645c9e82b8bc10677cd2d70578279c42e5e886e959",
+        "measurement.json": "2f32578f062cbabaca348526e13d7b72064b161ab64ef3951fbca12271ab18ac",
+        "runner_status.json": "5661e233bd0e61861288dd9cf10b76ba783b1adc5bd8ba6fe8e3c2c84600f979",
+        "arrivals.jsonl": "72c58488eafab5399f9ab5e4ebb4b3f0759c7d8554af269dff3068f72dbba762",
+        "requests.jsonl": "47964a378f325c8d94a70d3fccc1c317e48da067ea42886a4be2ea228d7b9d7c",
+        "resources_service.jsonl": "bbad8c852c6fb2addc8099fe20e1d6654d899bceecf94de65e0db984f8557bd9",
+        "resources_client.jsonl": "cc10dd39ac5961c07aaa2d0fc918c23552d2a54a4682378fd89c4fa777e72802",
+        "framework_counters.json": "6b7344fe6bb552d7b9fe3df0a428e9709bfdd0d291841aa522523e5c5f78c62f",
+        "summary.json": "c1b70de5dfb3ef87779a147b784cc4890846724c21d18bdcaebe1dd79a76fc6c",
+        "pending.jsonl": "4285c940b78e9966e3293bb6004e040b17399a9c5fe5943224a92a3bc42aadfe",
+        "disposition.json": "212d3874792262bc17dc51754c786e32cb4c7e8708782fd391024e52ae8f2836"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 7,
+      "source": "results/main/resnet18-cpu-json-v1/007/attempt-01-b6c0ce237f",
+      "sha256": {
+        "manifest.json": "3d99a296ab05443df47481223350e2f3f15790cb03d1a75ba69bc77c57cc45ac",
+        "measurement.json": "d735dce6c3bb29a2528779f0709d7fd24e2f339d2991c2294650f61b0c835093",
+        "runner_status.json": "1b8f855b0a52e48e63dcbefdebec624836d476fcb1a6a708669fd36871f0ca07",
+        "arrivals.jsonl": "72c58488eafab5399f9ab5e4ebb4b3f0759c7d8554af269dff3068f72dbba762",
+        "requests.jsonl": "b36e5d10b9829bc8885ba88448e63cc577fe81bff6e4a987fde27e8a093f6cb6",
+        "resources_service.jsonl": "e2511676e9884cbc9b4b374d362bf593816a0676cd517b05b06b955e5c1efc25",
+        "resources_client.jsonl": "84682a264c679c7c7019142f083393427dba56224abd642ad65608c4995bbfcf",
+        "framework_counters.json": "2d0f5707f5b473735e1f28d331d014096698439c1cdc4ba110c481478899cdd2",
+        "summary.json": "449c84884c1f0c13449c37f6803b313da0f120f57240107ee769ec3fdc3aa5ca",
+        "pending.jsonl": "866bd5beedffc7241661b03d89c625722e31c74ead8b8e0db5d7b9e4735a364b",
+        "disposition.json": "c874dd992f7a49efbdab1a251400627926e7e39b2f136a4324f8ceb6307513ac"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 8,
+      "source": "results/main/resnet18-cpu-json-v1/008/attempt-01-d7e792ae5b",
+      "sha256": {
+        "manifest.json": "587686f4b34f989edcf3ecf38ef133e807f617f9e7ce4c07fca2a6eebe37cddb",
+        "measurement.json": "48d4c42e5e15b4bc582ec576b6ae519abe242a96ddd81d019132b57e654e1744",
+        "runner_status.json": "a1c134d7516d24cb0bed909967d7320398208f3b924933e095ee024a5dddf8b6",
+        "arrivals.jsonl": "72c58488eafab5399f9ab5e4ebb4b3f0759c7d8554af269dff3068f72dbba762",
+        "requests.jsonl": "9ceea0e08bfb79bf61fe59c654e149bacfd7cfb4fdbc6d1b77be34c498105a7b",
+        "resources_service.jsonl": "cda99432d15499397a3ac3bcb135dd17dffb814e19efbcd5cee5fba61e960ea5",
+        "resources_client.jsonl": "688dc7c7af61a2093e33a41e982ece8af2265f0f7875d1256e229a06569dfc9e",
+        "framework_counters.json": "05f1093da7cefb1dc5927e6dc36baee12a0eacb2b2f07de0364b11c9bfb0ba5a",
+        "summary.json": "398b445bac1d4a51356b86f52f1eb871bd62d9719cbb4c1ba4f0b1896567a909",
+        "pending.jsonl": "27460befa336577eeeab6bd4210e122487a422bd5708d1f3d65929946384965c",
+        "disposition.json": "bbc95b759b22f4c9ce7029fa02626511f314f7d81d6af78a0ca4ff326bab04ec"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 9,
+      "source": "results/main/resnet18-cpu-json-v1/009/attempt-01-deffd2ceb7",
+      "sha256": {
+        "manifest.json": "1fb6c4cfbec106f42fe8c17fc16e468d21fd0b9fb4ffbb9c6a42c61481feed54",
+        "measurement.json": "1c94a86404ce556c36772516ac0994fa2831c6ca575f8db851060b163d792520",
+        "runner_status.json": "4e2661e2ae0b847cc0061b4882e304a141a12091b93ec232696aedfe31dc62ef",
+        "arrivals.jsonl": "72c58488eafab5399f9ab5e4ebb4b3f0759c7d8554af269dff3068f72dbba762",
+        "requests.jsonl": "3fd60b935125594ef430483825e03ac7c8fa117b9bb98d36d393c77b5c83ae4d",
+        "resources_service.jsonl": "ab31c574c551eec5163ed28dace5d077c538710a8a6115682dfeaefea9c7abc6",
+        "resources_client.jsonl": "613b6857f198226a755df42827ec6b72d135565c83823b2590c48fdaf5150dfd",
+        "framework_counters.json": "6b7344fe6bb552d7b9fe3df0a428e9709bfdd0d291841aa522523e5c5f78c62f",
+        "summary.json": "585940839550e1e252cf634fee230ec31db6b0a60918d7bb722ab5ee0a4be29b",
+        "pending.jsonl": "e3d54ca6eef46590006fc1397e0057cf4a80a0fa022cacf6d6956a99385dfc32",
+        "disposition.json": "8424721dce90868f9c179ce127471c236c6a68600e0e29bd4bd12989b823edff"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 10,
+      "source": "results/main/resnet18-cpu-json-v1/010/attempt-01-2251a2f6af",
+      "sha256": {
+        "manifest.json": "d950c76d52f530f336f0bbb810d8a88dffa070272e81b76312e5ad663203fcc9",
+        "measurement.json": "7808b79af2d419b0f1f5c187cfe16e4042088f2e1e92bf16b467bccf02997c03",
+        "runner_status.json": "dfb8e672c1b5348bed93fc1dd70d1ff3bdb8dce71d8138e3c2adeb9bc595121b",
+        "arrivals.jsonl": "72c58488eafab5399f9ab5e4ebb4b3f0759c7d8554af269dff3068f72dbba762",
+        "requests.jsonl": "77869b7014d45c277c35c0daff8c0ac44a1421280f3c51673441a2d7e194627a",
+        "resources_service.jsonl": "592fe0b4f2d7fd26d0046e727ce985263b06cc810c6032ca1776f61d50fe565a",
+        "resources_client.jsonl": "65ee9f17fa73da5b2071122f37120c16a2c4160bd8835847e5ca42e7bdda7010",
+        "framework_counters.json": "6b7344fe6bb552d7b9fe3df0a428e9709bfdd0d291841aa522523e5c5f78c62f",
+        "summary.json": "05e29bb4c4715fb613194fe47a1155a3beaccbfa659f3ad1b9499d0df4c623b5",
+        "pending.jsonl": "bd6bd3a6be9a6f6bd95cb295cd43e5cfbdb462d80b9d8edcf6521ad449cdf7f9",
+        "disposition.json": "b17b336a7241fec927cf81efa05916d89db6e7543216885eccfedcaca78f68dd"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 11,
+      "source": "results/main/resnet18-cpu-json-v1/011/attempt-01-50bcf46c18",
+      "sha256": {
+        "manifest.json": "78c3062073968cb59c8099920795b625cad62a1160337f6d42bc8bd29a86fb91",
+        "measurement.json": "e3f58e5aab54777d3f3b12b8b4e1a7c7c692d37db558000598c314df3e1aa486",
+        "runner_status.json": "e0e40786fc48fdb36251f1cd3c299f17168a3c2681f01cac9a620180225d0562",
+        "arrivals.jsonl": "e302850b3771c98a2777f6a45a2e75495788e26dad5e4c7a3bb7c11ef9df0dba",
+        "requests.jsonl": "569b1051b44d59606ef07108a1ab71f6562e54c5c267700109458bdf03e77072",
+        "resources_service.jsonl": "c0aa2ba8b860bbd612694a8f772a9b8619cd2a1e868f41247ff6541cce5ef4c8",
+        "resources_client.jsonl": "6319ad732ad5dd66de7a4b22bfcd19dce5317e0d539001b48fad20e511b8d9c8",
+        "framework_counters.json": "db89751154118bf22a65cdcd1051717e0085b662d783773ec550b3e76807d049",
+        "summary.json": "784cb8250af1abdefca7ffa96d8e23804f0630aec5a978b8f950458055cbaeb3",
+        "pending.jsonl": "d38dd05e93968772e5887d328374abc27956124c491a39f4268936d6946b45ff",
+        "disposition.json": "9d469088890b9368f6b531abcaa25c63e6cb00167e9e862f86bccd171c94cbf4"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 12,
+      "source": "results/main/resnet18-cpu-json-v1/012/attempt-01-73378e3deb",
+      "sha256": {
+        "manifest.json": "7373c827ab4310c1a2f892ba0320712ac4f811f47a672f4d15f3524e12c76de2",
+        "measurement.json": "6cc9fa1e4040f708702a19359ed6d1c3348de5503974005c118985a02665234f",
+        "runner_status.json": "3a88173c726c1771279d71c68f53cccbd3aef2bda2648d3510332c5b3aef92a3",
+        "arrivals.jsonl": "e302850b3771c98a2777f6a45a2e75495788e26dad5e4c7a3bb7c11ef9df0dba",
+        "requests.jsonl": "5a61ac9baef49986a679203f1611a9f3529360d3368301b8ab4e2c2d6bfa1e27",
+        "resources_service.jsonl": "06a15c9d08b16d139a0071cdf290f3c3304cd8d53cf29a7661bf008dcc4eccbe",
+        "resources_client.jsonl": "36ba2db9fd92e104713df0f08c34e87c5fadde170c76492edcd702ac16b3b09e",
+        "framework_counters.json": "abbef0f97419aedf5a7ba5c4835c95c9b2574ef269371093341293823daf3bdb",
+        "summary.json": "11ef83d32ef7d1b6caa5be3d3e481fd3d28bbc4f14e4340eaf40cfb538f42eaf",
+        "pending.jsonl": "b0168afed880e769e520db5c58917fbdaf8e50c91bf00b913a90bcb7156eb841",
+        "disposition.json": "78076b99b764062c9612759955d6755d0bcedf49493de62da491fbc77028b18d"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 13,
+      "source": "results/main/resnet18-cpu-json-v1/013/attempt-01-0500003136",
+      "sha256": {
+        "manifest.json": "4ee76e2ae68575bb3c939abca382bdb1e8fb27f459f4186d509410d3c65035e4",
+        "measurement.json": "cc82c103ea4e5b696ffa21c7d29a15d4ae8edd604e2908ee7b4fa8a6b0135b1a",
+        "runner_status.json": "0cadee1c863019075240d9aa43e646be200678034a356e7f40f3b48e02e99aa5",
+        "arrivals.jsonl": "e302850b3771c98a2777f6a45a2e75495788e26dad5e4c7a3bb7c11ef9df0dba",
+        "requests.jsonl": "07e84048d6051b6601f13ee91c80d3f1187c984f6f209170ef58effe6ba90397",
+        "resources_service.jsonl": "24c940cbaae5744b3eca6cdb57d9602cabebcd95d43846bbf4fba9b3abf4c2f4",
+        "resources_client.jsonl": "ac4c6f359bef52a85524812c1b489180021cb943a468b2fe56d74db66a84e27b",
+        "framework_counters.json": "db89751154118bf22a65cdcd1051717e0085b662d783773ec550b3e76807d049",
+        "summary.json": "512384f77e18a5ae591a005bf2125059ea47377900eca6baf9493c2964cf6355",
+        "pending.jsonl": "14381de95d250602128005bfb3d8b3039d23dc984e1ac501b6b477012aad54ae",
+        "disposition.json": "8e21dd52cfc4292c6419aac30606676ade312f5add759d7df15244a5dcb264e4"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 14,
+      "source": "results/main/resnet18-cpu-json-v1/014/attempt-01-661ce740cc",
+      "sha256": {
+        "manifest.json": "a48bedcf0191350308119de9dc199b572be972df82d24999fa226b46b02a0be9",
+        "measurement.json": "0b53347d0131df43db2f9faf0648cc973b812ba8b5f67cc1632634b86b924fdf",
+        "runner_status.json": "88faeb5e873c23946e2750528884eeb9d33ddbe7e47ee64b5ff5db0d4aa148a0",
+        "arrivals.jsonl": "e302850b3771c98a2777f6a45a2e75495788e26dad5e4c7a3bb7c11ef9df0dba",
+        "requests.jsonl": "61bcb08113e8021b27682cee966a531b78e02dab325265e19ebaf6e971dbad54",
+        "resources_service.jsonl": "24e4bc4d498d78be6c047d4dd95e1ae751db1bd4a8dded85be5eba2019434dcf",
+        "resources_client.jsonl": "6247a558a7de2a061a46297060b29c3760dc905ca1140f614112fc54cb7cb629",
+        "framework_counters.json": "59f31ac13ebe7af6fe507751d3029a2e79a46d952e15becb608507d89090f0d2",
+        "summary.json": "a408adea553c359ef2cf848b8af2bd4296d67ed1192edde31e97c6fd4dc50036",
+        "pending.jsonl": "33c4a171de832d242c93ede56ca2c23e80e46817355feda3c9c1f3d4653af003",
+        "disposition.json": "30f19a7bcf2522ec19e845a14e974124e7a875b3ab56a9453cbe1f0bc729b88d"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 15,
+      "source": "results/main/resnet18-cpu-json-v1/015/attempt-01-91b0139bea",
+      "sha256": {
+        "manifest.json": "d618b8deb8ecebf48ab92802b3649365b1404257c286c90e09e302fbeb8295ba",
+        "measurement.json": "ce3c0fd0d25f1320d07fa103d76bd8030d96ded0a4a093653539f33253a2653d",
+        "runner_status.json": "f6e96b025f138a7829723a5b1caffc93bd91f019edebd3209cf5d2c3b7cfa37b",
+        "arrivals.jsonl": "e302850b3771c98a2777f6a45a2e75495788e26dad5e4c7a3bb7c11ef9df0dba",
+        "requests.jsonl": "2d0707364d37c50dd26a4ddf55551426499e07a199faba3c88ecb8097c146f64",
+        "resources_service.jsonl": "0890038f07e1459f5973892f68699dcb94c6251b9375a883225b5d8d7ea17d66",
+        "resources_client.jsonl": "4b54cbebdeaa708c6662c0dc124bb3a94dbcf5317b0f07b90c3ead7662e8a284",
+        "framework_counters.json": "db89751154118bf22a65cdcd1051717e0085b662d783773ec550b3e76807d049",
+        "summary.json": "c5ae105847380285964c7524d1d9ecc580b30f2fc2bd9c7478353f152ea7af55",
+        "pending.jsonl": "296c968eaa2f8915420bb98fc7905dbe144c5a24628832af1658c3708e527e70",
+        "disposition.json": "bad3e47660bb43dfb3c3ed0b1b09c00d67e345ecb195cc6b9c134a1e4afb147b"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 16,
+      "source": "results/main/resnet18-cpu-json-v1/016/attempt-01-8e79be45e1",
+      "sha256": {
+        "manifest.json": "7d6cbfe87f6831ffcc64d4859736c3c796895afeae9c2352c5621ba48235083b",
+        "measurement.json": "48dffdf8277ea0570c5f6e4253849113b08607efafbb345464c5bd4c81454c03",
+        "runner_status.json": "9ec17550a17cdc9b7cdb1560aad3b62242b831c7701c201db1bae4a006ce86dc",
+        "arrivals.jsonl": "cc861bdb90c4d35cc20778776113cad852f0653e277373af04c9bde8341177c7",
+        "requests.jsonl": "fd0055eb676e968f6037d69709db466506769ef9d0e97d39678a0b51ee09acdc",
+        "resources_service.jsonl": "fc1dd467243a3e798394243478a4632173ccf4f90af73c8787a419ce1b70e8ec",
+        "resources_client.jsonl": "5d333da2e54104bd257809d63bddd6db7167bfe27d28c2195354bcd3abf6f39a",
+        "framework_counters.json": "0a57e3ce1f8b7bc44b83a221e88e7036612ae6d823d3b78e82f406b5ff495713",
+        "summary.json": "7eb9a372712eeb26b54a64e3d17364f3cf7cec7127b5405a3366813d2bedd447",
+        "pending.jsonl": "cc9cfd73494ec7fc70f820e955ba198844a9c820cb61b8df989084dae80b7e0c",
+        "disposition.json": "7d11edf057adcebbd466ca8fd12356e4ed3151f67eee05f24825e76eeea863cc"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 17,
+      "source": "results/main/resnet18-cpu-json-v1/017/attempt-01-18e87afd6c",
+      "sha256": {
+        "manifest.json": "d07764fa777024165bdb3dd0a843b4fa79fd5b7c4a0cd17e9ee1a428d6107610",
+        "measurement.json": "41cfd8a53bb6514c1ddd8172eeb2100784dffeb064aa089f63cba7d35a18501f",
+        "runner_status.json": "29b84bb0366b8f7b130d2d99d18c991c2c5aa7bcc01d7e1ab08f19ac2a7edb42",
+        "arrivals.jsonl": "cc861bdb90c4d35cc20778776113cad852f0653e277373af04c9bde8341177c7",
+        "requests.jsonl": "b1c17ff016bcc96ba29f486f281f6852f81648ddf083ff3377be92b6cbb93dbc",
+        "resources_service.jsonl": "81d3e91e5edd0c3ab91876ce3626f51054ed292bf9c7e00e9ff6190f5519fcc5",
+        "resources_client.jsonl": "d910d6d276c956af14c14e6e03ba499a9b44a745430b3a704b884be2ed7ac55e",
+        "framework_counters.json": "090ccff4bff9160ceb88e85348afa90d1f462de158144fb1235016e60d9f99aa",
+        "summary.json": "3353dd92bf69b83e92147b230be22ac9dbe336886060b0a8c6820f8bd21f52b7",
+        "pending.jsonl": "512e27b3d777422a29693df468bc39d6f7b82b8fc234c8b2728be9b59bdeb1ac",
+        "disposition.json": "0a97cd1fe1662263bf74a120101dd87cc1015c1de9faed3b70cd854af9841ca0"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 18,
+      "source": "results/main/resnet18-cpu-json-v1/018/attempt-01-367dcf8b88",
+      "sha256": {
+        "manifest.json": "e3b1d378bad9a53a681ce128e0f42b838683f847f7737f323ca72a1a86084e71",
+        "measurement.json": "45ad06534ef5181005e33c19444bad137e39c9e8a500bf71cbd95dd324070690",
+        "runner_status.json": "f2ef9e6069190bdfcce22cc0a47a5dfc1951dd64c970f767a5c4a312377fa66c",
+        "arrivals.jsonl": "cc861bdb90c4d35cc20778776113cad852f0653e277373af04c9bde8341177c7",
+        "requests.jsonl": "9460764e3241bf111e2575594975b3d1454df7bd3e198b6ce3036afe8ada2de7",
+        "resources_service.jsonl": "fa1ebb520782a1f26dfbe0d8bdd9a171dd8aef183ea30a83d04f01dab55f3e66",
+        "resources_client.jsonl": "bcc4f7c06b88841802ba48991b2371fae848d56a2967b23eaaf77ba2ca98c05c",
+        "framework_counters.json": "7c1b7424be72cb1ec715735749fe58e97de9c9a6ff4766993a552600ac7e57cc",
+        "summary.json": "61e5420e6a11521df071e53f0737744d07c3a2adca7fd9465f9c4b78c866b6ad",
+        "pending.jsonl": "471f654cdcc41ef5d7980e22467e98bcdb74a8346f53e66e078e046904fa5066",
+        "disposition.json": "a6763f5463845a92b3ad59708364c3b66d94b33931b5214db7caec0e396d0952"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 19,
+      "source": "results/main/resnet18-cpu-json-v1/019/attempt-01-24191001e6",
+      "sha256": {
+        "manifest.json": "546b4c012ea45117df777a4b3e61479edf811b09aff719559112b940755dc7aa",
+        "measurement.json": "17ed9f8eb7275f26840953805fd66b412e3870e79f0918fed306fc75b998c42a",
+        "runner_status.json": "df22ceffe2f51ab7e25ba518473b0234e3788d77a2168b3f8c03b8977f44e201",
+        "arrivals.jsonl": "cc861bdb90c4d35cc20778776113cad852f0653e277373af04c9bde8341177c7",
+        "requests.jsonl": "9c84e0652ca66537c80f0a53afe29d55da5d1d98ed75d45ad10fe7d69ea66bc6",
+        "resources_service.jsonl": "fc6589637415010c67e8aef561f0fca4ae5f92303c834e2bc212549d27790369",
+        "resources_client.jsonl": "babbc4aee3037ec677439483ff083e70bd53fdae11c66f91dd5cd3c2c44259e6",
+        "framework_counters.json": "cb2276fa78027739e091f7c29991ae3fc7c391d60d18c361b5948c3c9dfa2a9d",
+        "summary.json": "a8b6a481dd41066e6ce8575a22b994d269117e183334ccfeac0a20765c831533",
+        "pending.jsonl": "bf9c914746d7dc4d952d8f5670271f6d9984d475d1f9f33e60a9ae34c0832b94",
+        "disposition.json": "50ee250c9aad413d7aaa12716be715701f5c1bff97f70a324282a07c9dacae37"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 20,
+      "source": "results/main/resnet18-cpu-json-v1/020/attempt-01-119ef48516",
+      "sha256": {
+        "manifest.json": "5514a6e01493f1d56c825a5852549647ba23158c1dfdeed83ab68b34b1402cf8",
+        "measurement.json": "3b1dfe6c75604f5d32f86c9979f31751d37d75170841c366133ca1e71f0298c1",
+        "runner_status.json": "d78180d8ae8bf4efd9307def76da7296234446d733159c4d9d5d7f283adb1ab3",
+        "arrivals.jsonl": "cc861bdb90c4d35cc20778776113cad852f0653e277373af04c9bde8341177c7",
+        "requests.jsonl": "b8766f624bba843c9ddf2f857b1a580e02bfae2b6683a35fa45379439dc99521",
+        "resources_service.jsonl": "e932e86ee9d681c89c2375865e7b9b9e4dc654e42b36cf8ec1f421f6ac63fb46",
+        "resources_client.jsonl": "9668869eb9bd7ec88e8044a20e5e29e7c5c99ffdcf7411175259f67a2b561158",
+        "framework_counters.json": "7c1b7424be72cb1ec715735749fe58e97de9c9a6ff4766993a552600ac7e57cc",
+        "summary.json": "714b7f5511fa97571826de0beda05b0fa2739dc79d52d7ead3d5814a5a8bd8a4",
+        "pending.jsonl": "4972cb9cc96be337cad9644388a479cf5317cc94fa16cbb271088a2063c81a36",
+        "disposition.json": "26c3a650a3ebe7d51af3fe3249163417930883065b8c651022e4511c35ef5c77"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 21,
+      "source": "results/main/resnet18-cpu-json-v1/021/attempt-01-be1c8dd6b7",
+      "sha256": {
+        "manifest.json": "90f0887deccf047a5c8a5f84018874c65d5a54e3536bfa410ec9a3b87710d2be",
+        "measurement.json": "d66e9ff62968ce0cbe8c456726078720975ab00d7bd8a58721aa4359c4e9f38a",
+        "runner_status.json": "da4dfdb34e9254de1142e7130c273b447e7e3b7d79b26ca74ce47555305f6a85",
+        "arrivals.jsonl": "ed18efd97515e45a70c1ae6f0c7928fdf0e583a0651b5061ce72418abdefc054",
+        "requests.jsonl": "cdce772274a6a5eccb4acf157b86a3660aec87e137c4ad3532da636bc7b7fc91",
+        "resources_service.jsonl": "2d3406f732916b38f2ac739cdb7ae85bdb6c4ea7e8416255153f6b76ed5e668c",
+        "resources_client.jsonl": "18a0d44f86d7efd13c9629b5ef2a23d9a6efd90fe1faa5b0e8449d3358b27cf5",
+        "framework_counters.json": "fcab1cf2b48a04ce4d8aaa8413ef96000d275a5e85568785f256447ebce44f97",
+        "summary.json": "3eec62f08c0802fd8d5f714312e18570f86bfb6d3f24bed8db1d413264301c57",
+        "pending.jsonl": "fa7a4a08b6e5171629320df219b02de131c82244c50259b47deb9b7983c3d03c",
+        "disposition.json": "5ffbb567fef74e8086b09394a2f34fdac7556d402d5e1e796046dc3b5858eece"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 22,
+      "source": "results/main/resnet18-cpu-json-v1/022/attempt-01-046ebc37dc",
+      "sha256": {
+        "manifest.json": "5e8c7212dba1ed9a8bf71546d06a320a101850d0aaea8b3d73186e6b0e0194e1",
+        "measurement.json": "b71fe319a65736aa5756af63108a12a07dda4fb7173afaf281141af2184d174d",
+        "runner_status.json": "8638a44e4bb60ad41d8fa984f46fa267dc9dd5fb020040f97f2cb7b73a1bbd1e",
+        "arrivals.jsonl": "ed18efd97515e45a70c1ae6f0c7928fdf0e583a0651b5061ce72418abdefc054",
+        "requests.jsonl": "bc1e22697d9796aee4c938879548e7f9fa624935360ca803252ed2ead1e0e5cb",
+        "resources_service.jsonl": "b9955f1fc3ca5e10c454a4f70c9df6fc0f8b02cf02bc8f5f111715feceac7d31",
+        "resources_client.jsonl": "792c2624ace7eaf94b77cf9b6767f7e54f5a15233168b56f1045c6ac3f60dba4",
+        "framework_counters.json": "79d47c660ba5b1171d97bea1752162f65025ad692c8645c74383abd5bb4e8d8a",
+        "summary.json": "06921e1dcc9e3f3bd91000c415393c03b1457ac17fcbcc06d15880db708756b3",
+        "pending.jsonl": "9e1198c818e8b2004cc3565c776a3c5569bcfbac3ce4cd2df790a361be1fa100",
+        "disposition.json": "e9f71c100bb5aa8477c84d0b8da5bc1449f2ff49e09c64bc8f7e7fdc1b0efaf2"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 23,
+      "source": "results/main/resnet18-cpu-json-v1/023/attempt-01-2bd71afaad",
+      "sha256": {
+        "manifest.json": "df1b161f0e0beeaa9f9e2b0a181417b77ec74b88aa207b7fe61482bae1f89544",
+        "measurement.json": "09f605c7f297a737907fcfd39da6188c4f3e2033ef6c3c287f9db2ff32a139ee",
+        "runner_status.json": "c595f56b15ccb25bf53411b7a39e09cc94a0496ba2c7d6096072da54c27e79c3",
+        "arrivals.jsonl": "ed18efd97515e45a70c1ae6f0c7928fdf0e583a0651b5061ce72418abdefc054",
+        "requests.jsonl": "d362bcb212180267f0d4f85daf148b74b044376fcf5a0298ac7e490bf47115df",
+        "resources_service.jsonl": "9d833989a6d0044aa1eae8ee59c2383f467e7a7b9da92d37d49c3420bed681b0",
+        "resources_client.jsonl": "1b0970ae58c14520685ba7784b36bf6edbf87567907d46d0b16d585da0620187",
+        "framework_counters.json": "b369f88e11cb8fb86a227d4acee2f55e0d4e5e069e4bfed05f12c62fcf174785",
+        "summary.json": "b7db7e499f0dd1f3e1d6b7d567caeda509d724c7c8892151cfca2dc9d6708592",
+        "pending.jsonl": "a35f4adcc8b6be0b5d395db932751f3d952b42072038de3b5d581670a5c9ef39",
+        "disposition.json": "fe47534ff4b8a1e7ce169b7ac7827d2506d6687378530e073fd26feefd4a7699"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 24,
+      "source": "results/main/resnet18-cpu-json-v1/024/attempt-01-85cedb3848",
+      "sha256": {
+        "manifest.json": "6e434df1e1c1e1860d9f99ebf49b2fccf4e52c76034cb5b883b0823073dfc0d8",
+        "measurement.json": "1c21362c21e2b3c8362083864d29317ae703b17e48a7690a37f0115d2014fa60",
+        "runner_status.json": "495d7fce1c47b1ecee85dbe3ea87befb694195adfc2ef320f6478114c5e436dc",
+        "arrivals.jsonl": "ed18efd97515e45a70c1ae6f0c7928fdf0e583a0651b5061ce72418abdefc054",
+        "requests.jsonl": "736cb2a9b04849834f6b472b6d6ac7d24ff486eeb91f545389e9a42fcdd85dc9",
+        "resources_service.jsonl": "9fd45a4dd515a5e25f18e84254f88eae9068bdbeb4ed637863abdabfd20fb4de",
+        "resources_client.jsonl": "a260dc05d5a4b378e9433c9168d7afed892f710cb7f15763a54da003c357c46a",
+        "framework_counters.json": "79d47c660ba5b1171d97bea1752162f65025ad692c8645c74383abd5bb4e8d8a",
+        "summary.json": "afaa15a959163aac9812bb7fc68abd2ac75b9e974f7ecd1ec874f6ddff8b3076",
+        "pending.jsonl": "2e9c70ed20fa0bd7af75c1ba8d5625831c328ab566d93cfd375f94ddec69916c",
+        "disposition.json": "9b2af1eb47dedf163552c93375181accd9c5ae8a6c0ce33cee09706f4bdcf287"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 25,
+      "source": "results/main/resnet18-cpu-json-v1/025/attempt-01-13a6e88d78",
+      "sha256": {
+        "manifest.json": "63e536fc5674449e410968ca12d73ab0454179642b3d062cbd7a2bd1c353c112",
+        "measurement.json": "3ab690aa32a581c5f8d9d9d0aff751f42930a48ae369ddcd5cf19ad0990bb2d4",
+        "runner_status.json": "68e289d521f55b9a33261c83e8265d768ac38ba515b2c14bdb1d547d3f78d581",
+        "arrivals.jsonl": "ed18efd97515e45a70c1ae6f0c7928fdf0e583a0651b5061ce72418abdefc054",
+        "requests.jsonl": "8ff0f1242e93ef1bf6133586940ee1896fab237bd488398dd1e4a9d43f4adfda",
+        "resources_service.jsonl": "d15ce2392a1fadda2c1f56192b27cbab584212655f1653585ff23532ca3d3da8",
+        "resources_client.jsonl": "51d56dd8db5326a8ea9712492bbc74bb7232b2a34c6da8f2dc81ec7132956e4a",
+        "framework_counters.json": "db587cfcf576c235023c24ed18856f17e3d4f65b4be638ca0b2ded46a5b9ca82",
+        "summary.json": "417b7d44e57cf989e57f3eedccd4c4219e11a14eba59c8d2f5afbe2de188d1df",
+        "pending.jsonl": "1fa6b9282934f27e368fd1267d18c3153e46a60d2a0e5d9aac625efa3cba4ded",
+        "disposition.json": "2a63b8cd5377e4bdf615e63807e4cae3951bf9cdd97ff7e85c0f47f8d3f744e8"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 26,
+      "source": "results/main/resnet18-cpu-json-v1/026/attempt-01-4f41ee2f26",
+      "sha256": {
+        "manifest.json": "0831a0269d32af9232b135d59a2579ea00ad33205de6a2d99e258077f9328109",
+        "measurement.json": "37cb09894298ade37519279d50487ab2e614c7fd810328cd483e9fe5e51b3fe1",
+        "runner_status.json": "4c052c828360f03960b080116b3c12d877b8035d7362a28da4e36320c9eb273d",
+        "arrivals.jsonl": "2da736e7d0b4e0eeeca00c579f3d40d1079e07c1b062a3c2aa6edd1c2163f114",
+        "requests.jsonl": "9b16855d7f61c4bf49667dcb141e7b24b7a81b0a4fc1d82be6bffbc3f866d49f",
+        "resources_service.jsonl": "e8cce45a12292ad0022b117eeb2ed42289864ddf79da6a0213affd52cebd0248",
+        "resources_client.jsonl": "392222a6d65573e9f16c7233549ac094d2dbb8c370d644071672f3073e9dd108",
+        "framework_counters.json": "35c6251e456c3d01a06c7c8516271c7509f9cd7571773a406e614c22ebbd37de",
+        "summary.json": "cc07eaf3e461d810b1d751560a49684e70b4bc602075702cb67925df153113cf",
+        "pending.jsonl": "fd0e8d1c921f563f1b9888df4dca9fac3d734ec4ebe2ee4022e232a0bf826d33",
+        "disposition.json": "25c3349792f4146a4116020ae37e1646ffb2c6ab595c3dc29153dcf2bb90e8e7"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 27,
+      "source": "results/main/resnet18-cpu-json-v1/027/attempt-01-92d21914d8",
+      "sha256": {
+        "manifest.json": "bc6d33be35e0afdebdd51de93d14739aa9f7e85f6a70464261bef057048292d1",
+        "measurement.json": "08fc45038ed526d000b1d367ddfd0dd2a8bfc50b465888855e03f3039a2d655c",
+        "runner_status.json": "fa8141093448f4dcccf41a9ddf3d045cef0af54c390b9bdf6a395dbaa525e809",
+        "arrivals.jsonl": "2da736e7d0b4e0eeeca00c579f3d40d1079e07c1b062a3c2aa6edd1c2163f114",
+        "requests.jsonl": "b97535e5f6bf1449c19200fffb0881520b04086d18a51cf25dd03a9183b251e9",
+        "resources_service.jsonl": "4f90de977c125c5cb24f50cee69f21cf06b818fdb0605abbc4084e08b3bf28c9",
+        "resources_client.jsonl": "497897a82ff2eec189aec0033fadfb7942614215ccc311a66f47d1944dd4312f",
+        "framework_counters.json": "146af5c2f8e817164bd6d4538825e40d9c75bd9e9bc64687d122055e1eff8a0d",
+        "summary.json": "8e881abc9701e41cb0e9fd4ffefe291d725f5350a0c7d1fd589ffdcba035e8c2",
+        "pending.jsonl": "72eb97af7811ed677866464bba5488f243a223fc6b7ea31c5c6714c7b2ff1a0a",
+        "disposition.json": "56f2e81963ba910c621c2e3d2b401338b2c4ec82f596438c545039852231135b"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 28,
+      "source": "results/main/resnet18-cpu-json-v1/028/attempt-01-71d97b7eea",
+      "sha256": {
+        "manifest.json": "f474888fc3802e6993583c2300e3279e355ebaaf44ead637dd1dbfe65ecbdcaf",
+        "measurement.json": "d608f7bc295fc2660463ba2ae0f5b3af996b240d386538752eac821a9915252d",
+        "runner_status.json": "874212805ed3aa0e1194faffc6992404e900d50374a5c9a9e478bac5e7edf997",
+        "arrivals.jsonl": "2da736e7d0b4e0eeeca00c579f3d40d1079e07c1b062a3c2aa6edd1c2163f114",
+        "requests.jsonl": "7f3165c313bcd5a820c63e8af514eb92da3e87b407dfad7763e45efe63e46d6b",
+        "resources_service.jsonl": "93c9713d285d42e58316adb9094e9215802b2a34be4ffdc296c9719abe5af5db",
+        "resources_client.jsonl": "8cad59f9e358d7667fa961fa7eafdcb0cf18f1520d9549f1fe2579fad99af03d",
+        "framework_counters.json": "35c6251e456c3d01a06c7c8516271c7509f9cd7571773a406e614c22ebbd37de",
+        "summary.json": "a0060ab38b481ffa84f1faea2baad70abe96d3197cfb0ecc094a537bf57dfaff",
+        "pending.jsonl": "1766e9204cb3356333810a2c56da287795f84acee946a16655f319261e2fd23e",
+        "disposition.json": "04dc2272de03c2e1cf50a2561705f05e5a548cbbe7dabbb4a4486cfb9ee514dd"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 29,
+      "source": "results/main/resnet18-cpu-json-v1/029/attempt-01-121de4f8f7",
+      "sha256": {
+        "manifest.json": "e1765b671f37a53b9026fedaacb7b9f5d08054b37e0c2026c708aca76e64398a",
+        "measurement.json": "d7bee287e7ff26aee085f588e77fb766a7efd26cc25dfc3e1dac55d0c9bc4505",
+        "runner_status.json": "26ca2999e76244f3e6d6d455481b4877c07686fe7c33dcda02aa2d5883e79848",
+        "arrivals.jsonl": "2da736e7d0b4e0eeeca00c579f3d40d1079e07c1b062a3c2aa6edd1c2163f114",
+        "requests.jsonl": "35a254fa5919fd3a6e7635bb6ba20ca9dfb8ae5b27a14299dcec420b72196b15",
+        "resources_service.jsonl": "4a3a5e27ff66836af26c7c84ca4c48fe2dfac5ca08f9a763d405ebe4bfe01307",
+        "resources_client.jsonl": "8382d303004a51cc215f063a5ef78442e6c6e56bfe28452488a001d3963ba824",
+        "framework_counters.json": "8c2d143773ce58c597a67941feca8012e16177388e8cfeeea5004c1c4e2dfdf2",
+        "summary.json": "17ac92f5dc6a02a039e2ea082a658aa5e9bb63a958f9b37421eb72c3c208287b",
+        "pending.jsonl": "217ee9a6bcda16f0ca84c0bddffd6408cb511266dfd3849f60a4c7ff8772d9b3",
+        "disposition.json": "f5b11eb8dafe794222c36e6f45e316e8a39c779a113915c4fab90508adb97ebd"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 30,
+      "source": "results/main/resnet18-cpu-json-v1/030/attempt-01-18dd787e28",
+      "sha256": {
+        "manifest.json": "e5182fcb36ccfffab309d623614c0fecce3228ae8d7ef1eb58084db2595d7af0",
+        "measurement.json": "794b415867c31025860f79e9c8d5027015f55a1e548ae0708e6ccc5b111d1d84",
+        "runner_status.json": "89d2553b80e5fe4144d730b1ec22f08ce7b3ca4cd11d8ca51a297fc36d21588d",
+        "arrivals.jsonl": "2da736e7d0b4e0eeeca00c579f3d40d1079e07c1b062a3c2aa6edd1c2163f114",
+        "requests.jsonl": "23ba227664c331134c3d440bd070f9536b018f4f5f0264ca2e808e718d745154",
+        "resources_service.jsonl": "1e63bc7649074696ba40bf3ba869ae89cd599722dc1dd92b01742d352c686e11",
+        "resources_client.jsonl": "f7db006602919085b96636a259f477f9d3741cc347866e1695fb71fa67d0296d",
+        "framework_counters.json": "f264ef53903949fbc2f5aa9592b97ea1c96b74296520c4f0900707675bf5413d",
+        "summary.json": "80b3141976a62c9ee1336547e01cc5d85b192638a7d8854ef43525c33b954457",
+        "pending.jsonl": "b99935a67af163f51a3c3ac5918e4c95d08219e91fb9923c8dcb271b4714b2ca",
+        "disposition.json": "963fc29c09a4e1bdd17e049126b8b2f5810676040a4b6036d6dfedfde4f3f48a"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 31,
+      "source": "results/main/resnet18-cpu-json-v1/031/attempt-01-4106ed907e",
+      "sha256": {
+        "manifest.json": "dba6943ecdb2ab56e4295c9ecad50b96792a229a87b2c6943c0a16d74be35a9f",
+        "measurement.json": "c10490b184882b297e242ffa87df5ecd6b1f5ef4761bb5d8704f5cf0a9de4cd2",
+        "runner_status.json": "16fd8e4aa7f500f6ef5b7ddb14342304c2b1b67eee41bc07c9793881036a4d7f",
+        "arrivals.jsonl": "ed93b2ced3c4c3d3906f5fced2d67fee0edfbbb36fdb3bfc61aa28a0b28c9f2d",
+        "requests.jsonl": "5492439dab755ddd394dfaee9f604d1e0d1ba84d8db9175d90859b1fc084d789",
+        "resources_service.jsonl": "3f47279ebb5380881c64132b7be7114f5f62095b4c65ace9ff044a81a55e860d",
+        "resources_client.jsonl": "de5c0fd75ccad55f17e509f4302ae91d4f49bb5a2efcfe3688570e6d0e2aaaf0",
+        "framework_counters.json": "0d8ce0ae5c12241c2c5029e71def6a43ecd155eb40dda90a7c213dc2cc096973",
+        "summary.json": "98a8ebae50831106e1c947cdbfa7af2e903b80019d2c196ad5698f71a356975a",
+        "pending.jsonl": "a612c7dbb8cdf7d98c312ff29f11b313c796f890c5599a72744b92ee413cb8f3",
+        "disposition.json": "27260e9ec23a939360a7279c2d45a643a41283a373cef1776a24b1f010c478ac"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 32,
+      "source": "results/main/resnet18-cpu-json-v1/032/attempt-01-44462c5ab3",
+      "sha256": {
+        "manifest.json": "a23824a3b0258a41fbdf5d432f588466b49b8aef4bf348a300444e6488e1fc6b",
+        "measurement.json": "2ecda0fed61b7bd18da76c4b9d906eedc8c54b839bf60b82f18ec97f73e64e8d",
+        "runner_status.json": "ac8adf49c0f2eea06f9579d8f41c25083c8ddd6348465a80b565818b1552a6d9",
+        "arrivals.jsonl": "ed93b2ced3c4c3d3906f5fced2d67fee0edfbbb36fdb3bfc61aa28a0b28c9f2d",
+        "requests.jsonl": "ea319d0a3b6584aa247c97ae7ef10deacc5b1de8031b49ed1be015190005246d",
+        "resources_service.jsonl": "9910ffcf3a529493ce3d8e795978f67c22ac299967f81e504d798d981b311182",
+        "resources_client.jsonl": "d7c279db1e4c2d1b112c7e34ae0242cb21be6672ba9210c80a3a8b610bdde1a6",
+        "framework_counters.json": "713ad606ffb9f37653235da3410865cfe9e4fee311c5345df1669c23be5e927f",
+        "summary.json": "69edd9372d5ebf12b0bd428a4fec85587cd590edcec9f035649171397c076b54",
+        "pending.jsonl": "344e3590164ea2b55f13d36d953f887d513cb8260f33e97e2c43ba3189f99d0d",
+        "disposition.json": "81bea85d01284a1209f4cf3eb39c494ae420832d56166640a24719bfd392c010"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 33,
+      "source": "results/main/resnet18-cpu-json-v1/033/attempt-01-32ad7b6139",
+      "sha256": {
+        "manifest.json": "c7f0760b9aa3d2c941fb237873cfb610392ab3ca16e8159cb68c873e0819b476",
+        "measurement.json": "f1e556dd6a83f507b493e788fd8999f29303c9dfb94c490d24bd1b39f44b77bf",
+        "runner_status.json": "d8dd7f3fcfa335dfb0b1af12d32ca8fb3d933f079ba8a39fc9c3c2f69c376f65",
+        "arrivals.jsonl": "ed93b2ced3c4c3d3906f5fced2d67fee0edfbbb36fdb3bfc61aa28a0b28c9f2d",
+        "requests.jsonl": "42080b7ab0d5b1663134df475b88e05d62492ea1eef35c9a0aa2ed547b085460",
+        "resources_service.jsonl": "0f9084bf0ec79609505e4179b860236321d51df59fb2a16aa664d30feb797cfa",
+        "resources_client.jsonl": "f7c2ceb7ff270b8f9d7b13a2cce21eecb020b626a97c9f28aa94dbe442dcc483",
+        "framework_counters.json": "67e318c598d22d6f79c0d8ceb426398db1ac47b11e3de6d77e552ed848792003",
+        "summary.json": "8901b8c8b326e9500557128d988725ffaddeda2717c01c2de59bbe61598c6276",
+        "pending.jsonl": "c3a51a886a83af69080ad270b8487f341baed79b292dcb19a0080ac664ead571",
+        "disposition.json": "d1e19cd34b3e8b8c9c387eb97746de16b39eb818b7ec19edd2ec302208f8e749"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 34,
+      "source": "results/main/resnet18-cpu-json-v1/034/attempt-01-5af01703ab",
+      "sha256": {
+        "manifest.json": "d2c31ceb073ae297f70b4be74cc20431ff55e2312b043738b388329e8f01a6b1",
+        "measurement.json": "23271d8729d133065b3eca061db38b24c9976c8f8a5783cfe28a2c707442f91b",
+        "runner_status.json": "4b1220b91a87abe5fe9b43db00a3f8665c9449302202504606ddb204ae1b353f",
+        "arrivals.jsonl": "ed93b2ced3c4c3d3906f5fced2d67fee0edfbbb36fdb3bfc61aa28a0b28c9f2d",
+        "requests.jsonl": "640a4fd521c7c9a66a823b378225e431b7c59fcd70ee1b8c361be5186662bc74",
+        "resources_service.jsonl": "67a71f8590f4b84e1571f74f54c75649e07122d48b41ffdfeb83105f12ed5dad",
+        "resources_client.jsonl": "25a1eaf6872c9ce0435e65837873f73bb96f0cf7f2275baef77a49f016358f14",
+        "framework_counters.json": "67e318c598d22d6f79c0d8ceb426398db1ac47b11e3de6d77e552ed848792003",
+        "summary.json": "a9970f447d6e106d9f9c78d97ee0e716118f9057a1ace7dea561ac2f902cecdd",
+        "pending.jsonl": "3ed49530195c33f23641dbc618a869a4307e84db22ecc2973eca4ddde7a4a674",
+        "disposition.json": "82a37a82a3f77e580a436e643d2e044852cf8f836a4d5efbf5ff80f49f130147"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 35,
+      "source": "results/main/resnet18-cpu-json-v1/035/attempt-01-c0a5f19c45",
+      "sha256": {
+        "manifest.json": "63f12d09b4c5724424aaaad7672fed3c78d9a8b0bf1c20663f2d3146c551c30e",
+        "measurement.json": "b208132705e7a9353030de0c9496d36ce19bf43d4fd427e3263c6280e94a7c46",
+        "runner_status.json": "9665dba53fca86cb69f2f07c2994aae3ffced5f58fcbebb7dc01907a644348e2",
+        "arrivals.jsonl": "ed93b2ced3c4c3d3906f5fced2d67fee0edfbbb36fdb3bfc61aa28a0b28c9f2d",
+        "requests.jsonl": "8996166b50a2c4e4cd600a306593862da5513018b43efd45ea3601c0b82af37c",
+        "resources_service.jsonl": "359978be5c67c36a8b23e0413a0f9fb413b0117d7e1881bc9a3b19a780cba5ac",
+        "resources_client.jsonl": "3316dde66431e96ef896312029dab25c0471bdcb9a667605122ec78e6836720b",
+        "framework_counters.json": "67e318c598d22d6f79c0d8ceb426398db1ac47b11e3de6d77e552ed848792003",
+        "summary.json": "19d343060bab1f2eaee0968f7623e931744f9bd7487b6b0b9d06f4c98691823a",
+        "pending.jsonl": "ef7b12bbe88183df529e56c4bc152d6563fdb9418fa4640b7fbcb3eec66e6a4b",
+        "disposition.json": "6a3b73d51c04ad98ed94adf4071612e1afd1a90049599cd26132dff6d12b9d5a"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 36,
+      "source": "results/main/resnet18-cpu-json-v1/036/attempt-01-ca38850ce4",
+      "sha256": {
+        "manifest.json": "b2f2bac555affa6d6df5e2628226d0b2c5baf6d81296fbb9124b7589d77201df",
+        "measurement.json": "2533c96c726d7419c95e433e97f36aaca6e51f8c711626a5b345042f3fe9a2b0",
+        "runner_status.json": "6e95d4bdc090dbc08fe590f1338a441f4caa6ea98eac6f1e60eb4631b88195f4",
+        "arrivals.jsonl": "8d8d8a703eacbae6886bae96426c8b5844074695dbd411f7fbcb95784419895d",
+        "requests.jsonl": "44737b3c8baf2ed6b1edf28202a05972f53f6eee441637c7c37cce9e2ae54882",
+        "resources_service.jsonl": "21b6b477d50c4ae82f4cbff25d53f04d5f8d942ad283d1ee9a7fcf5613a6cf08",
+        "resources_client.jsonl": "2d5311b3e12838d65b9d0c45c58f321892a280341f3576dbef79480bc41ca296",
+        "framework_counters.json": "6b7344fe6bb552d7b9fe3df0a428e9709bfdd0d291841aa522523e5c5f78c62f",
+        "summary.json": "63ac62c77a71500ce59e5ca787b3c19f149859df502d441158b460cc18c10d27",
+        "pending.jsonl": "d5d2b5f976c9dfa5c046cfa264dc7b9a5eade02c29ac09c280805ce41645e0dc",
+        "disposition.json": "322fcf98af51220b09e2aa10520cea355df97e8b46e217f80bf7e96d34736386"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 37,
+      "source": "results/main/resnet18-cpu-json-v1/037/attempt-01-06b95f636f",
+      "sha256": {
+        "manifest.json": "204acbc7f71fe071b9b7beeff49b7177dc8c3ffa0a071b706effce06ac10c269",
+        "measurement.json": "299b86f2fe7f0311114a87365e67f09368ab85ef1ad158cc567c7357d873db53",
+        "runner_status.json": "9782a8bfa9573be7267c10e8e2a89ad51be279994970647531d906501f0ff726",
+        "arrivals.jsonl": "8d8d8a703eacbae6886bae96426c8b5844074695dbd411f7fbcb95784419895d",
+        "requests.jsonl": "a8cb02394b81b05857a6a5f6535a8287ac683b6baf520da652c5da98f39e5109",
+        "resources_service.jsonl": "f1bf134301f54e58ce9ce3d1c16e9122f2edb3b7365c56669bdbae4a4dab185c",
+        "resources_client.jsonl": "57c19e2e734264c1b10809a1fecbf768aa1ece8adcd3c9e7ae016ef9496c6768",
+        "framework_counters.json": "6b7344fe6bb552d7b9fe3df0a428e9709bfdd0d291841aa522523e5c5f78c62f",
+        "summary.json": "6680914bde72110a38e22097445ce617db5b71da0a2c1c19a63dd0c3618ae45c",
+        "pending.jsonl": "78d253250934649dcdb7b821a063dfbd80501a52eda2e3285e6c76edb86856b8",
+        "disposition.json": "c97cc693085dc7ae4888418045e1fe905d12b14def445a9cae1bab5188aee164"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 38,
+      "source": "results/main/resnet18-cpu-json-v1/038/attempt-01-07ff913aa6",
+      "sha256": {
+        "manifest.json": "d78b461757de50ac365df6c122124a1fef06f09436126a85de7459ba807d6e5f",
+        "measurement.json": "a8bbda5078dd04e0ebcf4fc15be0947f3c2968faa47b06c57983022757a3dd24",
+        "runner_status.json": "e8913a94440c572a4d9194ebeb1cf08b868eadb2fb5d1b5f00955e3ac5039ac1",
+        "arrivals.jsonl": "8d8d8a703eacbae6886bae96426c8b5844074695dbd411f7fbcb95784419895d",
+        "requests.jsonl": "138e4698559e1474e4339cd4d64b3da37d18bc74f97cbfe5d418dec2161e47bf",
+        "resources_service.jsonl": "b7b0af625395f6bc8dd67524885a0acc77742a6109f162fba269df4a7edae226",
+        "resources_client.jsonl": "a125a392b3a540647375bdd29c6ce77a1d2502021fcb63c5b4c43b29ebb6e6ca",
+        "framework_counters.json": "c939f46832abca643d0b7990db4674c3d274a044e9334dd7d774d258de815816",
+        "summary.json": "52a34991d707c74cd5a3435572aca4ea3b24e5dea00c79b80c4d950bdfc7a7cf",
+        "pending.jsonl": "f38c7fdab27920c9b414a4a099f840869360b915ac7b13931f65fd7b4c121f75",
+        "disposition.json": "3b19661828aaa670366ec30189ff448c2a61a83ebe01caa0d8fd8f6493e5cc50"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 39,
+      "source": "results/main/resnet18-cpu-json-v1/039/attempt-01-7a966f0702",
+      "sha256": {
+        "manifest.json": "113c64bd3b0e980a50dba00af8df573db69cee5f22376dfe2111c8d584927413",
+        "measurement.json": "665ef434cbd2ca8f7a06339538cf8b1d0ee7a3d429e50128c80f459c9e0fb571",
+        "runner_status.json": "d4721ec82b708bec4f3436d9380debf997ecd157a17ffd3777fce6095f5a7014",
+        "arrivals.jsonl": "8d8d8a703eacbae6886bae96426c8b5844074695dbd411f7fbcb95784419895d",
+        "requests.jsonl": "e0669b3f6ea31bf409053931112d9328d7a3ea056dc1ce501276b143d8b7fc4d",
+        "resources_service.jsonl": "bac4c951ce07fcd64145d762029bef12e673fed9a50f9d6b76f96791e5bd0f7a",
+        "resources_client.jsonl": "638aa8c5f5a02d1784790a55656915cfe88cc065059200f214e2bcadf982cbdf",
+        "framework_counters.json": "6b7344fe6bb552d7b9fe3df0a428e9709bfdd0d291841aa522523e5c5f78c62f",
+        "summary.json": "1ef8095def1c693f12d97fb985a774b74a6758f25553934f40a792743fbcf369",
+        "pending.jsonl": "bbb0a535af983e7762faea467af8b937a1eecae5313333f41d971bb06d055dd9",
+        "disposition.json": "e70f195dcc8b822bd6787fcffadbe754b5e5c938e81e9257d11c4cda3e503071"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 40,
+      "source": "results/main/resnet18-cpu-json-v1/040/attempt-01-0a5e92ff1d",
+      "sha256": {
+        "manifest.json": "b47d5e986f7642b5fa1e81de0c07725a6ed713900a74c66cf8c938f074350d83",
+        "measurement.json": "8bf241ef2e183b396e0a5326cc22e4991b4937ce10c6b8212e97a45f6bdd48e7",
+        "runner_status.json": "9b1d149f292de032a8b4db720dcc827e7000e290ea5b6e1e6f3ea53aeaddcb54",
+        "arrivals.jsonl": "8d8d8a703eacbae6886bae96426c8b5844074695dbd411f7fbcb95784419895d",
+        "requests.jsonl": "715315bec7c922503291d54ec3db51bbe01d4f2489b259a11970c9878cf5d1dd",
+        "resources_service.jsonl": "63b51de7bf82e1eea69fcfef5bda789df01b07b0ce790a8eafe32a84d946ea82",
+        "resources_client.jsonl": "cc6c3a66aab68fa5309ae9a8f179dee99ee9432b9d161f57a6a42d099ff53281",
+        "framework_counters.json": "40d41b4edb1774e8361a03e89a50bd236bd2cdd4c673a95465fab57957afd27d",
+        "summary.json": "e9bbfe4729391211a375ebb8c8dd1579fb12d2340ccec7e55e3278caa9c6cfa7",
+        "pending.jsonl": "315992bc72e30836f704b29a3bb9769cf25c12a1f612222adb6905708b229c54",
+        "disposition.json": "88b1162606cec7ef3e1a44f487f16e4aa73df671aba1fa906ee659f3044712b1"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 41,
+      "source": "results/main/resnet18-cpu-json-v1/041/attempt-01-955c0f0bad",
+      "sha256": {
+        "manifest.json": "9590a49b192812046c2eb7be367dd0ae3c416e4d10b87e8742a62029132fcbdb",
+        "measurement.json": "81b0dd631214e21b76b6a834007f5dcfaa997f62907f15ac2b28da1c13f48d7d",
+        "runner_status.json": "edfd654dc76e7ae708c2b45d9bd903eb8be55f89de45826b5643280686336c0e",
+        "arrivals.jsonl": "b65eaa1b860c5357b525fdfac7811f51c6ce3438468c069e1f5cdf48b8cf3f3a",
+        "requests.jsonl": "4e1c4e29b7e6da97a01baac9dcae72baea3116da15242d79e5d0fa8d51a09f11",
+        "resources_service.jsonl": "9d5e1ea6d1f1c56893270ca12da6d23599638b05812da285e6259d26d6bc18d8",
+        "resources_client.jsonl": "5cffb5bc608c3b4989d55bd79f6428eb2efb6e59e79328c1617803e845e6ad1b",
+        "framework_counters.json": "d9db0ced3223642c8266eabff9a3d103ca3fbf5ad19194ba0601223e7e23f403",
+        "summary.json": "954541e39beac144125c2bf89169781e1294f15132cafc0e79812d59747993b5",
+        "pending.jsonl": "d73051f4acb1006e4faca9c1e4ab97bad8294a4f2f37176b8376e30796fce4a5",
+        "disposition.json": "f42104c649bb17782fc22690aa3100e42e03958f5d15aff540c1c394783489e4"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 42,
+      "source": "results/main/resnet18-cpu-json-v1/042/attempt-01-d8fc4bc665",
+      "sha256": {
+        "manifest.json": "ca8d5972aa770b05645544f27bc5ceeab1d79f8799efb7b05954beb80b8df87b",
+        "measurement.json": "9fb9db967eb9608aae2d378aaa936b7740119cd021cf5cac31904b77cdff703d",
+        "runner_status.json": "d3c54e520e56e75324ef8557c5ddb50c5f8408a18b9d9bafca53cf87d625d7c4",
+        "arrivals.jsonl": "b65eaa1b860c5357b525fdfac7811f51c6ce3438468c069e1f5cdf48b8cf3f3a",
+        "requests.jsonl": "f0d692feed4f36e6b6d05e7dbe47db97b150d26be60ad7136f371881cc56d24e",
+        "resources_service.jsonl": "86089d671792b73142349785dade26e9c5d78e3c40dfd27e780ff67af32a7446",
+        "resources_client.jsonl": "1421724da9626b492c0093af422b7a03a5ad9785fa5eaa6f1d97a0fd6a56772a",
+        "framework_counters.json": "db89751154118bf22a65cdcd1051717e0085b662d783773ec550b3e76807d049",
+        "summary.json": "c747df518c24ebb319728a2b279e671574c953bc65fddc1529328946f54ece90",
+        "pending.jsonl": "ff7dce8bc649aabee1fec53f998360e89a1422e2c0686625e148fb97b79e3604",
+        "disposition.json": "76aab4dab0fa5e1e65d3326cde54476b60b18516b53874b3d1d0c9215c84a32b"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 43,
+      "source": "results/main/resnet18-cpu-json-v1/043/attempt-01-b15f8403a7",
+      "sha256": {
+        "manifest.json": "2c4c3d23d5ad411fdada80d068d58118c47636d577e0db6d5e3fe6819e54fb48",
+        "measurement.json": "374cfba839c0059d961e1be284fb454fb85e3a41c89d6a2c0bf0ae5a18c13586",
+        "runner_status.json": "c9c0bc19a0843c811e98e3fc67519ef29ba2ad5bd66f735b89f65255d048c3c5",
+        "arrivals.jsonl": "b65eaa1b860c5357b525fdfac7811f51c6ce3438468c069e1f5cdf48b8cf3f3a",
+        "requests.jsonl": "afa89ba664d9a18b4593bc98d085dd4c2a00dd3310651bc54149545f930265b5",
+        "resources_service.jsonl": "d6ad7367ffa209961394b77857a2eca51b7fd67fbfb444e7e460660c8c4c5b24",
+        "resources_client.jsonl": "4a2d7fad5396b6e2664d56a19006b2e56b5ff5f59c7fc4974f473f21786f1951",
+        "framework_counters.json": "db89751154118bf22a65cdcd1051717e0085b662d783773ec550b3e76807d049",
+        "summary.json": "56e6f2a1a4d486e25d49e61ec7e505e9fdb8055afcef8a56a64d4256a18b87a6",
+        "pending.jsonl": "a153465149954bd9d1cd7ff42181a900f6e0dd154033ee018be17c5f15cdca19",
+        "disposition.json": "a2bb378097df0c02b2fc8fca7e942b82ee4d68979027b7e9cf60eb6a51d47a16"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 44,
+      "source": "results/main/resnet18-cpu-json-v1/044/attempt-01-5a9c102835",
+      "sha256": {
+        "manifest.json": "ad4121246c22e58917a1ce16456d686325c64ae61ef4fb650a3fd80b02303910",
+        "measurement.json": "7a78c02b08a4930306de4b0eb1f0a581c96bcbc70dcf11e067d3ec49939080c2",
+        "runner_status.json": "4ce7b6b4378a275e2042baf79883b1b052dce2138596dd6ef38064f3597194c3",
+        "arrivals.jsonl": "b65eaa1b860c5357b525fdfac7811f51c6ce3438468c069e1f5cdf48b8cf3f3a",
+        "requests.jsonl": "c46eebb1a6d853f112582eed5cc91f11be03d187a47e032b06e4dcc7d075db0c",
+        "resources_service.jsonl": "62dbb5d7f5a1c7e2b4be7bfe48c4a10d1bd2477ac04107df9c5ea4e3cd047d7a",
+        "resources_client.jsonl": "86f4bed487f090ade8c33d4bc820a98f86174ad412054a0700a59085b8bf7d12",
+        "framework_counters.json": "5bd8e6d6beceacbf6d78529069c2f5e1fe465bd673f05e747825daf65fa6d8f5",
+        "summary.json": "1469e761d21946c609b839e294f4b1f75782cbcd31e10e81694b300c521037af",
+        "pending.jsonl": "b971ba7bb665f264bbcfb810168b3888958d8469bd96b6fa6c2ee8cd69519430",
+        "disposition.json": "e5ea47fc025b14400667140905ba98a0a80cb8fddcb9b59495e212a602fceab9"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 45,
+      "source": "results/main/resnet18-cpu-json-v1/045/attempt-01-75c7b66eba",
+      "sha256": {
+        "manifest.json": "aa83616c9bc8a650748caa861f5838b84f9e1b34bc7253c8a8e42295f56de4c0",
+        "measurement.json": "5135af3b72a012ee75219f1727cf8e72e4130e0722b6fafe5318c5a41ab3e026",
+        "runner_status.json": "afec8e750344b2f5b129b841a1e9e683c3a4995e6d68569698e0626b04ed105f",
+        "arrivals.jsonl": "b65eaa1b860c5357b525fdfac7811f51c6ce3438468c069e1f5cdf48b8cf3f3a",
+        "requests.jsonl": "18367e10bf387654f0c68e1fa4721377612192a9de534546a86ac558baf0d74d",
+        "resources_service.jsonl": "2ed566130c05a3427028cd35c0b849ac460d29af56e1879f98fa2bd204382e47",
+        "resources_client.jsonl": "856471f1c86f96e8d8f2fa5d2927ad125bdbec8a2ff95f57b604876a4aba7532",
+        "framework_counters.json": "db89751154118bf22a65cdcd1051717e0085b662d783773ec550b3e76807d049",
+        "summary.json": "40af9cdf24516501b7a9985c92deea0c3ccdc254361d776e55fac4688de43a0e",
+        "pending.jsonl": "4bdf0c9f390095b9d21d1558e1545a8798d542759e08d3f6c3b6250c37146fca",
+        "disposition.json": "1866822d779f0d0f7ccaf9d7df9a7df60b3d88b925c9aaf5b080ec116ba5c59a"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 46,
+      "source": "results/main/resnet18-cpu-json-v1/046/attempt-01-69ecee9e62",
+      "sha256": {
+        "manifest.json": "398b3c5af20e8630cd744b19f3e95f12e34bd3033675c85d9b26a4d4f75e32d9",
+        "measurement.json": "35b5ffaa756dade254f4857f6174a2cf8ac57779957ed6be340564acc91b498b",
+        "runner_status.json": "a10845b97468a66aea90be4266cc2ec9d63b5141bf9f9401fc45649f71933b8c",
+        "arrivals.jsonl": "6c217b87b7426af2091b75ee03fd8037fcb7b0e070650643b4ce8a447f1056d1",
+        "requests.jsonl": "116a986bbf79b8eb726df6172605c22954e3acee3ff25fd04a42247f6ff36ddb",
+        "resources_service.jsonl": "bf9ca45bbdeb97d82631c931a9f8b028b973a19b8198dea39829a7aba4bf3a15",
+        "resources_client.jsonl": "1cd46ac0d8b0e3c5c861b7d5cce8beffe10d64f4c07b423630cc2cc9b2d0a5c7",
+        "framework_counters.json": "7c1b7424be72cb1ec715735749fe58e97de9c9a6ff4766993a552600ac7e57cc",
+        "summary.json": "76681181523d7bf697e2363715acb01f105e09124c97a8ee56e2a9f9acea1e66",
+        "pending.jsonl": "acab9fb719173f5b6da2b42079043397a04c9cb65145ca78bb446cdffe78916a",
+        "disposition.json": "cb584161c92d9fb7cb0d2c66ef65822b3c8a91d3754db25343991adf226095f0"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 47,
+      "source": "results/main/resnet18-cpu-json-v1/047/attempt-01-eeaaf84ac3",
+      "sha256": {
+        "manifest.json": "7be0c0e645c2ff5898b9a06662f1b088a5b12fa62cf20e89d64d79b896993f7c",
+        "measurement.json": "dc53b50e5d814885a0d33b2a3dfd942db0ba7cef05a0aaa37970736166a73e7d",
+        "runner_status.json": "b9eb05388cbd060561e24e5bbf3a29476de32a3c0042bca3cc3d4d8d1a258c79",
+        "arrivals.jsonl": "6c217b87b7426af2091b75ee03fd8037fcb7b0e070650643b4ce8a447f1056d1",
+        "requests.jsonl": "c5e4f3fd748f6cbf86a3314a893671b5628014c296f32e19340e398d0fe9fddb",
+        "resources_service.jsonl": "1977693f7e3748cf80224457a702e0079fc683f4f739dfa3cc01bacc3e8bbe63",
+        "resources_client.jsonl": "f5aa845b934430f443c25ae602b861b662329a7c96fb4f4fbe2a9be2d2159f50",
+        "framework_counters.json": "01412e75609df7ae5cb60fc1e25c5bed115fdc5b3500fd9c0bb96f23b0946b87",
+        "summary.json": "380a219acd2f30971d58f05dd8ef51f2a113c26ff5ac8a500cea21e3434e2c26",
+        "pending.jsonl": "b638feab9aceba4be87119c8ced06445cb159762a163c1954a0d349de0528177",
+        "disposition.json": "81da0e03e7a0751d1283c2a3da48499819f7cce49480c597d4df489f53fabf44"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 48,
+      "source": "results/main/resnet18-cpu-json-v1/048/attempt-01-eece72dc2b",
+      "sha256": {
+        "manifest.json": "5da0d7f24a281af3bda265d1db8d263361bd21f6e86b8da831fbfa8deaa42170",
+        "measurement.json": "3332f2687798ebd14624d7484c7cbec1a613df8b0cf5a65ee87ccbb75319c665",
+        "runner_status.json": "d53c5f40ce913bd34e9cc29f93993492bed796eb05dfd68d7b8df0dd6ac506c8",
+        "arrivals.jsonl": "6c217b87b7426af2091b75ee03fd8037fcb7b0e070650643b4ce8a447f1056d1",
+        "requests.jsonl": "95315dc06f5211f24813cc9bafb2552b7a1f8cc08e1a9d4b7d0f0f9110feee08",
+        "resources_service.jsonl": "587eeb9afe460dacc8b2aa332e05afb21dd3e0abd247797bb59444d6799de29b",
+        "resources_client.jsonl": "57ca9c65dfa697009e8532025b4828d5eaa80d81ade6963740a0fbc423c0bc5b",
+        "framework_counters.json": "7c1b7424be72cb1ec715735749fe58e97de9c9a6ff4766993a552600ac7e57cc",
+        "summary.json": "d042050c85850d4b8ad58d5bbeca6aa5769d874a6f4137450847136dab8545bc",
+        "pending.jsonl": "62ce30a60251ca73d85261a9df89fa0ee19779af4e52c48691b7f51d53e6d50d",
+        "disposition.json": "bd26215037202a2acbb25fabb91c1ee2624073dd86f1a157776067f4167714d7"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 49,
+      "source": "results/main/resnet18-cpu-json-v1/049/attempt-01-2f416c46a2",
+      "sha256": {
+        "manifest.json": "af4d7115973b5fd9b02dc792a3c8df902ae59964727cd8e4c52684d1db3b34d0",
+        "measurement.json": "8d073049dc0915dd945d03e662f06519702b25b6b612232d9e459e200741ff3f",
+        "runner_status.json": "db67652397b71695b0f825fe83062cabfd4df9b95b8e4d4443b37e4ad04ba1dc",
+        "arrivals.jsonl": "6c217b87b7426af2091b75ee03fd8037fcb7b0e070650643b4ce8a447f1056d1",
+        "requests.jsonl": "f86cafd6c44774fa091e6bcd11c7025c3994e13cbb78241a5a04d8ec27bf27e9",
+        "resources_service.jsonl": "9382a0cbe270fbb8fde01c68c5403cbd0f301620804a5deea24dd8790d297af6",
+        "resources_client.jsonl": "8ac48a9623d138a90050ef5991d26bb802533fbc9809c587f9b15c763bd257f9",
+        "framework_counters.json": "0a57e3ce1f8b7bc44b83a221e88e7036612ae6d823d3b78e82f406b5ff495713",
+        "summary.json": "dfc0c5a98b07ba0e7a4d9552cd07d7674bd99957d2e53661731e51199af15430",
+        "pending.jsonl": "6c11a3f250f713b032a362a18317f763a171b79407e42647c4eb1723705b927d",
+        "disposition.json": "22939d7a826296a831e2d87446d17921aa1f044c949a809b0198d23a272b348d"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 50,
+      "source": "results/main/resnet18-cpu-json-v1/050/attempt-01-5942e98b8a",
+      "sha256": {
+        "manifest.json": "e9bfe5446d60b49551cce793de7678e3648f14a96ca1c568d69d36a516f8cfb2",
+        "measurement.json": "a250879bb689ff00d78ad3c0418dc14ac5af980769d1ef15d036a1d4fbac491d",
+        "runner_status.json": "f8a15a7ad9222f483d81a707993c3c204e318188e5fec13b358187db2199124e",
+        "arrivals.jsonl": "6c217b87b7426af2091b75ee03fd8037fcb7b0e070650643b4ce8a447f1056d1",
+        "requests.jsonl": "f2dcef1eaf3637c611c185c39ecf43cce86da6e60fd88fe85159f07f16f597f0",
+        "resources_service.jsonl": "7675b70e6c5d8427c593033fa9e9181644ed7136344c1fb03c424c64c92a8bf5",
+        "resources_client.jsonl": "b3ccdbb214ad6bb8b5c6b428c23787952a1e6b15f74decd00abe8b7df1effa60",
+        "framework_counters.json": "09a7cb40f530531fda02c6383bb8b542dfd3c308579969781cd2a499f6174aca",
+        "summary.json": "6d725b28e992736979b4e5baca70e2fca88fef19d03f7b6300120c7229610682",
+        "pending.jsonl": "f025f10a6821c4aa6738abdb5f5038a79d345c7a5a92b177cdda84c7b22c3ab0",
+        "disposition.json": "f4c9571b75ebe4fc5f2cc4b6f911db17e9453365158c69cbdf2ac1984d9ea044"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 51,
+      "source": "results/main/resnet18-cpu-json-v1/051/attempt-01-2f39713191",
+      "sha256": {
+        "manifest.json": "303f931278f46da3e97ebf677f5ed793260dc758dd982c713e3385c7e63b0bf8",
+        "measurement.json": "bff619e31f15b775ae42ce7af1ab8df2e6ee1c1c67c81bbe856d32b151a0d793",
+        "runner_status.json": "8649ebdfeb9c55a41269f3df7527570c96e708956988284af688dfb44babde29",
+        "arrivals.jsonl": "3a82a5daf63391dcd8bc3e1acfae5a05f2eaa5dff27d0f1dcac522e8301b9c3b",
+        "requests.jsonl": "8320f86024fcbb532b274ea00b27bc4a99f24650122c6cf6f4bbdfde503bf169",
+        "resources_service.jsonl": "d0d51bc781fb85c8eca8541750cb94764972cdd0bb1389803def488b65dac209",
+        "resources_client.jsonl": "2a0aee78729b20c5687200e83c33269658011d227f66bd885970180f14b931bd",
+        "framework_counters.json": "79d47c660ba5b1171d97bea1752162f65025ad692c8645c74383abd5bb4e8d8a",
+        "summary.json": "8d43997c8f2bb7c7f1f62d747f34d0d0b180119fd86ed52930097b3b87e74b48",
+        "pending.jsonl": "0641f729bc54734d97c68a4b4d564613bad42cb0cfc241e54ff9c1e3e726fbaf",
+        "disposition.json": "25f2e0408c0f30e9396cf20aa4aff409777093c5abf5d6ae141e9fb10dbc8d88"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 52,
+      "source": "results/main/resnet18-cpu-json-v1/052/attempt-01-16d2d9a03e",
+      "sha256": {
+        "manifest.json": "6d284cb1cb619a7a0150e51a1c7d9956424d31c82b9ce545d2ec8e68d3d712a5",
+        "measurement.json": "b6b2f5d8919b8583bf796a45c568938a1e7a8e7afa10adccff11bba43a9b5e56",
+        "runner_status.json": "8c2ff9fccafaf1b78cbf8cfd255e14aeabe75b115c8c79fcaf2b9c5e8995eeb8",
+        "arrivals.jsonl": "3a82a5daf63391dcd8bc3e1acfae5a05f2eaa5dff27d0f1dcac522e8301b9c3b",
+        "requests.jsonl": "76a5ec8eae087c89e896c0a2444fa21e1fb6fcfa0f221ee47f1cb60863445bb1",
+        "resources_service.jsonl": "a8c4b1ac6cd97263580c9722b94d166ad4ab549e885fd10ca8d611871a7886aa",
+        "resources_client.jsonl": "172ae1ddedf4259fcf068982e8f3a2953b218133a1c9e50c3c82c945fb5ba4c1",
+        "framework_counters.json": "41e86153f6642a11b1015efd994f462002e5cfbb1170acec80da6ccc2938cb03",
+        "summary.json": "35d7672d0ef2dad178d82b1fbbc9f84b55aef7b039a514865582a6cec77c0c5f",
+        "pending.jsonl": "d244c034d40430e6d6c958ce90c292954a977331cadf3a1f9c9e01a2b8b6f980",
+        "disposition.json": "d889892e94ab80eb917fc482ac52dcc78197317943f3ef22df47d8c9465769c2"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 53,
+      "source": "results/main/resnet18-cpu-json-v1/053/attempt-01-48684226bf",
+      "sha256": {
+        "manifest.json": "7d6b9f53937173d7d0d6b4e42e8e8fb6ffd520b387d00248df0183b98ff4aac9",
+        "measurement.json": "8ff29e4553d5fc4343e5267c9979fbe9e882cf27ef513ebf363dd530d3f2553c",
+        "runner_status.json": "3d9b1000b0de1bf7c6cd3052fcd0accb1bd03d4d9b01f6086f2b4ba9d7768e5e",
+        "arrivals.jsonl": "3a82a5daf63391dcd8bc3e1acfae5a05f2eaa5dff27d0f1dcac522e8301b9c3b",
+        "requests.jsonl": "87716e65ba256418cf6b706bfff02479d13bf98e612b4342f29930bee770876f",
+        "resources_service.jsonl": "74bcfe310d5115252373cd459530256352c833d01cf91011ac0c78812bd7df9e",
+        "resources_client.jsonl": "71eea6c3c212b0fdf1efb0a850d28026773a8baddb915fe5057bce2a8c21c35c",
+        "framework_counters.json": "0e44ba20e2bea104d84a0a4eb60bc6f8589634dddec9f9a8c19ef8daa8a06300",
+        "summary.json": "3bb305bf831f5d4615ad428654f91d1f54c145bade323dbecd86a9242a255f68",
+        "pending.jsonl": "6a420d4802b4577d5bbf2ecef7a471b5ae8085305d4daa46b778c5154a1f815c",
+        "disposition.json": "5367950548176e83161f6e8d9a348068fcf5fba45623b2d8d5e2adbf8b29d12a"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 54,
+      "source": "results/main/resnet18-cpu-json-v1/054/attempt-01-92273e6284",
+      "sha256": {
+        "manifest.json": "0b2c63055f3a79f571d767d70a922e655ec6cd06c2bc06bb1ccbb029fbc634c6",
+        "measurement.json": "b1db1fcd28b8880cde379cf44c766930dfc09d647655aa1e28dd147b2db75042",
+        "runner_status.json": "1801ee4a205410cd282d42710b7402efe37db9abd27e3e5b9dc73dcc303e3d7a",
+        "arrivals.jsonl": "3a82a5daf63391dcd8bc3e1acfae5a05f2eaa5dff27d0f1dcac522e8301b9c3b",
+        "requests.jsonl": "84f0bdf7e1bdeba62016239382b2c947c0147192b818ac967f4e1402ccd170b0",
+        "resources_service.jsonl": "8a338f38cbea4fb31d7af7903b775a5803417af18a0acfce95c5a9064a31f69f",
+        "resources_client.jsonl": "7f9b2e6408bb39f990785f6211d3a1184716bd8507edd8a922cb2a5fa2d262b8",
+        "framework_counters.json": "79d47c660ba5b1171d97bea1752162f65025ad692c8645c74383abd5bb4e8d8a",
+        "summary.json": "4ad83ab513e9440b0f7f1c8d1ec14f177e7ae89ad1c596204cfa47c83c088aae",
+        "pending.jsonl": "e50650b31a4a25bd84f6184bd099f1f8f2dd59865542aa32e3ed5157ba08489a",
+        "disposition.json": "919b824f58b4b5d944ed0dfa5e4f6c6c2f90b21a757d459049137833cc2a24dd"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 55,
+      "source": "results/main/resnet18-cpu-json-v1/055/attempt-01-8771bb0ab3",
+      "sha256": {
+        "manifest.json": "837ffd70bd0481ccd87a0bb4803c208e44db429fc7e6378cf449e7602b468a87",
+        "measurement.json": "00f103dd87ebe98783316cf3fcabfca70006b640c0c9e78f6ac4e84c6e7fee65",
+        "runner_status.json": "437f5beea1d50da3173f3499b4edbed67043bc1d227359212f09dbc18af38fef",
+        "arrivals.jsonl": "3a82a5daf63391dcd8bc3e1acfae5a05f2eaa5dff27d0f1dcac522e8301b9c3b",
+        "requests.jsonl": "37791cb4cd9b74621b3823177d3ebea2ae4295cee81c997df0b64c4d259424cc",
+        "resources_service.jsonl": "36d788c22439223487f7d3d21207d2573788f9cacdcfbed5cdcdfa8f8291bbcd",
+        "resources_client.jsonl": "2fc56e24e47f3933c817363ecfd7522733143675e37f94e7bc9ecff08222b1ae",
+        "framework_counters.json": "fcab1cf2b48a04ce4d8aaa8413ef96000d275a5e85568785f256447ebce44f97",
+        "summary.json": "d80ff775140f50a8e2e7c03f3c19b625ec54a3a66bb8039bd8330119eddb2041",
+        "pending.jsonl": "478a670176615fb2f6b06266c97764ee99ffa6874d7df562b13d2c56bb3cd8de",
+        "disposition.json": "67d51bcfe4a7cfac03f6811701558ce0cfff662ed44887e9043569bb526109ef"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 56,
+      "source": "results/main/resnet18-cpu-json-v1/056/attempt-01-9573a9fa04",
+      "sha256": {
+        "manifest.json": "be9ace52af60a2ebf43dbd0002b3d2c6c894bf78fcea128e00b8244c2e0902de",
+        "measurement.json": "2b49fd6a573ce83b573cdbd3cb448de81ebbbef4efda193725c81ce57ace143b",
+        "runner_status.json": "44304fbb8d425bdde613c5c0e46951fccbf5cb70302fc068fadffbee37fb2c54",
+        "arrivals.jsonl": "cc84ed54f1de7d87f1b2a537309edd37043b6c9fb45fc89cbd10f26909e77f72",
+        "requests.jsonl": "9fd3a0a8e8ad986c013115e3d45d9abb2ab3b4f0dc8f2aacd5d55df267a854cb",
+        "resources_service.jsonl": "010062ec2e71cc027e6cdd63a4b32b7a0e84382d4cd3e2fc780b0cfa031cd72e",
+        "resources_client.jsonl": "8d01f4081472974a98f31f978919f0e52ae2fefd00b23e70d43ef62a26e3766d",
+        "framework_counters.json": "35c6251e456c3d01a06c7c8516271c7509f9cd7571773a406e614c22ebbd37de",
+        "summary.json": "32eada4f817a2a52b8cd50d428478da47db9fa35b0ffdbe88240893677a32a53",
+        "pending.jsonl": "8999b7bff7ff954c29fa0636314f4f591209b1c8bb44d8b085061e139318a572",
+        "disposition.json": "deafdd8d56fce148656b0c3551bd929dfc063d165b05b1ebc9ffd4547dd668d9"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 57,
+      "source": "results/main/resnet18-cpu-json-v1/057/attempt-01-3a13d55b62",
+      "sha256": {
+        "manifest.json": "93c567a207aad5031a8cd29cca73c614b5457d8363b83a881e35a4058e6717f8",
+        "measurement.json": "4c0b4af0997518c551d3d0be04d8933380a690a1ec29a7341134d70cd9d0cc3d",
+        "runner_status.json": "f013392cafdee957f9ec32c6bbb7765a27ba5fdb147bbfa8be69c99cc8dd2d5c",
+        "arrivals.jsonl": "cc84ed54f1de7d87f1b2a537309edd37043b6c9fb45fc89cbd10f26909e77f72",
+        "requests.jsonl": "12c7a7d1b1803703e0205034de4ebf00d4179517df6d8cc277a54a835f8481cf",
+        "resources_service.jsonl": "ad88fb72f73fa77ed732a3f6bcca414abff723712a3d9426663676295adf3a39",
+        "resources_client.jsonl": "2beaa896c24131915d158d9c4eb599c921865396f0417ecd26e03b7556523741",
+        "framework_counters.json": "cc5a25135f4a6f333123ceb3a62b07b1c217d46b29e2479e379df648379a026d",
+        "summary.json": "11b99d7193609d61654b16b5e89a8a76a48d9a7f19bf2e842062b3be97cce547",
+        "pending.jsonl": "4047a5508a7842f4cfce1da9294ac7b4b4a2d96640b30bc1a8cb1dfef702b907",
+        "disposition.json": "b228bbd8d7d65891ad7c8550d8c6b1146c3fb99469bcff5281e9f94b1ac04cb2"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 58,
+      "source": "results/main/resnet18-cpu-json-v1/058/attempt-01-30790fb51f",
+      "sha256": {
+        "manifest.json": "93b7cd360c9691559750f7115c98e02fe7eb34aba1adc660e178d773bd900a82",
+        "measurement.json": "f3d33b9d4e6924127d52a2765055f61317ccb1c1722dd0b0caa62e7f8c8b2a1d",
+        "runner_status.json": "c8e87d80158e40f282ef9e4822acfddd779f14b1e75d10bf7c41e916a1b741fb",
+        "arrivals.jsonl": "cc84ed54f1de7d87f1b2a537309edd37043b6c9fb45fc89cbd10f26909e77f72",
+        "requests.jsonl": "888038e41ed1f1afeb968b264ccbf4881f0eeafcecca2b08eac4902d68e9a359",
+        "resources_service.jsonl": "7172fcedc19e764243b6abd845e9d506641e3bdce65fe41baa93208f933a9519",
+        "resources_client.jsonl": "84d33a3c18c76b75125bf26d89df89a6b68dbd982e9dca24ba59a4170af0bf41",
+        "framework_counters.json": "5e0f71f4bbd104f03ce5e675180558d9ef9ba624bd0c81a8df457395d0cd2dba",
+        "summary.json": "d78006882d09561a3c4d72024048fa6d577ca87c0ad14835a94dfa84cbfaae19",
+        "pending.jsonl": "5df430f487a6b5279b08601a38adac1d4a77c144b0d00d227e4dfc918de8475d",
+        "disposition.json": "e191e92697b3b12e54d5b543c21d176222064844bb2748a50df0b3e2a3366367"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 59,
+      "source": "results/main/resnet18-cpu-json-v1/059/attempt-01-270858a3c4",
+      "sha256": {
+        "manifest.json": "6c63a50008dbf5cb2facbf11b7d525bb5cb8b5ec34084a16666964b68cf46913",
+        "measurement.json": "554773e192194a82d02734b4d14a14c352833b3e7ab1551323c153399e834f64",
+        "runner_status.json": "62e2c029440985fc7e33f46d3516854df2ceed536c2e171af9c2659e9fd119a6",
+        "arrivals.jsonl": "cc84ed54f1de7d87f1b2a537309edd37043b6c9fb45fc89cbd10f26909e77f72",
+        "requests.jsonl": "df92c6d68d04d7de1f5f0e558026e26d9a216eb0a33d68732df9a1281802e72e",
+        "resources_service.jsonl": "823836e80182ea7c580451cd67187070b67c72996da7abbbcc72a04d5f4d9a6f",
+        "resources_client.jsonl": "deb3608a053b5b97b34ef03bd5d347f18628231989f3aa241daf2f3dd33a9db2",
+        "framework_counters.json": "ea1920c3c15654e29a557c7cacd2474b5e95b731618522807e0a54bf6278cd42",
+        "summary.json": "2f2bd60ebcbeef0c4f21ae420f54cc210850472cd70835f11e9f6d1cdb7c9b90",
+        "pending.jsonl": "cc80f626a9ec7134ea3473d0fef6ee60e502558018a52615186b1689e2135f38",
+        "disposition.json": "e9eec50595ed16b37444261ea78e8b32902bc19e57f3c711456e4ac7c9fd9169"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 60,
+      "source": "results/main/resnet18-cpu-json-v1/060/attempt-01-5b6cd0dafb",
+      "sha256": {
+        "manifest.json": "edf43456ed4bb42ed412105997cd3c5ca86a5b14c358c6a63cb2080d0e317e91",
+        "measurement.json": "e7b96c0a2ab215c59587cf4c2342e591bbd381bdf1de6039a641ba5c6d4cde89",
+        "runner_status.json": "7aed3864cd4270765614394d447a416c99c7dcea96f6bb43e6318cfc86d8201c",
+        "arrivals.jsonl": "cc84ed54f1de7d87f1b2a537309edd37043b6c9fb45fc89cbd10f26909e77f72",
+        "requests.jsonl": "d300a75d99d9a259f27c7af8a884703ed8e3cc88dadb822c16ff51045aabb7cc",
+        "resources_service.jsonl": "d3cdaee5f233c2716092d2bed0a0b788b9b558cce38d869580c826a232d8be2c",
+        "resources_client.jsonl": "5600b51ee717b310f51754269d0ef5f39fa37af477507d253a3592cf097e524d",
+        "framework_counters.json": "2844151ce103d2a64a379f91f6afe6e369d5bd307c466aee1c0fa8bf0f0e1d12",
+        "summary.json": "a4ea16d4ec3c52d42f5e075cf432b47b285dcbbdd9c4f01fb7d1a5d6a32ac549",
+        "pending.jsonl": "0e573b216ab355639fe8a3d0763f21af351bba7675f3a7475b452b75ea96ac96",
+        "disposition.json": "9087f55a5967c711d92a9ad1a2bbfb665376bd73924ed7098431617357ce5ed9"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 61,
+      "source": "results/main/resnet18-cpu-json-v1/061/attempt-01-cc6942fb19",
+      "sha256": {
+        "manifest.json": "f9c37365d41c09189071248178c3b98efe7c2a3c1972c9ec4b41bd4a82e7957e",
+        "measurement.json": "ada1b4f408c14a69851131e927d70e4347b63da105f3ffee00d0aa416ef37b5a",
+        "runner_status.json": "5a6b3ee6863ddd2d62862454475253a4630a01fda0d0caf3cb0828eac9b25396",
+        "arrivals.jsonl": "9593b5ae229cf0157d75e7271de1d4bf22795ddf82e7aedcf72765121dcbb1ad",
+        "requests.jsonl": "019121fc5240242b35ffe4a94e562ce69d2de74ba7bb1798a6c0e15fcaa3d956",
+        "resources_service.jsonl": "72c8282b79abbd28fffb426e5a5955fa1e66b1fa7e954fbd8aec3cfc72a9da18",
+        "resources_client.jsonl": "572f3dfdcb60d8c88650dde78e0d711dbd02a640daf5f5fd46d51d9d22f9a26e",
+        "framework_counters.json": "4cf46dda925140c90aa561d663234e6eec63eb14be7d82fe442e101f48dc57d7",
+        "summary.json": "8d8e044e746fbe0ce422ab7e4d5c871b8f112f37d0f9e682e086319be670b314",
+        "pending.jsonl": "7da6ba7999fa6314b4904282cac107dcac0af3a099c2a5b8065427f6b41e7e47",
+        "disposition.json": "a27882b59cb20b18a593e359d207d04b445b72972fa924db78bab00f28ac1654"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 62,
+      "source": "results/main/resnet18-cpu-json-v1/062/attempt-01-1d822f9fd8",
+      "sha256": {
+        "manifest.json": "f4faf7134fbb06774ce328f044dde7be29b6d16c23bd68ffea5a6409e5185c88",
+        "measurement.json": "806c79151f221e1876035239167b7dcf4e221455655b95db5feba439f2d9b59d",
+        "runner_status.json": "e773c66929eb6af456a43dc6c6310cd97b0f7ffa85eced22ca79acbd2fccb72d",
+        "arrivals.jsonl": "9593b5ae229cf0157d75e7271de1d4bf22795ddf82e7aedcf72765121dcbb1ad",
+        "requests.jsonl": "7b7eae3b57942db35394d2b3de93393a24908c5201e6049b2414febbc280556d",
+        "resources_service.jsonl": "0b07b1e8f1ae3a94ec95b9e6d466f7833dae1db72e65dc69d81a6c1a031ae52d",
+        "resources_client.jsonl": "37bb0b4a07d4709159a9a8bbfed9cee53d2987ff553136929e14043602a1c27d",
+        "framework_counters.json": "67e318c598d22d6f79c0d8ceb426398db1ac47b11e3de6d77e552ed848792003",
+        "summary.json": "78c281e527619c49bc51fce75fa06eee734c2c189298be4a7ec499f55c5d0f9d",
+        "pending.jsonl": "85321e5762a2a04f2b28a3e09ab9b92720e1a3016ccc16cfb81547e4106d333b",
+        "disposition.json": "da6afa5c9de4604e3abe4211e408d934e940408c5874d2cd40691e3528e43d2e"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 63,
+      "source": "results/main/resnet18-cpu-json-v1/063/attempt-01-0a5ea1649b",
+      "sha256": {
+        "manifest.json": "41e130e218607d5c167a15f6f5148ed9bf2b158c1666c01f3db1cfa55e06de8e",
+        "measurement.json": "96f61b7aaecce315a656d94434bffeeddf09541c7aab46ecd253cc508adb3e59",
+        "runner_status.json": "4059d27221cf6820fe481206b13f4e066d7fe7d66961b7a913b956326c8762e0",
+        "arrivals.jsonl": "9593b5ae229cf0157d75e7271de1d4bf22795ddf82e7aedcf72765121dcbb1ad",
+        "requests.jsonl": "f6072fe10c61c8a07ce85ea160a13edc7128301f77d3a72df2bdb6737279545c",
+        "resources_service.jsonl": "b854e24cf6ab35b82b11550865495d79dbe606db7374049d5f05e374775ced38",
+        "resources_client.jsonl": "58b07f7b774821c48de14247534d6060bc16365ab728f170d6587038cf382626",
+        "framework_counters.json": "19c3cba5a2ed2ddb7588cf32edfe765bf509a829263368bb59d672ca065fd7d9",
+        "summary.json": "efc61832b9d05e3348ef6e1258651e282a728293668e04c41f34503ed235dcd3",
+        "pending.jsonl": "345e18d4ce98bbb8d7010d7cd6c0a22104c5754d922961bade9e81aadbabcd30",
+        "disposition.json": "f8b796b169ed03108fea9b180ab64a59ab70f322ec4b87a54699becf2dc18b8f"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 64,
+      "source": "results/main/resnet18-cpu-json-v1/064/attempt-01-493590c1df",
+      "sha256": {
+        "manifest.json": "bd37ad69ade3d591cbb954547c0546216691ea3c5d849eba76c436d37de7e224",
+        "measurement.json": "62bb1113d0ef0583e649bcaaab287739eebf55363917d066910b83e297abb5da",
+        "runner_status.json": "346080fc2009f6f661b34f0b6d6b1183a8a98fd0a61aa3ead1cf388c6def6b3a",
+        "arrivals.jsonl": "9593b5ae229cf0157d75e7271de1d4bf22795ddf82e7aedcf72765121dcbb1ad",
+        "requests.jsonl": "b1ab32b103cb3b60e97d57dcf546dec1521f15312de2528c549012bfd8b77a1b",
+        "resources_service.jsonl": "c887092a31016d8d37228a9aac6f958223b7a36889f0df71ca435a52aad94a31",
+        "resources_client.jsonl": "0f1e7dfebd90a240dcd2e00e138a65dd6035e40108ff56599305885c5eb2ad3b",
+        "framework_counters.json": "67e318c598d22d6f79c0d8ceb426398db1ac47b11e3de6d77e552ed848792003",
+        "summary.json": "758af2b49f9f61dff8f713343b53313d82fd4ffff88ffddfa84287eed96bd598",
+        "pending.jsonl": "50da80e4bb35310540518ef371523f0f92550fac590b6bf13f0cde848a72fe4f",
+        "disposition.json": "a1b82a44f89282bb3d1f82c07aebd24fb8230a9d4d7bac597d7773790a927df0"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 65,
+      "source": "results/main/resnet18-cpu-json-v1/065/attempt-01-76da015c61",
+      "sha256": {
+        "manifest.json": "4f2a0ef6a098db59a5b54dcc48842788da782aec1d724d56ae1807f196dc1e63",
+        "measurement.json": "c4bc29ef3811930e686e348e38075d53def6502656b3b98f721e2f2e312e6931",
+        "runner_status.json": "56ee33a353f935e8989baf76a5e3a9e0368d6e40e2cd6292681eb4d98d726392",
+        "arrivals.jsonl": "9593b5ae229cf0157d75e7271de1d4bf22795ddf82e7aedcf72765121dcbb1ad",
+        "requests.jsonl": "c041dbce5d3145bc4aedc69e3735c019070974663376142a3f8648d8cfe7541f",
+        "resources_service.jsonl": "3a209ff0c53306f444b06c66b2e472747a94f3f91786ed2af7e44a8766f22a81",
+        "resources_client.jsonl": "ab90bc2bd5f54103673ad0dbbc2a3afda44b1ba72697480c6701d8c994cfc0ed",
+        "framework_counters.json": "67e318c598d22d6f79c0d8ceb426398db1ac47b11e3de6d77e552ed848792003",
+        "summary.json": "e288895e6500b8f82ddd8bd908cdc634083ad5334a441d2f868c9daee736cba0",
+        "pending.jsonl": "6ba33dd3fea67d0c5ec6ed21522b615b5306c89b6c4116e6a63f21da108a3b88",
+        "disposition.json": "ab26ff9154acdfdb1d495f6abe64406b04bac6e7023a39d8d1a7efdd9cad8507"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 66,
+      "source": "results/main/resnet18-cpu-json-v1/066/attempt-01-e9b32f6d74",
+      "sha256": {
+        "manifest.json": "4109f46c2f01f4e05b715eff3e633fdbed97e3c8fb83e53e3a47dba1dc40dccf",
+        "measurement.json": "f182ed66bc5408d746ec78b315b1a80a7a3ffcfda78fc05ef3a42e892c7f1d09",
+        "runner_status.json": "044abd408c421f897cf916e45c1bfedb88836827c9dc39781cb21b9003cb45a2",
+        "arrivals.jsonl": "c772d63e29d02da17cd51b072654e293053486fa8c28f68c7f25cf8109969d35",
+        "requests.jsonl": "96913d645c68cfc2eff12d6f9a53df3682991805a8495127151bc695c38d8221",
+        "resources_service.jsonl": "4b4ca370be6ef5f42fe28a4755722b446b7f16c74f6bf724b3fd9c7efbab3384",
+        "resources_client.jsonl": "e84fb72a7aa7e00effea53283ef4146bff7a5ae5964245f920776bb06aa5bacd",
+        "framework_counters.json": "6b7344fe6bb552d7b9fe3df0a428e9709bfdd0d291841aa522523e5c5f78c62f",
+        "summary.json": "64f6da9dfc24354637ad8a75651b2977c571f2a15a52fc4ad18ed5e83e876b47",
+        "pending.jsonl": "e35f9058dd10a357d7ff161fd80e21c786c4a512ef603c94dc01e42aade64be8",
+        "disposition.json": "8a1ddf4f627a0ea63adfce9c641b7646e10fd563d06d194ab0c10046da0cf1f6"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 67,
+      "source": "results/main/resnet18-cpu-json-v1/067/attempt-01-924fce07ca",
+      "sha256": {
+        "manifest.json": "88f6a4283fc36e558f364a09a1f4bba4828d68678ac81d543e865c3de389d934",
+        "measurement.json": "ef24a888e8226c91eaee00dcd270f686cfde5288e65e1315f4770fb3d4048b84",
+        "runner_status.json": "aa2a7a19fb125c2d9b19c9df35b4745b3af545f000461a4ca906ef846dad39ba",
+        "arrivals.jsonl": "c772d63e29d02da17cd51b072654e293053486fa8c28f68c7f25cf8109969d35",
+        "requests.jsonl": "437f8b416a62a82e8591016afb7bc45157bfbcd668e6b29d5eed86809e693cfe",
+        "resources_service.jsonl": "6b8a2a9dfe6ca978915ca99cad5cbf5516c5f43bde7af9824fde0a77788cade7",
+        "resources_client.jsonl": "6a37914b4fe2a547400a62a22392a1746820eee082643d9b73f21cc22d7a9d39",
+        "framework_counters.json": "6b7344fe6bb552d7b9fe3df0a428e9709bfdd0d291841aa522523e5c5f78c62f",
+        "summary.json": "e0472c74b6eab3ee35cecc436a11aa5df20c039a0d1dce38c63c0ffaf8f9292f",
+        "pending.jsonl": "195428612c545cc02380c403de89fc028b10ee870cb80f8faf7979279125072e",
+        "disposition.json": "52eec9eea8ab3f14e7c2184b12ced9723a4fc1e4e9104cb8e1d140d13fa1424c"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 68,
+      "source": "results/main/resnet18-cpu-json-v1/068/attempt-01-a85e967ae5",
+      "sha256": {
+        "manifest.json": "0c13dba8ce117585583440c6e0eca6d7c725e795c907ac87359024fe981fcf9c",
+        "measurement.json": "294b0627b6e29484bca30d7a9ff7ae14db4e33fc3836ffd4bcbff15d1382a07f",
+        "runner_status.json": "b469e83253efde2c74df0b97e3f7e117330d52f85f62425324299f0fdd7b258b",
+        "arrivals.jsonl": "c772d63e29d02da17cd51b072654e293053486fa8c28f68c7f25cf8109969d35",
+        "requests.jsonl": "732fdc5bbee988d77edf816f83c8428e4f3138ceee2f15da45fa69418bdc40f5",
+        "resources_service.jsonl": "210f8df4248e970916dac3a968264d3f0590678055a0efcfed99dbf1ecfc22cd",
+        "resources_client.jsonl": "715458c22b43dde2905c6afb91a1e2b1427c23c3dd7a154c442dbc2e4bb6b5bb",
+        "framework_counters.json": "84fd72fe2b95430c7a513ad31c32a3eaf2abbd3818ee441389cf5093097b8fa6",
+        "summary.json": "c34175e11013b5d56f74c8ede4290355fb06098d868a1272933f8933e96c59fc",
+        "pending.jsonl": "826799350967a3646735d1851d369adb95fed1d64c923b02d016c959fffbefc1",
+        "disposition.json": "3e39940f9a3b5103f14d895a4167301a57ebf00b7e0a64f57991fea4d11469ae"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 69,
+      "source": "results/main/resnet18-cpu-json-v1/069/attempt-01-8d6b8af24b",
+      "sha256": {
+        "manifest.json": "9b05cc6a2f8568ceda05d5504ec18abe452aa109767ae860f4165dcaa1a21da5",
+        "measurement.json": "21048aad2f2cd5ce47b7ddf01fe1fad42759e3c68f5d81e0fc59ed8e4c1bdf2d",
+        "runner_status.json": "47b222caf51b1065f79321d36dc147768da5617d0e7880a13d3aacacd277a913",
+        "arrivals.jsonl": "c772d63e29d02da17cd51b072654e293053486fa8c28f68c7f25cf8109969d35",
+        "requests.jsonl": "cd557b062d4400d0a907869396847c01cfeca9f589ce4e806be19b7905dda146",
+        "resources_service.jsonl": "526811c3bce13e2f934da9bd8bcb1671733084505a82f9c30c20f5b476442c48",
+        "resources_client.jsonl": "9eba9b2aeb791281600a8cc86d244bd20f7cd5af64dccf857a4adf4697efef52",
+        "framework_counters.json": "6b7344fe6bb552d7b9fe3df0a428e9709bfdd0d291841aa522523e5c5f78c62f",
+        "summary.json": "4450107b88d795a8f9baad95353a4dc369981575d34e2188e55953381507787c",
+        "pending.jsonl": "23a44b87b3317e84a4690a7dbedfe42e8fbe1f09a62bcf92522c70c18151786f",
+        "disposition.json": "474e2d996fe5a773c545fbe822fb0cc293fd6d5ea538dcb269e0cf9d5f8ba5fc"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 70,
+      "source": "results/main/resnet18-cpu-json-v1/070/attempt-01-043fa23249",
+      "sha256": {
+        "manifest.json": "12f70cf4fe2e2aa1a8efc7a982a921d51df046e2b1db4abfa99de5d480d550a3",
+        "measurement.json": "bd6fcd73ffd0d97e568dfadbb5bd239c1328081f269aa6c88443c56ab226741a",
+        "runner_status.json": "77dbc81e063c2f1d90f252558b18c856f3f5e692d50cfa2e847dbc5a698e81ee",
+        "arrivals.jsonl": "c772d63e29d02da17cd51b072654e293053486fa8c28f68c7f25cf8109969d35",
+        "requests.jsonl": "5a5f1875eec912f76f322df34fe26ba6476dab7342c5920384100fbc9f2ca7b1",
+        "resources_service.jsonl": "a6dc77ffba4511ac6808879923d99f9ef9111c74a0f9bf17d7559afaa37275a4",
+        "resources_client.jsonl": "6fa06d3187284d3795dc1133c977988d94de90ad74759a4b885bca27971aab47",
+        "framework_counters.json": "95925203115c156354a990d5e92aa48ea07a18425ec9602dce3203dacfa4971d",
+        "summary.json": "0f2c6bcf6a793c801e367dbc253aec98955272536416d45e425d425527ba492b",
+        "pending.jsonl": "d672958e3f0b91131dcdb3cf71e46c442976715d90163eab355cde85824a9be1",
+        "disposition.json": "62e10fca1f008b35fd3a58fb1f263c80fc699af22c106ba4b12194040ab5e4dd"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 71,
+      "source": "results/main/resnet18-cpu-json-v1/071/attempt-01-f6f186d67e",
+      "sha256": {
+        "manifest.json": "56d8bf94e964374e57f87845c34f88e758a0e9c4558334e1aa49558b88d3ef63",
+        "measurement.json": "7b5cc74cc6546fb95bf585f938203340cf5e8638ed41e13613e255f1ac800333",
+        "runner_status.json": "d027219abaeb19dfa4d274081b05439cc28e5e5d96b21e8675b75d2e05e96698",
+        "arrivals.jsonl": "334bd7d5ff29d2a5888db8d34427cdec3ea48f5c523d8b4f6def1f2649d97be0",
+        "requests.jsonl": "bb3ef10b7e55ad38102b136204a3fcee031dbf91c2fa906a278527561ce685d8",
+        "resources_service.jsonl": "0fd5c9b46be8c4400d1b936f06e3ee7c93fef6cdec7d77b50525db93404d22e0",
+        "resources_client.jsonl": "c285d2e30cb97af003bbc1d7ab48f6455ec5681802548fd2dc08ac07e0189368",
+        "framework_counters.json": "db89751154118bf22a65cdcd1051717e0085b662d783773ec550b3e76807d049",
+        "summary.json": "6350a46dd3c64858d83ad64b8272b605cb464de3f9bda2f985d761f5a8ae58cc",
+        "pending.jsonl": "862b35afa0a855c3316d27fd496b4c7ce2d1b53bb56c8d24218a7d03bba5c4ec",
+        "disposition.json": "ce87182044d85d3816c30f49270f8355a9774a8b9be1206abfe7dc0a7d66276e"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 72,
+      "source": "results/main/resnet18-cpu-json-v1/072/attempt-01-c86ec814ab",
+      "sha256": {
+        "manifest.json": "f80b593381c3901b0264b368cbea5a52aeaf5ea6ab986e39d6623ef9cf230b33",
+        "measurement.json": "b40b5e425dcef5de9d6a353c59bc2816a9c19e2e2c4fa2557990daf2aef24c78",
+        "runner_status.json": "0b9ec796d290990ad6b529d9154f446a6db0998b94e882f25769d9f5dce286e1",
+        "arrivals.jsonl": "334bd7d5ff29d2a5888db8d34427cdec3ea48f5c523d8b4f6def1f2649d97be0",
+        "requests.jsonl": "25f654099a4b8eff9c92f87dcacdb4aa4e845364514a701878dbc94f8801538a",
+        "resources_service.jsonl": "52c85c1a3767037fe3ed52e13a3e2d374c458ec65c12f57a26c7bc01b8f2b4fd",
+        "resources_client.jsonl": "409272a0c16a43926eec3c35bbef66197e15f52ae6e0fea3eb42a867edf06f79",
+        "framework_counters.json": "9285c001277b7c5caa96f5c80fac166c39d3d4c57f1e73cb456fc0a2c2563a97",
+        "summary.json": "971ed3a916f109bda8bc515025a6513507f8ec223b064d346afc28c72432eb1e",
+        "pending.jsonl": "9c7c105d9320bf2f1a254ad93dca7eb7501e6fdfbf9bce8fa12d03d9227e2940",
+        "disposition.json": "1b92d084d4406fcef647965207446c00bd693bdd80955161bc6aae43458000f9"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 73,
+      "source": "results/main/resnet18-cpu-json-v1/073/attempt-01-537b54609f",
+      "sha256": {
+        "manifest.json": "ca53b4ff24ff8452c14120b28e0f7a5a3c05d257b8ec7c452c8d16c23362ebe5",
+        "measurement.json": "b5ed1cb3028fca015473f984a09cf943e9fafb5493e4494a360416013d5d2c02",
+        "runner_status.json": "a5a3504686cc74b6fd89c6313d036d5feaa583cdf6405f10f863970b97800de0",
+        "arrivals.jsonl": "334bd7d5ff29d2a5888db8d34427cdec3ea48f5c523d8b4f6def1f2649d97be0",
+        "requests.jsonl": "47384751df7d73ace6c02abb1c0dc53aa5016cf7b84ed0932a6dc2cdf27bb904",
+        "resources_service.jsonl": "d650d0e5b4ee604a87d944213f01055e0509a2f774945a794718b3d0de11f4c0",
+        "resources_client.jsonl": "5b40bba2a431e334cd4662261fb9e323ac8fa9ec5421dcc685ea252ef6f09d13",
+        "framework_counters.json": "db89751154118bf22a65cdcd1051717e0085b662d783773ec550b3e76807d049",
+        "summary.json": "634f2711a2102a1cfb7a279182f539a9546565e54c471b35616973710e038d44",
+        "pending.jsonl": "c0d1b7b32c51650b6105473129d620e93cef120e1fc42f8b035667d1a63aff64",
+        "disposition.json": "386f7ba4ce57a1b3709bd02212bf494a17aa7da4b17094b877ad10aecabffb1b"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 74,
+      "source": "results/main/resnet18-cpu-json-v1/074/attempt-01-a381692081",
+      "sha256": {
+        "manifest.json": "0472b669c18d4533956397f995e77d4f320e1e50bc71714ed87db899eaa4dbec",
+        "measurement.json": "47b4d593d83ff9a744f0c6b202325fb6b1a286c882ea2ad42046e6c73c1e083d",
+        "runner_status.json": "c44efff53c487547b1f036f0c01bd9d94cecdb4f2236f1b016e2171f49ae40e6",
+        "arrivals.jsonl": "334bd7d5ff29d2a5888db8d34427cdec3ea48f5c523d8b4f6def1f2649d97be0",
+        "requests.jsonl": "012d5669672361ee9ade5d63386a0f4f075989e500dc652240ca7879c2308cae",
+        "resources_service.jsonl": "3beae716675ecac1e871f25865c38e7d0b8d7a1b8e480d67ef93500a14cdbbfc",
+        "resources_client.jsonl": "9ad9da38f2a7d03971d2a85023fdab4e47189e69337b9204410df8802b17f050",
+        "framework_counters.json": "db89751154118bf22a65cdcd1051717e0085b662d783773ec550b3e76807d049",
+        "summary.json": "71a8a685e99b26d1cab11acc40e52674ac56b2d67800395985419379a65c1d13",
+        "pending.jsonl": "6ea55a4d48e215cc827c8463c5f78e0709c96c05c8f354d3a29ba75b8b5ce14e",
+        "disposition.json": "91707010acfc14c47081946ddb7ad63eb850ab44e26e9b7825edbdf3eb5056ba"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 75,
+      "source": "results/main/resnet18-cpu-json-v1/075/attempt-01-42171b7454",
+      "sha256": {
+        "manifest.json": "1083e64acc5535dcd13a77713ebefc3bab12d400a4c2cc5217e9f8d3b5487af3",
+        "measurement.json": "e3902170c012955ae9e41197b597b0a6b31d9926cc52fc4d23127e666bf1ca32",
+        "runner_status.json": "d3a8375e68e9dfecb9d4d630825767c0cb28501d101ff7f65e32a49754e7713f",
+        "arrivals.jsonl": "334bd7d5ff29d2a5888db8d34427cdec3ea48f5c523d8b4f6def1f2649d97be0",
+        "requests.jsonl": "f9ad33a097dca1faa92e1feda4d75aa66ef3af0f7385b41b3d5c9b7622ccc042",
+        "resources_service.jsonl": "261aec4500bc496bcdca4c8a9f8458cc1e604b51441881bcb9795a7e972611ac",
+        "resources_client.jsonl": "bb397ca122c9bd5176d965a91d83603b13b40593e6b4c00d0f11d53ea19e7535",
+        "framework_counters.json": "3c3956a364c60ceb7fdae230c27f0c346edc4d77321874cc54958736062e06ad",
+        "summary.json": "818f8d6fd830b8bc42cf0a83a6578bcebd97523c27d0a0d1f1f41e11c8abf3bb",
+        "pending.jsonl": "79cdadca91908d80858ee14496574dd3d2bda182cd796c0459b920a6fdfd2717",
+        "disposition.json": "b8f7cb140a759815ca4636bdd8a5a6734025c8855cb312e0fde64cc325a89252"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 76,
+      "source": "results/main/resnet18-cpu-json-v1/076/attempt-01-da723c9e65",
+      "sha256": {
+        "manifest.json": "b29c8fbc7d976b2e77557424278821d9dc20bd48c252534628851acadd67b3f1",
+        "measurement.json": "f03af195f6be981e4a22311961c7d319d8e21c1f012b346b218bbf8bc9ba927a",
+        "runner_status.json": "3899cea76d03adf72216638ea973d2c5d3e3b55182943529e071d59da20424db",
+        "arrivals.jsonl": "02b22c5420990169937e971cd20671fbf45af3d44dee2715def5dad402a2917f",
+        "requests.jsonl": "471b89197ff708412826c88e1e9ef1fab1ac7520ceeb2c1712ea5ef28244b36c",
+        "resources_service.jsonl": "3acf109f6ab9f2fa12f1f944c4260e6360cfd5d26ac50779f0157602f60e2335",
+        "resources_client.jsonl": "9e4e30edb1d303fcf747a85c7843b4a4e455fc6d8f521f12aa06c403ec8c3255",
+        "framework_counters.json": "af85b41ecfea6b20d3efd659a7acb6f282437f8c51a406d48143fbd9aaab8bfb",
+        "summary.json": "951fefb28e62b21b156357c1f49d9c08129e5105822410321a105db6c27cba6d",
+        "pending.jsonl": "3c6597542090dc98b983ac97176caefd128a6ea8dd8e09a10c16b2c0ceed06ec",
+        "disposition.json": "6e3791664b00f6bbfba4f1471a45221a241e61172375b9564256ce409373400a"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 77,
+      "source": "results/main/resnet18-cpu-json-v1/077/attempt-01-98f1ce8951",
+      "sha256": {
+        "manifest.json": "347f2575d24ddc7e699eed82bc22b844f675fb2999e4b6bd1728da27b7c87520",
+        "measurement.json": "300ddb17abc3ae7fec3a2b623a32db66d851eaff7c1354ff99ef2318a0a93c97",
+        "runner_status.json": "a95a2ebdb932a27e8eb0fe59f6c4a579f54f071c6f031d1c0af03ce9373127f7",
+        "arrivals.jsonl": "02b22c5420990169937e971cd20671fbf45af3d44dee2715def5dad402a2917f",
+        "requests.jsonl": "53911f9c208698d777901d30258ffe4fbd651f3d8f09ac1faba22525765da4b9",
+        "resources_service.jsonl": "e1dc51aae4e65d7335e70049702bdb2a6552e78f13b953fa6418809993469b98",
+        "resources_client.jsonl": "66372d7acb46bcc893b8060dfd577df7d9af8cbb17861c5ae207845face7de77",
+        "framework_counters.json": "7c1b7424be72cb1ec715735749fe58e97de9c9a6ff4766993a552600ac7e57cc",
+        "summary.json": "385c8685979b76be66c428a7919bfe35366e22705f6be5894d630560bccbf15e",
+        "pending.jsonl": "49ab1f7104de4fbc61be1f1ab0228be110d67b66f0710e253ee33d5e7ae88394",
+        "disposition.json": "8618d6ae118098a985b0c3058974858d7ab89ded24f82889e51bdc3e0c694150"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 78,
+      "source": "results/main/resnet18-cpu-json-v1/078/attempt-01-8866cc92d2",
+      "sha256": {
+        "manifest.json": "54a428118e5cc2386fdcac1726485e105c563603252b7df6969bf168c547b94c",
+        "measurement.json": "4447d044d2612e74f7edef8688005950538365f0f428f863a0e1231989239edc",
+        "runner_status.json": "174392531567ecdcfa0ec6f53b696860411c23630d1933872a0a75cdc31a8ebc",
+        "arrivals.jsonl": "02b22c5420990169937e971cd20671fbf45af3d44dee2715def5dad402a2917f",
+        "requests.jsonl": "9153dd4aff06afe32edb1ac96f0095f8861dda5822bc612a8ffeb549c8f38f50",
+        "resources_service.jsonl": "a74e3714e9bea5b3c4b3faf99b51a98b4545b0f53f768d1eb91bacdc27479db0",
+        "resources_client.jsonl": "5b6869c6c09515a5f62cc806ac9e2d8d4396ea3334508f0f49c5d4d5d76ce24f",
+        "framework_counters.json": "cb3a05980a79b6a7afbf5ee1df58159149cca07d466989d553cce0da1481ea6b",
+        "summary.json": "3f8c6983efad5f79c41aaab31529a6fc81530723ce2f2acd49e7ddd52de88085",
+        "pending.jsonl": "beb1da0a4b8d92f4b9a15cc5ec855ea467cc849f9f6c4668db1b1dc07c324bcd",
+        "disposition.json": "a2b6862cb7dfec258c7eb498b6df41e0f19bd5fef2818cf061368de1f449badf"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 79,
+      "source": "results/main/resnet18-cpu-json-v1/079/attempt-01-0d9d908672",
+      "sha256": {
+        "manifest.json": "1774f0783c9f7b0b22df08f241f8a4f1d710ba9854845a5dbdb40c564494d3c5",
+        "measurement.json": "a653b9bf88f4db83e6ac5e3f5f92be68dd5bbcb25e78796dd60c339e84650759",
+        "runner_status.json": "3613aa63a92021f21b16eea757630ac3a7328717072c87b57af9f0e0bb38db2e",
+        "arrivals.jsonl": "02b22c5420990169937e971cd20671fbf45af3d44dee2715def5dad402a2917f",
+        "requests.jsonl": "032d6a05c32f0c3f899763e40e8b0cf3d92616ea89a5ae1cfab01c46843198cd",
+        "resources_service.jsonl": "9a5e83e01639ecec42bb956affc22456f1bff657e1a7d4705d7e8fea12d72c2a",
+        "resources_client.jsonl": "82f1705e66332e83691db6809ed197f9bb10ba430115d9543b53c84c278677c5",
+        "framework_counters.json": "7c1b7424be72cb1ec715735749fe58e97de9c9a6ff4766993a552600ac7e57cc",
+        "summary.json": "b55f875291de2899a7a270c62d65329b4753e54caba2184210974ce4a7ed4e9a",
+        "pending.jsonl": "f4475ebd1a588499101ab87e03344230453edd93c75d8bad7c0ca641825c11a6",
+        "disposition.json": "24d8eba5ccf58863eb8bb50b3c1babf3495d2fe126d5df5838afbd0c3cdc16ed"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 80,
+      "source": "results/main/resnet18-cpu-json-v1/080/attempt-01-02fb39ffca",
+      "sha256": {
+        "manifest.json": "e2e2c1b6de3ed14419e4189cf572481813ea788578784c096887f6fe8b75472e",
+        "measurement.json": "3bb04607251b4fb70fa234777c19f3bfe88f2eb8da8782194ed1cceb4a8fdcbb",
+        "runner_status.json": "027835ec78241efc9df22938ab8f7ea170d0e50ed5ccc69de6713e42fce5632a",
+        "arrivals.jsonl": "02b22c5420990169937e971cd20671fbf45af3d44dee2715def5dad402a2917f",
+        "requests.jsonl": "311f04aec92e54d104f11edc69210470b8b2d382d39b39141859be9eacc74caa",
+        "resources_service.jsonl": "5ab44b6a85cd1ac16a3330f8ca5eb9bdb8a329cdcf7918a92e560148249218c5",
+        "resources_client.jsonl": "514c30f7c5e6fd0aaf988beec98f13de9e1db7fe30eb5c49c67e0f76604d44b3",
+        "framework_counters.json": "83c9cff80f6a8757af005e2b0c9042279c91233bd176afabc0083cd3b5ab40c8",
+        "summary.json": "7e29ed5c805bcc777a5b079b6945e6b40931bb77c29d552dd2c63ac0ac952e99",
+        "pending.jsonl": "93104611798bb6daa0c0eab65d98b7bcbda98a0f7acbfa7b356b097dcb997329",
+        "disposition.json": "7b9c5cb7749d7797f33af396ac752f2e6b311e28afe5e0f43237751e35c64372"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 81,
+      "source": "results/main/resnet18-cpu-json-v1/081/attempt-01-cd159f68de",
+      "sha256": {
+        "manifest.json": "d654a290286ac9c747bf6b0f90df48dc93fb982314d552ee7cebc56735f551d9",
+        "measurement.json": "2e7c93175a7e1e863ed8f3a14aa6cbca108e4feca16d31de5f549442971eda7a",
+        "runner_status.json": "51d87fa6317aa6321663346ebf3ed1421accfe7fc439d1d87003cd881231b757",
+        "arrivals.jsonl": "19d9463e6866d63fcad3fcd4692b4d1df97bc2b0ccf6bf19718084757807a701",
+        "requests.jsonl": "593c1fb490818f210da620def9d156a9d19f4bfe8717023b6c24c71a9a73f991",
+        "resources_service.jsonl": "c03cbe52497c86d4fffe170e251022751b6a4303af62fb650f631b3a5974768c",
+        "resources_client.jsonl": "f67a88e12d5a6a51ee77550865057b02da6319b97369d61886c0c198492b55ac",
+        "framework_counters.json": "fcab1cf2b48a04ce4d8aaa8413ef96000d275a5e85568785f256447ebce44f97",
+        "summary.json": "056cc5fb5b0f13630dce70e7b417e2d8b70ceec109e95855ba83684ce8a4cca9",
+        "pending.jsonl": "805ffdff87150b82cc59a4140606ff22b222e12f63fe3637157822102075cd7b",
+        "disposition.json": "b0280ad55b31f5c1c26a51c98d1621a817bb0c04706d07fa7bce2ff5ec2342f5"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 82,
+      "source": "results/main/resnet18-cpu-json-v1/082/attempt-01-8052f33445",
+      "sha256": {
+        "manifest.json": "0cd12967458ef68c44799b43550558a90a940b6104b8bcd942237e751f97060e",
+        "measurement.json": "2e96551d032266c14b4dc6d775cdf0710aa4b2b78b2f421f0be8aebf422d40b0",
+        "runner_status.json": "cc8ef6d87f65c13bc33b793231f21204466c6a80520812cf61632a1c5118bae3",
+        "arrivals.jsonl": "19d9463e6866d63fcad3fcd4692b4d1df97bc2b0ccf6bf19718084757807a701",
+        "requests.jsonl": "36f65a562d1d3a1172509ad32c2c2eb31223107919289596723b951292e4fd59",
+        "resources_service.jsonl": "0ffe2d813be9a52e524a04277ea070ee4c4643ab80aacda47e0b14f7572da28d",
+        "resources_client.jsonl": "9f7c6d22ddd2280e51ed65cc23c738ac72ab0698a745aa0acd17d2d624d037b2",
+        "framework_counters.json": "79d47c660ba5b1171d97bea1752162f65025ad692c8645c74383abd5bb4e8d8a",
+        "summary.json": "f8a0609d9632649bcbdbcedb67d00703c5a2e8c8448b509b170c35b8c44383c3",
+        "pending.jsonl": "372cbc58e6217588eb2585dd5de21ef42ba234e8b51497a11f97c982d806d23f",
+        "disposition.json": "c6ee7dfd3b043b76d693e33660f506ca1c7a0f424c0b1ba241b4bff5feb5d6c2"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 83,
+      "source": "results/main/resnet18-cpu-json-v1/083/attempt-01-37e93b86fc",
+      "sha256": {
+        "manifest.json": "04e5d2ead8ada0d82d2521ebe4449969f2085292d2dd0b7795217601d0bdd5e3",
+        "measurement.json": "1f7afa228b7432325df99068ba58726b916ec3e5170f6b38633ee65b491bb042",
+        "runner_status.json": "64626006d65eade1e0929e4da3dbae9b1647de75d7b3e9fd0405f4523a0d914c",
+        "arrivals.jsonl": "19d9463e6866d63fcad3fcd4692b4d1df97bc2b0ccf6bf19718084757807a701",
+        "requests.jsonl": "3039fc872750546d3fde878b6f3f16bfdd725bbbb6044fa805d327e617aa2e10",
+        "resources_service.jsonl": "99bfc015108beb676e63f6aa4c5926f1dc641a34d945325d212d5278a27ade85",
+        "resources_client.jsonl": "43a8c69ef8246d40e29916f2fef7dad9579640b86089717cd39449d755fd7989",
+        "framework_counters.json": "cc289744dfc28c0b832f66f3a6ec771f145602feff89f0240dc05580a9a7cfff",
+        "summary.json": "ba9705ee1422dc8edf80f8bd768c123397901fd7ffc06de05d83f6763f910396",
+        "pending.jsonl": "92e4fb772cb62ce2e4fedcc6ec8b30dc85f099fa272a9fbd201b334faec2543c",
+        "disposition.json": "a6bf8c689f2e8df32615479f65373ecb5fe00de63fc954f855bf083b49395b76"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 84,
+      "source": "results/main/resnet18-cpu-json-v1/084/attempt-01-7e4ee75b01",
+      "sha256": {
+        "manifest.json": "8286313a0542d2543ad85879929c43996402009ec80b1efc93f86a2008628fc3",
+        "measurement.json": "5e87fd2f91de900657d7e750641936c009993cfed8b3c7f10cd9b48e51d453f8",
+        "runner_status.json": "164ad9d0345351a5885485cd792c362e04c60447efed9e180540e22382a635d3",
+        "arrivals.jsonl": "19d9463e6866d63fcad3fcd4692b4d1df97bc2b0ccf6bf19718084757807a701",
+        "requests.jsonl": "e604f16722294c8a02dbea315bc85a54f777df949a438bf70723429580530ab4",
+        "resources_service.jsonl": "b5d49f2de1fbaa0f01100f9f6eef898e195bd109d569a82bf255fa8db3e12ee1",
+        "resources_client.jsonl": "7d14a83fb517f92ae832eaf5c6eb370ff738027097de67147896f6cf227447bd",
+        "framework_counters.json": "79d47c660ba5b1171d97bea1752162f65025ad692c8645c74383abd5bb4e8d8a",
+        "summary.json": "c3d79f686af2f39726c297bea5d533472dda2583566451a4b4bd8c69fbdfafd0",
+        "pending.jsonl": "dd5678b8916ba8e9bc7b571c996762b2682a51ff8cfe9f723ed785b708506e97",
+        "disposition.json": "efda4a71af5f771cc307c9434a04afe4d317b65611f6bf843472a1e677e267c7"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 85,
+      "source": "results/main/resnet18-cpu-json-v1/085/attempt-01-877761a84f",
+      "sha256": {
+        "manifest.json": "d8365775818136585c21b0c7f5ef8188de52a05282875b434527e02552bdc2a2",
+        "measurement.json": "8ef73f7ebe347d40d8cc371c026e17134437f882eacc37e5596bb54028a3e91d",
+        "runner_status.json": "1a2c0dc99660459de67da50d199867d23d05a7c50d4531152175849476e7b994",
+        "arrivals.jsonl": "19d9463e6866d63fcad3fcd4692b4d1df97bc2b0ccf6bf19718084757807a701",
+        "requests.jsonl": "ed2b4dc9d13e0af7b64da0168ca686420344aa6e79978e25b5f621ecc624511e",
+        "resources_service.jsonl": "9af195374ad2d5211cd41840eccf74631fb3466becc050294705c424ccf21dda",
+        "resources_client.jsonl": "66db3454ae70776a38f59466e354b528eb21012762c1bfa716785a46982c3d3d",
+        "framework_counters.json": "c14f74b1c219a0d39237e5dc74fe94f983354b62aba9017e48fecd584d0019e2",
+        "summary.json": "65255bdaf8938f9c98e47b4eebfa202b568110375ddbfd814916fa2f999ab02f",
+        "pending.jsonl": "4172f8672dd5bc461e484d0e0564d09f8b220364fcb931dc0688b001afb321f3",
+        "disposition.json": "d00836ad27eeea80b65c03b0daf15fa03bc536b9bff3d28ba4958a45e233dd99"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 86,
+      "source": "results/main/resnet18-cpu-json-v1/086/attempt-01-6b8b7bf1b7",
+      "sha256": {
+        "manifest.json": "58e84ba48d2f52a13cdde4bedb3d95129ed63617a55126608063432927b6af6f",
+        "measurement.json": "c5ec0a19fb23e1bb5332ac9588f14a0a9964b0db116d3bd657f2fb5674ad9507",
+        "runner_status.json": "e9195e0a568fc160dc1c4542fa2c0974505bf90d02581301d932e1f6d036697e",
+        "arrivals.jsonl": "b2fa772213f4e2027f236713916b6ecfb46e8b273a993eafd6ddf517db49377a",
+        "requests.jsonl": "118ab564f860977d55f4ddc7d8d8c754f0656a7bdce6bb06dcd797966c714600",
+        "resources_service.jsonl": "89fa66c3502d2c21083e1a5fa314836d415b939e1801b7a65006ac2d011af35b",
+        "resources_client.jsonl": "9c2d80db7243b30355563ce1d8c23968ff5eaeecf79020ce516f679ca18cfba2",
+        "framework_counters.json": "d548381dbb4f6526595ff75b8b537469570c0aca6184037b5de6e54eea298900",
+        "summary.json": "82b1e7b6a37915134b9ca4587cb6c144b635eeaa174d3e9779d35b6d6d6a13fb",
+        "pending.jsonl": "6fe7c45181fb54a6a746809598469e2d4fe1f1b2e75c8b0c8c8f1d34f1ec8375",
+        "disposition.json": "92a075603667615e84aea845f084e28fe90f6f546bcbc65ce9bce942665a6010"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 87,
+      "source": "results/main/resnet18-cpu-json-v1/087/attempt-01-f5c2a7526b",
+      "sha256": {
+        "manifest.json": "263f4f0595ed7f4fae63b29fcf69958a8aa61fee40501978282653d60da0b5b1",
+        "measurement.json": "d60d1ad2c9266014fb9a52f687e688ec52a4bc61f29e5e06799845ee3c5a9d67",
+        "runner_status.json": "47df05cae03572a30d9a82dd213f7b9324cce257b1ac74cd970fd3e9949bcf4c",
+        "arrivals.jsonl": "b2fa772213f4e2027f236713916b6ecfb46e8b273a993eafd6ddf517db49377a",
+        "requests.jsonl": "9f46d43c0d7ded4a73b1b5e0d648196aa2fafa73fc8290bc5e6632e640c40f57",
+        "resources_service.jsonl": "eaa175d0f5a324ace9ede67f63bb91c5fcd748ace80807ff8bf1b93059067e76",
+        "resources_client.jsonl": "f1bd1e653ab56407f6213177902e4cd848aca2061eb3ebe8acdd81e9ee9dd570",
+        "framework_counters.json": "c045dda49964b00bd36193db4e03e9f7267f48226358d55da6847ba8dad013a1",
+        "summary.json": "f075a26e826a9e8052d611961fca04047d81eb64d299630c489a81c6b7f86644",
+        "pending.jsonl": "d3b0a1cc455ebc9bacb51708352754180a87bd736c79fc476a56fd87e557aba9",
+        "disposition.json": "cdfe18e911c11c0df91a8a1f57316932de1675b2058dbc70d83b4d5bb5d9509f"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 88,
+      "source": "results/main/resnet18-cpu-json-v1/088/attempt-01-f1505fc12a",
+      "sha256": {
+        "manifest.json": "d37658302331501b02649a0ae5eb13e7b10dd69527e0b167b5747076d096525c",
+        "measurement.json": "d835648c72d96e9288a3bdf5d78b3bbada58c177e527c602409fc36de2d83ecf",
+        "runner_status.json": "0be2ae80f179005c46c35166d5022f652e3698c470baa86261e5261244e06b2c",
+        "arrivals.jsonl": "b2fa772213f4e2027f236713916b6ecfb46e8b273a993eafd6ddf517db49377a",
+        "requests.jsonl": "7c4ccdbb4e74b5ddc05af9b259c3536b057bfa9c0ab579d611f3a154e805d5b8",
+        "resources_service.jsonl": "da2915dd0e4908f532f64e290175b259201f25f3d92eec1948a2724790194959",
+        "resources_client.jsonl": "60ee4510fa7503241684190c5569d6195d2a79653db083a9691c7f2140f9dd98",
+        "framework_counters.json": "90b526d31347096bfce11689c4d3df007a69ef9e4657369849a110693b6dec0e",
+        "summary.json": "f9b33bc87898539d65cc5192146a296da21ccb77a1521426cfdf216755427ef3",
+        "pending.jsonl": "21f73c12572527726be6f90b420eb4db88089615b41e35d8f918bd2b6df5be50",
+        "disposition.json": "03771df1e0439fdac7e70bfe950a4c00b1b44e5a852568e5a56c05dc4ea0baa2"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 89,
+      "source": "results/main/resnet18-cpu-json-v1/089/attempt-01-6f8da3bd86",
+      "sha256": {
+        "manifest.json": "94699e0499454e1cd0c3d8e5db19dbae60a182bb648d2f776c145660ec531b88",
+        "measurement.json": "ab952a9e547670cb2d0d888329123d69e6b2daab8c4b30b8d52343d07f61bf2a",
+        "runner_status.json": "1af529011b4a867c0646580b757aebe6bb40cacb73b46100c5e2dc40b5d56727",
+        "arrivals.jsonl": "b2fa772213f4e2027f236713916b6ecfb46e8b273a993eafd6ddf517db49377a",
+        "requests.jsonl": "4880442bd6f256905a973383808a9a8ac6640ff41203074bc2ebe12c8262464c",
+        "resources_service.jsonl": "00b1bb9e12674ccaf455e4cc8acb269d7679c2aa4cb94d959394aac4ceef8516",
+        "resources_client.jsonl": "78d8cd73288a021806b03327e480ad795145533a2f52a27db23ad9033cc2f95c",
+        "framework_counters.json": "35c6251e456c3d01a06c7c8516271c7509f9cd7571773a406e614c22ebbd37de",
+        "summary.json": "43bf704a9c98da250d1a37a17fa91067a9657c9fe434fbd56418b82b675fcda3",
+        "pending.jsonl": "1da1edc38dfff17ab00b530abec475e4266f441daa851e27d5e254463c65e724",
+        "disposition.json": "74f065bd26679b0146f0a45c22d5239bf4706b71c4beae53c462ef5b3096c792"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    },
+    {
+      "cell": 90,
+      "source": "results/main/resnet18-cpu-json-v1/090/attempt-01-1ad1ad3c23",
+      "sha256": {
+        "manifest.json": "21fbd9a46ba1c4efd8f8685a38be6e41ac3febc9ad66c6759aea4878cf5f8d13",
+        "measurement.json": "8545e5ddbe2a24761cf207eb5615e3348f657cb06ebdea15f3b0e6ad8a322fcf",
+        "runner_status.json": "10a22af2706b2e12f5ccaa44dda4724d8ebd589b7187bebd2c096b5d2f73a2d2",
+        "arrivals.jsonl": "b2fa772213f4e2027f236713916b6ecfb46e8b273a993eafd6ddf517db49377a",
+        "requests.jsonl": "6ad4874dd706cdefc5de5526d846dc5f4467ed0023a4b10b61cf0f6b380572a7",
+        "resources_service.jsonl": "85a770f87811f98776b253a5c46f2567b9c00108abb9c6375e8ab634e6b1a43a",
+        "resources_client.jsonl": "f741c9342a371caef4961ff8fa013ec9f614de26658f6dea6173c345e578fc37",
+        "framework_counters.json": "35c6251e456c3d01a06c7c8516271c7509f9cd7571773a406e614c22ebbd37de",
+        "summary.json": "9c8f96bc2fc0c725581ece6d9e9b1f399041bd166810f07f5b3e0865aebde3fb",
+        "pending.jsonl": "8194e8f09e80c0b153b66535f83fe6e26f1bdaa7e7dc509ab672c6701712e397",
+        "disposition.json": "70a3fa8b54fcd0fa2a0b5a7a063d72114c186ef0c90f6ee1fa73b5e39495336c"
+      },
+      "saved_summary_matches": true,
+      "pending_matches": true,
+      "source_unchanged": true
+    }
+  ]
+}

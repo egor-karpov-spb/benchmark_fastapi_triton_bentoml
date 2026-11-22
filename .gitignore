@@ -1,4 +1,5 @@
 /.venv/
+/.local/
 __pycache__/
 /artifacts/cache/
 /artifacts/model/
@@ -8,6 +9,7 @@ __pycache__/
 /results/pilot/
 /results/direct/
 /results/main/
+/results/reproduction/
 /.env
 /.env.*
 *.vhdx

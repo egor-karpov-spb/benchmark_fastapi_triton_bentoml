@@ -1,73 +1,73 @@
-# ResNet-18 CPU serving: FastAPI, Triton and BentoML
+# Инференс ResNet-18 на CPU: FastAPI, Triton и BentoML
 
-A measured comparison of five configured HTTP serving paths on one laptop, using the same FP32 ONNX ResNet-18 model, prepared inputs and service resource budget. The experiment measures the complete HTTP/JSON path, including server parsing and scheduling. It does not measure classification accuracy or establish a universal framework ranking.
+Сравнение пяти настроенных HTTP-сервисов на одном ноутбуке с общей FP32-моделью ONNX ResNet-18, одинаковыми подготовленными входами и лимитами ресурсов. Измеряется весь путь HTTP/JSON, включая разбор запроса и планирование на сервере. Качество классификации не оценивается; результаты не являются универсальным рейтингом фреймворков.
 
-## Results
+## Результаты
 
-The main series contains **90 valid runs and 237,000 scheduled requests**: five configurations × six rates × three repetitions. The target is successful-request p95 ≤ 200 ms and failures ≤ 1%.
+Основная серия: **90 корректных прогонов и 237 000 запланированных запросов** — пять конфигураций × шесть уровней нагрузки × три повтора. Целевые условия (SLO): p95 успешных запросов ≤ 200 мс и доля ошибок ≤ 1%.
 
-At the highest common rate, 41 requests/s, medians of the three per-run metrics are:
+При наибольшей общей нагрузке, 41 запрос/с, медианы метрик трёх прогонов составляют:
 
-| Configuration | p95, ms | In-window successful responses/s | Failures | Mean CPU, % of quota | Mean memory, MiB |
+| Конфигурация | p95, мс | Успешных ответов/с внутри окна | Ошибки | Средний CPU, % квоты | Средняя память, МиБ |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Triton, unbatched | 41.74 | 40.99 | 0% | 72.37 | 289.3 |
-| Triton, batching enabled | 42.08 | 40.99 | 0% | 72.66 | 268.3 |
-| BentoML, unbatched | 51.29 | 40.99 | 0% | 69.59 | 512.1 |
-| BentoML, batching enabled | 65.61 | 40.98 | 0% | 65.71 | 498.8 |
-| FastAPI, unbatched | 1851.68 | 29.67 | 27.42% | 99.30 | 1003.3 |
+| Triton без пакетирования | 41,74 | 40,99 | 0% | 72,37 | 289,3 |
+| Triton с пакетированием | 42,08 | 40,99 | 0% | 72,66 | 268,3 |
+| BentoML без пакетирования | 51,29 | 40,99 | 0% | 69,59 | 512,1 |
+| BentoML с пакетированием | 65,61 | 40,98 | 0% | 65,71 | 498,8 |
+| FastAPI без пакетирования | 1851,68 | 29,67 | 27,42% | 99,30 | 1003,3 |
 
-FastAPI passes at 33 requests/s and fails at 41 in all repetitions, with increasing client pending work. The other four configurations pass at 41; their capacity limit was not located. Server backlog was not directly measured, so these are short-run SLO results using client pending as a stability proxy.
+FastAPI проходит при 33 запросах/с и нарушает условия при 41 во всех повторах; число ожидающих клиентских запросов растёт. Остальные четыре режима проходят при 41 запросе/с, но их предельная нагрузка не найдена. Серверная очередь напрямую не измерена, поэтому выводы относятся к коротким прогонам с клиентской оценкой стабильности.
 
-Native batching was enabled, but actual batches were almost always size one: Triton formed no multi-image batch in the main series; BentoML formed eight pairs across 47,400 images. These results do not establish large-batch performance.
+Пакетирование (batching) было включено, но фактические пакеты почти всегда содержали одно изображение. Triton не сформировал ни одного многокадрового пакета в основной серии; BentoML сформировал восемь пар на 47 400 изображений. Эти результаты не описывают производительность при устойчивой обработке крупных пакетов.
 
-![HTTP latency](results/analysis/resnet18-cpu-json-v1/latency.png)
+![Задержка HTTP-запросов](results/analysis/resnet18-cpu-json-v1/latency.png)
 
-Read the [results and discussion](results/analysis/resnet18-cpu-json-v1/RESULTS.md), [all individual runs](results/analysis/resnet18-cpu-json-v1/per_run.csv), [CPU/RAM figure](results/analysis/resnet18-cpu-json-v1/resources.png), and [batching figure](results/analysis/resnet18-cpu-json-v1/batching.png). The figures show medians and ranges of independent runs, rather than pooled percentiles.
+Материалы: [результаты и обсуждение](results/analysis/resnet18-cpu-json-v1/RESULTS.md), [отдельные прогоны](results/analysis/resnet18-cpu-json-v1/per_run.csv), [графики CPU/RAM](results/analysis/resnet18-cpu-json-v1/resources.png), [фактическое пакетирование](results/analysis/resnet18-cpu-json-v1/batching.png). Графики показывают медианы и диапазоны независимых прогонов, а не перцентили объединённой выборки.
 
-## Measured environment
+## Окружение измерений
 
-| Item | Recorded setup |
+| Параметр | Зафиксированное значение |
 | --- | --- |
-| Host | AMD Ryzen 7 6800H, 16 logical CPUs, 15.19 GiB visible RAM |
-| OS | Windows Home, build 26300.9974 |
-| Containers | Docker Desktop 4.99.0, Engine 29.9.3, Compose 5.7.0, WSL 3.0.5 |
-| WSL budget | 8 logical CPUs, 8 GiB configured RAM |
-| Service budget | 4 logical CPU equivalents and 4 GiB per tested implementation |
-| Load generator | Separate 3-CPU, 1-GiB container in the frozen series |
-| Runtime | ONNX Runtime 1.23.1, CPUExecutionProvider; native builds may differ |
-| Servers | FastAPI 0.163.1 / Uvicorn 0.54.0; BentoML 1.4.40; Triton release 25.10-py3 |
-| Inputs | 64 fixed EuroSAT images preprocessed offline; `[1,3,224,224]` FP32 per request |
-| Transport | HTTP/1.1 JSON over the Compose bridge, persistent connections |
-| Workload | Constant-rate open loop; 4, 8, 17, 24, 33, 41 requests/s; 2 s total timeout |
-| Measurement | 250 s at 4/s, 125 s at 8/s, 120 s otherwise; three repetitions |
+| Ноутбук | AMD Ryzen 7 6800H, 16 логических CPU, 15,19 ГиБ доступной RAM |
+| ОС | Windows Home, сборка 26300.9974 |
+| Контейнеры | Docker Desktop 4.99.0, Engine 29.9.3, Compose 5.7.0, WSL 3.0.5 |
+| Ресурсы WSL | 8 логических CPU, настроено 8 ГиБ RAM |
+| Лимит сервиса | 4 логических CPU и 4 ГиБ на проверяемую реализацию |
+| Генератор | Отдельный контейнер: 3 CPU, 1 ГиБ в основной серии |
+| Инференс | ONNX Runtime 1.23.1, CPUExecutionProvider; нативные сборки могут различаться |
+| Серверы | FastAPI 0.163.1 / Uvicorn 0.54.0; BentoML 1.4.40; Triton 25.10-py3 |
+| Входы | 64 заранее обработанных изображения EuroSAT; FP32 `[1,3,224,224]` на запрос |
+| Транспорт | HTTP/1.1 JSON через сеть Compose, постоянные соединения |
+| Нагрузка | Постоянная интенсивность независимо от ответов: 4, 8, 17, 24, 33, 41 запрос/с; полный тайм-аут 2 с |
+| Измерение | 250 с при 4/с, 125 с при 8/с, 120 с на остальных уровнях; три повтора |
 
-CPU at 100% means the full four-CPU quota, not one CPU. Memory is cgroup v2 `memory.current`, not process RSS. FastAPI uses four workers with one ORT thread each; both other frameworks use two replicas with two ORT threads each. Triton batching cap is 4 with a 5,000 µs queue delay; BentoML cap is 8 with a 180 ms dispatcher latency control. These controls have different semantics.
+CPU 100% означает всю квоту четырёх CPU, а не одно ядро. Память — cgroup v2 `memory.current`, а не RSS процесса. FastAPI использует четыре процесса по одному потоку ORT; остальные фреймворки — две реплики по два потока ORT. Максимальный пакет Triton — 4, задержка очереди — 5 000 мкс; у BentoML максимум — 8, параметр задержки диспетчера — 180 мс. Эти параметры имеют разную семантику.
 
-Exact image IDs/digests, versions, layout settings, input hashes, order and acceptance rules are preserved in the [frozen manifest](configs/frozen/resnet18-cpu-json-v1.json) and its [SHA-256](configs/frozen/resnet18-cpu-json-v1.sha256).
+Точные идентификаторы и дайджесты образов, версии, настройки, хеши входов, порядок и критерии принятия сохранены в [зафиксированном манифесте](configs/frozen/resnet18-cpu-json-v1.json) и его [SHA-256](configs/frozen/resnet18-cpu-json-v1.sha256).
 
-## Prerequisites and setup
+## Подготовка окружения
 
-Commands below use PowerShell from the repository root. Python 3.12 and Git are required. All inference and HTTP load generation run in Linux containers; Python preparation/analysis runs on the host.
+Команды выполняются в PowerShell из корня репозитория. Нужны Python 3.12 и Git. Инференс и HTTP-генератор работают в Linux-контейнерах; подготовка и анализ — на хосте.
 
-For an unconfigured Windows machine:
+Для ещё не настроенной Windows:
 
-1. Save open work. In an administrator PowerShell, run `wsl --install --no-distribution`; restart manually if Windows requests it. See the [Microsoft WSL command reference](https://learn.microsoft.com/en-us/windows/wsl/basic-commands).
-2. Install and start Docker Desktop using the [official Windows instructions](https://docs.docker.com/desktop/setup/install/windows-install/). Use its [WSL2 Linux backend](https://docs.docker.com/desktop/features/wsl/). A separate Ubuntu Docker Engine is not needed for this workflow.
-3. Verify `wsl --version`, `docker version`, `docker compose version`, and `docker run --rm hello-world`. `docker version` must show a reachable server. This project does not reinstall or change the host during reproduction.
-4. Ensure Docker has at least the recorded 8-CPU/8-GiB allocation before attempting the frozen checks. Keep the laptop on AC power and awake for measurement. Changed hardware, versions or limits require separately labelled results.
+1. Сохраните открытые документы. В PowerShell от администратора выполните `wsl --install --no-distribution`; если Windows попросит, перезагрузите компьютер вручную. См. [справочник команд WSL](https://learn.microsoft.com/en-us/windows/wsl/basic-commands).
+2. Установите и запустите Docker Desktop по [официальной инструкции для Windows](https://docs.docker.com/desktop/setup/install/windows-install/). Используйте [Linux-контейнеры через WSL2](https://docs.docker.com/desktop/features/wsl/). Отдельный Docker Engine внутри Ubuntu для этого сценария не нужен.
+3. Проверьте `wsl --version`, `docker version`, `docker compose version` и `docker run --rm hello-world`. В `docker version` должен быть доступен сервер. Проверка воспроизведения не переустанавливает и не меняет настройки хоста.
+4. Для зафиксированных проверок нужны исходные версии и выделение WSL 8 CPU/8 ГиБ. При измерениях подключите питание и исключите сон ноутбука. Изменённое оборудование, версии или лимиты требуют отдельно обозначенных результатов.
 
-For local analysis, create the host environment:
+Создайте окружение анализа:
 
 ```powershell
 python -m venv .venv
 .venv/Scripts/python.exe -m pip install -r requirements/analysis.txt
 ```
 
-Raw evidence is stored separately from Git. A source-only checkout contains the generated figures, tables and audit, but cannot reconstruct request-level metrics until the local evidence archive is restored. See [artifact storage and restore instructions](docs/ARTIFACTS.md).
+Исходные измерения хранятся отдельно от Git. Копия только с кодом содержит графики, таблицы и результаты проверки, но для пересчёта отдельных запросов нужен локальный архив. См. [хранение и восстановление материалов](docs/ARTIFACTS.md).
 
-## Regenerate the recorded analysis
+## Восстановление анализа
 
-With the raw main/direct folders restored in the documented paths:
+После восстановления исходных папок основной серии и прямого инференса:
 
 ```powershell
 .venv/Scripts/python.exe -m scripts.analyze_results
@@ -75,25 +75,25 @@ With the raw main/direct folders restored in the documented paths:
 .venv/Scripts/python.exe -m scripts.write_results_report
 ```
 
-Outputs go to `results/analysis/resnet18-cpu-json-v1/`. The audit checks all 90 runs against frozen provenance and recalculates metrics from request timestamps and cgroup records. Original files are never overwritten. It also verifies nine direct-reference trials from 9,000 inference calls. Missing, invalid or changed inputs cause an explicit error. Completion throughput excludes responses received after the arrival window; cohort success rate includes successful drained responses and is reported separately.
+Результаты записываются в `results/analysis/resnet18-cpu-json-v1/`. Проверяются происхождение всех 90 прогонов и метрики по временам запросов и cgroup-счётчикам; оригинальные файлы не перезаписываются. Дополнительно проверяются девять прямых прогонов по 9 000 вызовам инференса. Пропавшие, изменённые или недействительные входы вызывают явную ошибку. Пропускная способность внутри окна исключает поздние ответы; скорость успехов всей когорты включает ответы во время последующего ожидания и показана отдельно.
 
-## Short local reproduction check
+## Короткая локальная проверка воспроизведения
 
-With Docker running, no other benchmark container active, prepared model/corpus restored, and the recorded images cached:
+При работающем Docker, отсутствии других активных контейнеров эксперимента, восстановленных модели и входах и наличии исходных образов в кеше:
 
 ```powershell
 .venv/Scripts/python.exe -m scripts.reproduce_smoke
 ```
 
-This command clones the local Git repository into a fresh `.local/reproduction/<UTC timestamp>/checkout`, checks out the measured main-series revision `2161644db24fe332f4c0c0faf2f5263b07138ebe`, and copies the prepared model/corpus. It verifies the frozen setup and runs one **diagnostic** FastAPI trial at 4 requests/s, with at least 30 s warmup and 15 s measurement. Expected result: 60/60 successes, valid timing/telemetry, matching raw-recomputed summary and verified recovery. Results and command logs are saved under `results/reproduction/<timestamp>/`. Allow about two minutes, including startup and recovery.
+Команда клонирует локальный Git-репозиторий в новую папку `.local/reproduction/<время UTC>/checkout`, выбирает ревизию основной серии `2161644db24fe332f4c0c0faf2f5263b07138ebe` и копирует подготовленные модель и входы. Затем проверяет зафиксированное окружение и выполняет один **диагностический** прогон FastAPI: 4 запроса/с, не менее 30 с прогрева и 15 с измерения. Ожидается 60/60 успехов, корректная телеметрия и своевременность генератора, совпадение сводки с пересчётом и успешное восстановление. Результаты и журналы сохраняются в `results/reproduction/<время UTC>/`. Со стартом и восстановлением потребуется около двух минут.
 
-The check uses fresh containers and a clean measured-source checkout, reusing the host Python, Docker installation, images and prepared data. It is not a clean operating-system reinstall or a replacement for the 90-run series. See [the executed reproduction report](docs/REPRODUCTION.md).
+Проверка создаёт чистую копию исходников и новые контейнеры, но использует установленный Python, Docker, кеш образов и подготовленные входы. Это не переустановка ОС и не замена основной серии из 90 прогонов. См. [отчёт выполненной проверки](docs/REPRODUCTION.md).
 
-The frozen validator intentionally rejects changed benchmark source or different image IDs. The current analysis/documentation revision adds files under paths covered by that check. Therefore run strict frozen serving commands in the measured-source checkout; do not disable validation to make the current tree pass. The helper above performs this separation automatically.
+Строгая проверка манифеста намеренно отклоняет изменённый код и другие идентификаторы образов. Текущая ревизия анализа и документации добавляет файлы в проверяемые пути. Поэтому зафиксированные команды измерения выполняют из исходной ревизии, а не отключают проверку. Сценарий выше делает это разделение автоматически.
 
-## Preparation and service checks from source
+## Подготовка модели и проверки сервисов
 
-These steps were executed during development; they are not repeated by the short cached reproduction check. In a fresh working copy, install preparation dependencies and run:
+Эти шаги выполнялись при разработке; короткая проверка с готовыми артефактами их не повторяет. В новой рабочей копии установите зависимости и выполните:
 
 ```powershell
 .venv/Scripts/python.exe -m pip install -r requirements/preparation.txt
@@ -102,9 +102,9 @@ These steps were executed during development; they are not repeated by the short
 .venv/Scripts/python.exe scripts/verify_correctness.py
 ```
 
-Outputs: `artifacts/model/resnet18.onnx` and metadata; `artifacts/corpus/inputs.npy`, `inputs.json`, `reference_logits.npy`, `correctness.json`. The scripts download fixed pretrained weights and a SHA-256-checked EuroSAT archive, preprocess the 64 selected images, and compare PyTorch/ONNX and batches 1/2/4/8. Dataset provenance and terms are recorded in `inputs.json`. Cached downloads stay in `artifacts/cache/`; source images and weights are not added to Git. Repeated preparation was checked to produce the same hashes on the recorded environment; other exporter/runtime builds are not assumed byte-identical.
+Создаются `artifacts/model/resnet18.onnx` с метаданными и `artifacts/corpus/inputs.npy`, `inputs.json`, `reference_logits.npy`, `correctness.json`. Сценарии загружают фиксированные готовые веса и архив EuroSAT с проверкой SHA-256, обрабатывают 64 выбранных изображения, сравнивают PyTorch/ONNX и пакеты 1/2/4/8. Происхождение данных и условия использования указаны в `inputs.json`. Загрузки остаются в `artifacts/cache/`; исходные изображения и веса не добавляются в Git. На исходном окружении повторная подготовка воспроизвела хеши; побайтное совпадение при иных сборках экспортёра и runtime не предполагается.
 
-For a new service build, first create the result mount and then build all local images and pull the pinned Triton image:
+Для новой сборки сервисов создайте папку результатов, соберите локальные образы и загрузите закреплённый Triton:
 
 ```powershell
 New-Item -ItemType Directory -Force results
@@ -112,9 +112,9 @@ docker compose --profile checks --profile measurement build fastapi bentoml smok
 docker compose pull triton
 ```
 
-Builds can receive different image IDs even from the same source. Rebuilt images do not automatically satisfy the original frozen manifest. To reproduce the exact frozen environment locally, retain the original cached image IDs; to run a new study, preserve the old experiment and establish separately versioned provenance.
+Новая сборка может получить другие идентификаторы образов даже при том же коде и не обязана пройти исходную зафиксированную проверку. Для точного локального воспроизведения сохраняются исходные образы; новое исследование требует отдельной версии с сохранением старого эксперимента.
 
-Check one service at a time, stopping it before starting the next. For example:
+Проверяйте по одному сервису, останавливая его перед следующим. Пример:
 
 ```powershell
 docker compose up -d --no-build --pull never fastapi
@@ -122,7 +122,7 @@ docker compose --profile checks run --rm --no-deps smoke fastapi
 docker compose stop fastapi
 ```
 
-Repeat with `triton` and `bentoml` in both arguments. The smoke checks verify readiness and three finite `[1,1000]` responses against the reference. For all 64 inputs and concurrent association/partial-batch checks, run the following against each corresponding service:
+Повторите для `triton` и `bentoml`, заменяя имя в обеих командах и при остановке. Проверяются готовность и три конечных ответа `[1,1000]` относительно эталона. Для всех 64 входов, соответствия параллельных ответов запросам и неполных пакетов выполните проверку соответствующей конфигурации:
 
 ```powershell
 docker compose --profile batching up -d --no-build --pull never triton-batch
@@ -130,39 +130,39 @@ docker compose --profile checks run --rm --no-deps --entrypoint python smoke scr
 docker compose stop triton-batch
 ```
 
-Mappings: `fastapi_no_batch` → `fastapi`; `triton_no_batch` → `triton`; `bentoml_no_batch` → `bentoml`; `triton_batch` → `triton-batch`; `bentoml_batch` → `bentoml-batch`. Base Compose settings are initial correctness defaults; the pilot/main runners apply overrides for the selected layouts and final batch cap. Do not treat a bare `docker compose up` as the frozen benchmark configuration.
+Соответствия: `fastapi_no_batch` → `fastapi`; `triton_no_batch` → `triton`; `bentoml_no_batch` → `bentoml`; `triton_batch` → `triton-batch`; `bentoml_batch` → `bentoml-batch`. Базовый Compose содержит начальные настройки проверки корректности. Пилот и основной сценарий применяют дополнительные конфигурации с выбранными репликами, потоками и максимальным пакетом. Обычный `docker compose up` не является запуском зафиксированной конфигурации эксперимента.
 
-## Pilot, freeze, direct reference and main series
+## Пилот, фиксация настроек и основная серия
 
-The pilot and main series already completed. They do not need to be rerun to read or regenerate these results. The recorded sequence was:
+Пилот и основная серия уже завершены. Повторять их для чтения результатов или восстановления анализа не нужно. Фактически использовался следующий порядок:
 
-1. `python -m scripts.run_pilot` performs/resumes the bounded layout/batching search and preserves all failed/invalid trials in `results/pilot/`.
-2. After generator-limited common endpoints were retained, `python -m scripts.run_pilot --retry-common-with-3-cpus --common-upper 41` validated the final common grid. Selection reports and common-endpoint plans are in `results/pilot/plans/`.
-3. `python -m scripts.freeze_experiment write --common-phase common-cpu3-41` created the immutable manifest. The writer refuses to overwrite the existing manifest. This is an archival command, not an instruction to replace the frozen results.
-4. In the clean measured-source checkout, `python -m scripts.freeze_experiment check` validates source, hashes, effective environment and exact image IDs; `python -m scripts.run_direct_reference` performs three repetitions at 1/2/4 ORT threads and saves them separately under `results/direct/`.
-5. `python -m scripts.run_preflight` runs a short frozen Triton-batching HTTP check. `python -m scripts.run_main_series --smoke --name readme-smoke` checks one short main-runner cell.
-6. `python -m scripts.run_main_series` starts/resumes the named original main campaign. Run the same command again to resume after a resolved interruption; completed measurements and valid overload failures are retained. The runner checks campaign provenance, refuses conflicting settings, preserves attempts, and allows a linked retry only for eligible invalid runs. Inspect `disposition.json`, `runner_status.json` and logs before resuming. The completed original series takes approximately five hours and should not be restarted just for validation.
-7. Return to the current analysis checkout and run the three analysis commands above. Do not mix smoke/pilot/main versions or change raw inputs to obtain a passing result.
+1. `python -m scripts.run_pilot` выполняет или продолжает ограниченный подбор конфигураций и пакетирования, сохраняя все неуспешные и недействительные попытки в `results/pilot/`.
+2. После сохранённых проверок, ограниченных генератором, команда `python -m scripts.run_pilot --retry-common-with-3-cpus --common-upper 41` проверила итоговую общую сетку. Отчёты выбора и планы граничных нагрузок находятся в `results/pilot/plans/`.
+3. `python -m scripts.freeze_experiment write --common-phase common-cpu3-41` создала неизменяемый манифест. Сценарий отказывается его перезаписывать. Это запись исторического шага, а не указание заменить исходные результаты.
+4. В чистой копии исходной ревизии `python -m scripts.freeze_experiment check` проверяет код, хеши, окружение и точные образы. `python -m scripts.run_direct_reference` выполняет по три повтора для 1/2/4 потоков ORT и сохраняет их отдельно в `results/direct/`.
+5. `python -m scripts.run_preflight` запускает короткую проверку HTTP-пути Triton с пакетированием. `python -m scripts.run_main_series --smoke --name readme-smoke` проверяет одну короткую ячейку основного сценария.
+6. `python -m scripts.run_main_series` запускает или продолжает исходную основную серию. После устранения причины прерывания её продолжают той же командой; готовые измерения и корректно измеренная перегрузка сохраняются. Сценарий проверяет происхождение серии, отклоняет несовпадающие настройки и допускает связанную повторную попытку только для разрешённых недействительных измерений. Перед продолжением изучите `disposition.json`, `runner_status.json` и журналы. Полная серия заняла около пяти часов; повторять её только ради проверки не требуется.
+7. Вернитесь к текущей ревизии анализа и выполните три команды анализа выше. Не смешивайте диагностические, пилотные и основные данные разных версий и не исправляйте исходные записи ради успешного результата.
 
-The runner scripts accept `--docker` with an explicit `docker.exe` path when the CLI is not discoverable. Main-runner `--name` selects a separate campaign directory but does not create a new frozen specification. The analysis entry points currently target the recorded experiment and direct-run IDs; separately versioned studies require corresponding analysis paths rather than silently replacing these inputs.
+Сценарии измерения принимают `--docker` с явным путём к `docker.exe`, если CLI не найден. Параметр `--name` основного сценария выбирает отдельную папку серии, но не создаёт новую зафиксированную спецификацию. Сценарии анализа сейчас адресуют сохранённый эксперимент и конкретную серию прямого инференса; новые исследования требуют соответствующих путей анализа.
 
-## Local preservation and troubleshooting
+## Локальное сохранение и диагностика
 
-After committing reviewed local source changes, create a complete local evidence archive:
+После локального коммита проверенных изменений соберите архив:
 
 ```powershell
 .venv/Scripts/python.exe -m scripts.package_artifacts
 ```
 
-It includes tracked code/docs/figures, Git history, prepared model/corpus, pilot selections and raw outcomes, direct calls, raw main records, logs and reproduction evidence. Every member is verified against a SHA-256 inventory; the archive and checksum stay under `.local/final/`. **This command does not upload or publish anything.** Docker images are excluded; exact reuse requires the cached images, and rebuilding them may create different IDs.
+Он включает код, документацию, графики, историю Git, подготовленные модель и входы, пилотные результаты, прямые вызовы, основные исходные записи, журналы и проверку воспроизведения. Каждый файл проверяется по SHA-256; архив и контрольная сумма остаются в `.local/final/`. **Команда ничего не загружает и не публикует.** Образы Docker исключены: для точного повторения нужны исходные кешированные образы, а пересборка может изменить их идентификаторы.
 
-Common observed diagnostics:
+Наблюдавшиеся диагностические ситуации:
 
-- Docker pipe permission errors indicate CLI/daemon access, rather than a benchmark failure. Verify `docker version` in a terminal with Docker Desktop access before running measurements.
-- `Benchmark source differs from the measured Git revision` is expected in the current analysis tree. Use the isolated measured-source path above.
-- A missing model/corpus bind means preparation or archive restoration is incomplete; `create_host_path: false` prevents a missing file becoming a directory.
-- A missing image or image-ID mismatch is not fixed by `--pull never`; obtain the recorded cache or treat a rebuilt environment as a separate experiment.
-- Existing benchmark containers must finish/stop before another measurement. The harness runs one service at a time and stops its own service after drainage.
-- High-rate generator-invalid attempts remain pilot evidence and are not estimates of service capacity. Successful-request p95 must always be read with failure fraction and validity.
+- Ошибка доступа к каналу Docker означает проблему доступа CLI к демону, а не результат эксперимента. Проверьте `docker version` в терминале с доступом к Docker Desktop.
+- Сообщение `Benchmark source differs from the measured Git revision` ожидаемо в текущей папке анализа. Используйте отдельную копию исходной ревизии.
+- Отсутствие файла модели или папки входов означает незавершённую подготовку либо восстановление. `create_host_path: false` не даёт молча создать каталог вместо отсутствующего файла.
+- Отсутствующий образ или несовпадающий ID не исправляются параметром `--pull never`. Нужен исходный кеш либо отдельный эксперимент с новой сборкой.
+- Перед новым измерением дождитесь завершения или остановите контейнеры эксперимента. Сценарии используют по одному сервису и останавливают свой сервис после ожидания завершения запросов.
+- Высоконагруженные попытки с недействительным генератором остаются пилотными данными, но не оценками предела сервиса. P95 успешных запросов читается вместе с долей ошибок и корректностью измерения.
 
-The local [artifact guide](docs/ARTIFACTS.md) and [reproduction report](docs/REPRODUCTION.md) state what was retained, checked, reused and left unmeasured. Publication is deferred.
+В [описании архива](docs/ARTIFACTS.md) и [отчёте воспроизведения](docs/REPRODUCTION.md) указано, что сохранено, проверено и использовано повторно. Публикация отложена.

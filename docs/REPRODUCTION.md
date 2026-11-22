@@ -1,42 +1,42 @@
-# Executed local reproduction check
+# Выполненная локальная проверка воспроизведения
 
-Date: November 22, 2026. Nothing was pushed or uploaded. This check preserves the original 90-run campaign.
+Дата: 22 ноября 2026 года. Отправки коммитов и загрузки материалов не выполнялись. Исходная серия из 90 прогонов сохранена.
 
-## Frozen serving path
+## Зафиксированный путь HTTP-инференса
 
-Executed from the project root:
+Из корня проекта выполнено:
 
 ```powershell
 .venv/Scripts/python.exe -m scripts.reproduce_smoke
 ```
 
-The helper created `.local/reproduction/20261122T071450Z/checkout` by cloning the local repository without hard links and checking out `2161644db24fe332f4c0c0faf2f5263b07138ebe`. It copied the prepared model/corpus and then executed these commands inside that clean source checkout, using the existing host Python interpreter:
+Сценарий клонировал локальный репозиторий без жёстких ссылок в `.local/reproduction/20261122T071450Z/checkout` и выбрал ревизию `2161644db24fe332f4c0c0faf2f5263b07138ebe`. Затем скопировал подготовленную модель и входы и выполнил в чистой копии кода команды с установленным на хосте Python:
 
 ```powershell
 python -m scripts.freeze_experiment check
 python -m scripts.run_main_series --smoke --name readme-smoke
 ```
 
-Both returned exit code zero. The frozen checksum remained `45362502a94289c681800b5e237809ce93decaecf71ee68c45fb1ccc9b0e1862`. The validator checked original source, image IDs, host/container environment and input hashes. The trial used the frozen FastAPI `p4_t1` layout, a 4-CPU/4-GiB service budget and a separate 3-CPU/1-GiB client.
+Обе команды завершились с кодом ноль. Контрольная сумма манифеста осталась `45362502a94289c681800b5e237809ce93decaecf71ee68c45fb1ccc9b0e1862`. Проверены исходный код, ID образов, окружение хоста и контейнеров и хеши входов. Прогон использовал зафиксированную схему FastAPI `p4_t1`, лимит сервиса 4 CPU/4 ГиБ и отдельный клиент 3 CPU/1 ГиБ.
 
-| Check | Observed result |
+| Проверка | Наблюдаемый результат |
 | --- | --- |
-| Offered workload | 4 requests/s, 15 s measured, following warmup |
-| Measured arrivals / successes | 60 / 60 |
-| Successful-request p95 | 85.8568 ms |
-| Dispatch-lag p95 | 1.4844 ms |
-| Validity / latency-error SLO | pass / pass |
-| Raw-request recomputation | matches saved summary |
-| Service startup and exit | fresh container, exit code 0, no OOM |
-| Recovery | passed; 15 s |
+| Нагрузка | 4 запроса/с, 15 с измерения после прогрева |
+| Запланировано / успешно | 60 / 60 |
+| p95 успешных запросов | 85,8568 мс |
+| p95 задержки отправки | 1,4844 мс |
+| Корректность измерения / SLO задержки и ошибок | пройдены / выполнены |
+| Пересчёт исходных запросов | совпадает со сводкой |
+| Старт и остановка сервиса | новый контейнер, код выхода 0, без OOM |
+| Восстановление | проверка пройдена; 15 с |
 
-Command logs, `report.json` and a complete copy of the diagnostic attempt are retained at `results/reproduction/20261122T071450Z/` and included by the local packaging script. The clean checkout stays under `.local/` and is excluded from Git and the evidence archive. No other benchmark container remains running after the check.
+Журналы команд, `report.json` и полная копия диагностического прогона сохранены в `results/reproduction/20261122T071450Z/` и включаются в локальный архив. Чистая копия кода остаётся в `.local/`, исключённой из Git и архива. После проверки работающих контейнеров эксперимента не осталось.
 
-This validates the current short-check helper against the original frozen serving source. Docker Desktop/WSL, the prepared model/corpus, host Python installation and exact cached Docker images were reused. It does not claim a fresh OS installation, a rebuild of byte-identical images, another five-hour main measurement, or a new test on different hardware.
+Проверен текущий сценарий короткого воспроизведения с исходным зафиксированным кодом сервиса. Docker Desktop/WSL, модель и входы, Python хоста и точные кешированные образы использованы повторно. Не выполнялись переустановка ОС, пересборка побайтно идентичных образов, новая пятичасовая серия или проверка другого оборудования.
 
-## Analysis dependency isolation
+## Изолированное окружение анализа
 
-Created a fresh `.local/analysis-venv` with `python -m venv`, then installed only the eleven packages pinned in `requirements/analysis.txt`. The initial direct PyPI attempt encountered a TLS EOF; cached wheels plus a subsequent successful download supplied a local wheel directory. The actual installation was offline:
+Через `python -m venv` создано новое `.local/analysis-venv`; в него установлены только одиннадцать пакетов из `requirements/analysis.txt`. Первое прямое обращение к PyPI завершилось TLS EOF. Использованы кешированные колёса, недостающие закреплённые пакеты затем успешно загружены. Сама установка выполнена без сети:
 
 ```powershell
 .local/analysis-venv/Scripts/python.exe -m pip install --no-index --find-links .local/wheels -r requirements/analysis.txt
@@ -46,12 +46,12 @@ Created a fresh `.local/analysis-venv` with `python -m venv`, then installed onl
 .local/analysis-venv/Scripts/python.exe -m scripts.write_results_report
 ```
 
-All commands returned zero. `pip check` reported no broken requirements. The raw audit again verified 90 runs / 237,000 arrivals, 87 SLO passes, 87 pending-proxy passes, 3,878 timeouts, and all nine direct trials. All five figures and the report regenerated with the independent environment. No inference runtime, PyTorch or serving framework package was required in the analysis environment.
+Все команды завершились с кодом ноль; `pip check` не выявил нарушенных зависимостей. Повторно проверены 90 прогонов и 237 000 запросов: 87 выполнений SLO, 87 успешных клиентских проверок очереди, 3 878 тайм-аутов, а также девять прямых прогонов. Все пять графиков и отчёт восстановлены в отдельном окружении. Установка ORT, PyTorch или серверных фреймворков для анализа не потребовалась.
 
-The current source checkout deliberately fails strict frozen serving validation because analysis/documentation changes exist under the validator's protected paths. The isolated measured revision avoids relaxing this provenance safeguard. The analysis itself runs from the current source revision.
+Текущая рабочая копия намеренно не проходит строгую проверку исходной ревизии: изменения анализа и документации попадают в защищённые пути. Отдельная исходная ревизия позволяет сохранить эту проверку. Сам анализ выполняется из актуальной ревизии.
 
-## Artifact and source checks
+## Проверки архива и кода
 
-The packaging script requires a clean committed source tree, validates the original main files against the per-run SHA-256 audit, creates a full Git bundle, and checks every ZIP member against its inventory after compression. Archive location, final revision, member count, size and SHA-256 are emitted by the executed packaging command and recorded beside the archive under `.local/final/`.
+Сценарий упаковки требует чистой закоммиченной рабочей копии, сверяет исходные основные записи с описью SHA-256, создаёт полный Git bundle и проверяет каждый файл ZIP после сжатия. Фактические путь, ревизия, количество файлов, размер и SHA-256 выводятся командой и сохраняются рядом с архивом в `.local/final/`.
 
-The final source review checks local Markdown links, Python compilation, Git whitespace, accidental large tracked artifacts and common credential signatures. Raw data and prepared binary inputs are stored in the local evidence archive; they are not staged in Git. Final remote publication and public rendering checks remain intentionally deferred.
+При итоговой проверке кода проверены локальные Markdown-ссылки, компиляция Python, пробельные ошибки Git, случайные крупные файлы и типовые признаки секретных ключей. Исходные измерения и подготовленные бинарные входы остаются в локальном архиве и не добавляются в Git. Публикация и проверка отображения на внешнем репозитории отложены.

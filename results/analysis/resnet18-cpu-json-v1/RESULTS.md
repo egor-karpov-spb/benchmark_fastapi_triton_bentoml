@@ -1,10 +1,10 @@
-# Results and discussion: ResNet-18 CPU HTTP serving
+# Результаты и обсуждение: HTTP-инференс ResNet-18 на CPU
 
-Experiment: `resnet18-cpu-json-v1`. Main measurements: November 21–22, 2026 (Moscow time).
+Эксперимент: `resnet18-cpu-json-v1`. Основные измерения: 21–22 ноября 2026 года, московское время.
 
-## Reproduction and provenance
+## Воспроизведение и происхождение данных
 
-From the repository root, with the existing Python environment:
+Из корня репозитория, в подготовленном Python-окружении:
 
 ```powershell
 .venv/Scripts/python.exe -m scripts.analyze_results
@@ -12,85 +12,86 @@ From the repository root, with the existing Python environment:
 .venv/Scripts/python.exe -m scripts.write_results_report
 ```
 
-Analysis dependency: `requirements/analysis.txt`. The analysis does not start Docker or generate new traffic.
-`analyze_results` reads immutable request records, arrival schedules, cgroup telemetry, manifests and framework snapshots; it reuses the recorded metric definitions in `benchmark.summary` with a separate temporary output directory. All 90 reconstructed summaries match the originals (numeric tolerance: relative 1e-12, absolute 1e-9), and all pending curves match byte for byte. Eleven source files per run were hashed before and after analysis; none changed. All 18 rate/repetition blocks have identical arrival files across configurations. The frozen SHA-256 is `45362502a94289c681800b5e237809ce93decaecf71ee68c45fb1ccc9b0e1862`.
+Зависимости анализа закреплены в `requirements/analysis.txt`. Анализ не запускает Docker и не создаёт новую нагрузку.
 
-All 237,000 scheduled arrivals have terminal records. All 90 runs pass measurement validity. There are 87 latency/error SLO passes and 87 client-pending check passes. The remaining three runs are preserved FastAPI overload outcomes at 41 requests/s, containing all 3,878 timeouts. No observations were removed as outliers.
+Сценарий `analyze_results` читает неизменяемые записи запросов, расписания отправки, телеметрию cgroup, манифесты и снимки счётчиков. Он использует определения метрик из `benchmark.summary`, записывая промежуточные результаты в отдельную временную папку. Все 90 пересчитанных сводок совпали с исходными: относительный допуск 1e-12, абсолютный 1e-9. Все временные ряды ожидающих запросов совпали побайтно. Для каждого прогона проверены хеши 11 файлов до и после анализа; изменений нет. Во всех 18 сочетаниях «нагрузка × повтор» расписания запросов одинаковы для пяти конфигураций. SHA-256 зафиксированного манифеста: `45362502a94289c681800b5e237809ce93decaecf71ee68c45fb1ccc9b0e1862`.
 
-See [audit](audit.json), [recomputed summaries and manifests](recomputed_runs.json), [individual runs](per_run.csv), [grouped metrics](summary.csv), [capacity evidence](capacity.csv), [individual batch histograms](batches_per_run.csv), and [batching effects by repetition](batching_effect_per_repeat.csv).
+Для всех 237 000 запланированных запросов есть записи об исходе. Все 90 прогонов признаны корректными измерениями. В 87 выполнены целевые условия задержки и ошибок (SLO), в тех же 87 пройдена проверка числа ожидающих запросов клиента. Три оставшихся прогона — сохранённые результаты перегрузки FastAPI при 41 запросе/с, включающие все 3 878 тайм-аутов. Наблюдения не удалялись как выбросы.
 
-## Conditions and selected configurations
+Материалы: [проверка исходных данных](audit.json), [пересчитанные сводки и манифесты](recomputed_runs.json), [отдельные прогоны](per_run.csv), [сводные метрики](summary.csv), [проверенные границы нагрузки](capacity.csv), [гистограммы размеров пакетов по прогонам](batches_per_run.csv) и [эффект пакетирования по повторам](batching_effect_per_repeat.csv).
 
-The host is an AMD Ryzen 7 6800H with 16 logical CPUs and 15.19 GiB visible memory, running Windows Home build 26300.9974. Docker Desktop/WSL2 exposes 8 logical CPUs and approximately 8 GiB RAM. Every service is limited to 4 logical CPU equivalents and 4 GiB; the load generator has a separate quota of 3 CPUs and 1 GiB. Quotas do not establish exclusive physical cores or eliminate host competition.
+## Условия и выбранные конфигурации
 
-One FP32 ResNet-18 ONNX artifact (opset 17) and 64 prepared EuroSAT inputs are shared. HTTP/1.1 JSON over the Compose bridge carries one image per request and all 1,000 output logits. Offline preprocessing and request serialization are outside timing; server parsing, conversion, queuing, inference and response serialization are included. Ground-truth accuracy is not evaluated.
+Использован AMD Ryzen 7 6800H: 16 логических CPU, 15,19 ГиБ доступной Windows памяти, Windows Home сборки 26300.9974. Docker Desktop/WSL2 видит 8 логических CPU и около 8 ГиБ RAM. Каждому сервису выделена квота 4 логических CPU и 4 ГиБ памяти; отдельному генератору нагрузки — 3 CPU и 1 ГиБ. Квоты не означают выделенные физические ядра и не исключают конкуренцию с процессами хоста.
 
-Recorded versions: FastAPI 0.163.1, BentoML 1.4.40, Triton 25.10-py3, Python ONNX Runtime 1.23.1. Exact images, runtime settings and hashes are in the frozen manifest at `configs/frozen/resnet18-cpu-json-v1.json`.
+Во всех режимах используются одна FP32-модель ResNet-18 в формате ONNX (opset 17) и 64 подготовленных изображения EuroSAT. По HTTP/1.1 с JSON через сеть Compose передаётся одно изображение на запрос; ответ содержит все 1 000 логитов. Предобработка и сериализация тела запроса на клиенте выполнены заранее. В измерение входят разбор запроса на сервере, преобразование тензора, ожидание очереди, инференс и сериализация ответа. Качество классификации по истинным меткам не оценивается.
 
-| Configuration | Layout | Replicas | Intra-op threads | Configured max batch | Batching control |
+Зафиксированные версии: FastAPI 0.163.1, BentoML 1.4.40, Triton 25.10-py3, Python ONNX Runtime 1.23.1. Точные образы, настройки и хеши находятся в `configs/frozen/resnet18-cpu-json-v1.json`.
+
+| Конфигурация | Схема | Реплики | Потоки intra-op | Максимум пакета | Управление пакетированием |
 | --- | --- | --- | --- | --- | --- |
-| FastAPI | p4_t1 | 4 | 1 | 1 | disabled |
-| Triton, unbatched | p2_t2 | 2 | 2 | 1 | disabled |
-| BentoML, unbatched | p2_t2 | 2 | 2 | 1 | disabled |
-| Triton, batching enabled | p2_t2 | 2 | 2 | 4 | max_queue_delay_microseconds=5000 |
-| BentoML, batching enabled | p2_t2 | 2 | 2 | 8 | max_latency_ms=180 |
+| FastAPI | p4_t1 | 4 | 1 | 1 | выключено |
+| Triton без пакетирования | p2_t2 | 2 | 2 | 1 | выключено |
+| BentoML без пакетирования | p2_t2 | 2 | 2 | 1 | выключено |
+| Triton с пакетированием | p2_t2 | 2 | 2 | 4 | max_queue_delay_microseconds=5000 |
+| BentoML с пакетированием | p2_t2 | 2 | 2 | 8 | max_latency_ms=180 |
 
-Every layout uses inter-op 1, sequential execution, full graph optimization and the CPU provider. The two frameworks retain identical topology/runtime between their own batching-on/off modes. Triton queue delay is expressed in microseconds; BentoML dispatcher latency is in milliseconds and has different semantics.
+Во всех конфигурациях используется inter-op 1, последовательное выполнение графа, полная оптимизация и CPU-провайдер. Внутри каждого фреймворка режимы с пакетированием и без него имеют одинаковое число реплик и потоков. Задержка очереди Triton задаётся в микросекундах; параметр диспетчера BentoML — в миллисекундах и имеет другую семантику.
 
-The constant-rate open-loop grid is 4, 8, 17, 24, 33 and 41 requests/s, with three repetitions. Measurement windows are 250 s at 4, 125 s at 8, and 120 s otherwise. The total client deadline is 2 s. Acceptance requires successful-request p95 ≤ 200 ms, failed scheduled arrivals ≤ 1%, valid generator timing, and no continuing queue accumulation. Server backlog is not directly verified; rate conclusions below describe short-run SLO compliance using client pending as a proxy.
+Нагрузка создаётся с постоянной интенсивностью независимо от времени ответа: 4, 8, 17, 24, 33 и 41 запрос/с, по три повтора. Окно измерения — 250 с при 4 запросах/с, 125 с при 8 и 120 с на остальных уровнях. Полный тайм-аут клиента — 2 с. Требуются p95 успешных запросов ≤ 200 мс, доля неуспешных запланированных запросов ≤ 1%, корректная работа генератора и отсутствие продолжающегося накопления очереди. Серверная очередь напрямую не измерена: далее описано выполнение SLO в коротких прогонах с оценкой очереди по клиентским запросам.
 
-## Latency, throughput and resources
+## Задержка, пропускная способность и ресурсы
 
-At 41 offered requests/s, the median of the three per-run metrics is:
+При входной нагрузке 41 запрос/с медианы метрик трёх прогонов составляют:
 
-| Configuration | p95 ms | Completions/s inside window | Cohort successes/s | Failures % | Mean CPU % of quota | Mean memory MiB |
+| Конфигурация | p95, мс | Успешных ответов/с внутри окна | Успехов/с с учётом ожидания | Ошибки, % | Средний CPU, % квоты | Средняя память, МиБ |
 | --- | --- | --- | --- | --- | --- | --- |
 | FastAPI | 1851.68 | 29.67 | 29.76 | 27.42 | 99.30 | 1003.3 |
-| Triton, unbatched | 41.74 | 40.99 | 41.00 | 0.00 | 72.37 | 289.3 |
-| BentoML, unbatched | 51.29 | 40.99 | 41.00 | 0.00 | 69.59 | 512.1 |
-| Triton, batching enabled | 42.08 | 40.99 | 41.00 | 0.00 | 72.66 | 268.3 |
-| BentoML, batching enabled | 65.61 | 40.98 | 41.00 | 0.00 | 65.71 | 498.8 |
+| Triton без пакетирования | 41.74 | 40.99 | 41.00 | 0.00 | 72.37 | 289.3 |
+| BentoML без пакетирования | 51.29 | 40.99 | 41.00 | 0.00 | 69.59 | 512.1 |
+| Triton с пакетированием | 42.08 | 40.99 | 41.00 | 0.00 | 72.66 | 268.3 |
+| BentoML с пакетированием | 65.61 | 40.98 | 41.00 | 0.00 | 65.71 | 498.8 |
 
-Triton unbatched has the lowest median p95 at every tested rate. At low load (4 requests/s), p95 is 30.77 ms for unbatched Triton, 36.33 ms for unbatched BentoML and 82.84 ms for FastAPI. At 41 requests/s, both Triton modes and both BentoML modes complete the entire scheduled cohort with no failures; their p95 values remain below 66 ms. Their similar successful throughputs are constrained by the offered workload and do not establish equal maximum capacities.
+Triton без пакетирования показал наименьший медианный p95 на каждом проверенном уровне нагрузки. При 4 запросах/с p95 составляет 30,77 мс у Triton без пакетирования, 36,33 мс у BentoML без пакетирования и 82,84 мс у FastAPI. При 41 запросе/с оба режима Triton и оба режима BentoML успешно обрабатывают все запланированные запросы; медианный p95 не превышает 66 мс. Близкая пропускная способность ограничена входной нагрузкой и не доказывает равенство предельных возможностей сервисов.
 
-FastAPI passes at all tested rates through 33 requests/s. At 41 requests/s its median CPU reaches 99.30% of quota, memory rises, pending work accumulates and timeouts appear. These observations support resource saturation in this configured path. They do not isolate JSON parsing, Python scheduling, ORT, worker distribution or another component as the sole cause. Cross-framework comparison includes the selected layout difference (FastAPI p4_t1, the others p2_t2), transport envelopes and implementation/runtime build differences.
+FastAPI проходит проверки на всех уровнях до 33 запросов/с включительно. При 41 запросе/с медианная загрузка CPU достигает 99,30% квоты, растёт потребление памяти и число ожидающих запросов, появляются тайм-ауты. Наблюдения согласуются с насыщением ресурсов этой реализации. Они не выделяют разбор JSON, планирование Python, ORT, распределение работы между процессами или другой компонент как единственную причину. Межфреймворковое сравнение также включает различия выбранных конфигураций: FastAPI использует p4_t1, остальные — p2_t2; различаются протокольные оболочки и нативные сборки.
 
-Completion throughput counts only successful responses received inside the measurement window. Cohort success rate additionally includes successful responses during drainage. For FastAPI at 41, the medians are 29.67 and 29.76 requests/s respectively. They are reported separately to avoid presenting drained completions as in-window service throughput.
+Пропускная способность внутри окна учитывает только успешные ответы, полученные до окончания измерения. Скорость успехов всей когорты дополнительно включает ответы, полученные во время последующего ожидания завершения запросов. У FastAPI при 41 запросе/с медианы составляют соответственно 29,67 и 29,76 запроса/с. Показатели разделены, чтобы поздние ответы не улучшали оценку работы внутри окна.
 
-CPU is time-integrated cgroup `usage_usec`, normalized so 100% is the entire assigned 4-CPU quota. Memory is time-weighted `memory.current`, not process RSS. Peaks are sampled, not absolute instantaneous maxima. A short sampled CPU interval can exceed the nominal quota; those observed values are retained. CPU cost per in-window successful completion and all sampled peaks are in `per_run.csv`.
+CPU рассчитывается по приросту cgroup-счётчика `usage_usec` с учётом времени; 100% соответствует всей квоте 4 CPU. Память — среднее `memory.current`, взвешенное по времени, а не RSS процесса. Пики определены по выборочным замерам и не являются гарантированными мгновенными максимумами. Короткие интервалы CPU могут превышать номинальную квоту; наблюдаемые значения сохранены. CPU-секунды на успешный ответ внутри окна и все выборочные пики доступны в `per_run.csv`.
 
-![HTTP latency](latency.png)
+![Задержка HTTP-запросов](latency.png)
 
-![Completion throughput and failure fraction](throughput_errors.png)
+![Пропускная способность и доля неуспешных запросов](throughput_errors.png)
 
-![Service resources](resources.png)
+![Ресурсы сервиса](resources.png)
 
-## Observed batching and its effect
+## Фактическое пакетирование и его эффект
 
-Framework counter deltas span the snapshot immediately before measurement through the snapshot after client drainage. They exclude completed warmup, include any late server work before the final snapshot, and describe model executions rather than HTTP success. Triton uses native model batch statistics; FastAPI and BentoML use the shared model-call instrumentation. Consequently, execution counts should not be interpreted as successful client responses during the timed window.
+Приращения счётчиков охватывают интервал от снимка непосредственно перед измерением до снимка после ожидания завершения клиентских запросов. Завершённый прогрев исключён, но могут учитываться поздние серверные вычисления до последнего снимка. Счётчики описывают выполнения модели, а не успешные HTTP-ответы. Triton предоставляет нативную статистику пакетов; FastAPI и BentoML используют общие счётчики вызовов модели. Число выполнений не следует считать числом успешных ответов внутри окна.
 
-| Mode | Rate /s | Configured max | Observed max | Images/execution | Multi-image executions % | Images in multi-image executions % | Histogram: size → executions |
+| Режим | Нагрузка, 1/с | Настроенный максимум | Наблюдаемый максимум | Изображений на выполнение | Многокадровых выполнений, % | Изображений в группах, % | Гистограмма: размер → число |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| BentoML, batching enabled | 4 | 8 | 1 | 1.000000 | 0.00000 | 0.00000 | {"1": 3000} |
-| BentoML, batching enabled | 8 | 8 | 1 | 1.000000 | 0.00000 | 0.00000 | {"1": 3000} |
-| BentoML, batching enabled | 17 | 8 | 1 | 1.000000 | 0.00000 | 0.00000 | {"1": 6120} |
-| BentoML, batching enabled | 24 | 8 | 2 | 1.000232 | 0.02315 | 0.04630 | {"1": 8636, "2": 2} |
-| BentoML, batching enabled | 33 | 8 | 1 | 1.000000 | 0.00000 | 0.00000 | {"1": 11880} |
-| BentoML, batching enabled | 41 | 8 | 2 | 1.000407 | 0.04067 | 0.08130 | {"1": 14748, "2": 6} |
-| Triton, batching enabled | 4 | 4 | 1 | 1.000000 | 0.00000 | 0.00000 | {"1": 3000} |
-| Triton, batching enabled | 8 | 4 | 1 | 1.000000 | 0.00000 | 0.00000 | {"1": 3000} |
-| Triton, batching enabled | 17 | 4 | 1 | 1.000000 | 0.00000 | 0.00000 | {"1": 6120} |
-| Triton, batching enabled | 24 | 4 | 1 | 1.000000 | 0.00000 | 0.00000 | {"1": 8640} |
-| Triton, batching enabled | 33 | 4 | 1 | 1.000000 | 0.00000 | 0.00000 | {"1": 11880} |
-| Triton, batching enabled | 41 | 4 | 1 | 1.000000 | 0.00000 | 0.00000 | {"1": 14760} |
+| BentoML с пакетированием | 4 | 8 | 1 | 1.000000 | 0.00000 | 0.00000 | {"1": 3000} |
+| BentoML с пакетированием | 8 | 8 | 1 | 1.000000 | 0.00000 | 0.00000 | {"1": 3000} |
+| BentoML с пакетированием | 17 | 8 | 1 | 1.000000 | 0.00000 | 0.00000 | {"1": 6120} |
+| BentoML с пакетированием | 24 | 8 | 2 | 1.000232 | 0.02315 | 0.04630 | {"1": 8636, "2": 2} |
+| BentoML с пакетированием | 33 | 8 | 1 | 1.000000 | 0.00000 | 0.00000 | {"1": 11880} |
+| BentoML с пакетированием | 41 | 8 | 2 | 1.000407 | 0.04067 | 0.08130 | {"1": 14748, "2": 6} |
+| Triton с пакетированием | 4 | 4 | 1 | 1.000000 | 0.00000 | 0.00000 | {"1": 3000} |
+| Triton с пакетированием | 8 | 4 | 1 | 1.000000 | 0.00000 | 0.00000 | {"1": 3000} |
+| Triton с пакетированием | 17 | 4 | 1 | 1.000000 | 0.00000 | 0.00000 | {"1": 6120} |
+| Triton с пакетированием | 24 | 4 | 1 | 1.000000 | 0.00000 | 0.00000 | {"1": 8640} |
+| Triton с пакетированием | 33 | 4 | 1 | 1.000000 | 0.00000 | 0.00000 | {"1": 11880} |
+| Triton с пакетированием | 41 | 4 | 1 | 1.000000 | 0.00000 | 0.00000 | {"1": 14760} |
 
-Across all main loads, Triton batching enabled has 47,400 size-one executions and no multi-image execution. BentoML batching enabled has 47,392 executions for 47,400 images: 47,384 size-one executions and eight size-two executions. Configured caps of 4 and 8 were never reached. All three unbatched implementations have size-one executions exclusively.
+Во всей основной серии у Triton с включённым пакетированием было 47 400 одиночных выполнений и ни одного выполнения нескольких изображений вместе. У BentoML с включённым пакетированием было 47 392 выполнения на 47 400 изображений: 47 384 одиночных и восемь пар. Настроенные максимумы 4 и 8 не достигались. Во всех трёх режимах без пакетирования наблюдались только одиночные выполнения.
 
-Mean batch size is execution weighted: total images / total executions. The percentage of multi-image executions counts executions; the image-weighted percentage counts images handled by such executions. The histogram table pools counts across the three repeats at each rate, while `batches_per_run.csv` retains the individual runs. This pooled counter statistic is distinct from a median of per-run latency metrics.
+Средний размер пакета взвешен по выполнениям: общее число изображений делится на число выполнений. Доля многокадровых выполнений считается по выполнениям; доля изображений в таких пакетах — по изображениям. В таблице гистограммы суммируются по трём повторам каждого уровня нагрузки; отдельные прогоны сохранены в `batches_per_run.csv`. Такая агрегация счётчиков отличается от медианы метрик задержки отдельных прогонов.
 
-Within-framework p95 comparisons (difference of median per-run metrics):
+Сравнение p95 внутри фреймворков: разность медиан метрик отдельных прогонов.
 
-| Framework | Rate /s | Unbatched p95 ms | Batching-enabled p95 ms | Difference ms | Relative change |
+| Фреймворк | Нагрузка, 1/с | p95 без пакетов, мс | p95 с пакетами, мс | Разность, мс | Изменение |
 | --- | --- | --- | --- | --- | --- |
 | triton | 4 | 30.77 | 36.17 | +5.40 | +17.55% |
 | triton | 8 | 31.15 | 36.40 | +5.25 | +16.86% |
@@ -105,41 +106,41 @@ Within-framework p95 comparisons (difference of median per-run metrics):
 | bentoml | 33 | 39.39 | 40.29 | +0.90 | +2.27% |
 | bentoml | 41 | 51.29 | 65.61 | +14.32 | +27.91% |
 
-At 41 requests/s, enabling batching changes Triton p95 from 41.74 to 42.08 ms (+0.34 ms, +0.81%) and BentoML p95 from 51.29 to 65.61 ms (+14.32 ms, +27.91%). Neither mode extends the tested passing rate beyond its unbatched baseline. Paired per-repetition values and throughput/error changes are retained in `batching_effect_per_repeat.csv`; the tiny Triton difference should not be treated as a strong statistically established regression.
+При 41 запросе/с включение пакетирования меняет p95 Triton с 41,74 до 42,08 мс (+0,34 мс, +0,81%), BentoML — с 51,29 до 65,61 мс (+14,32 мс, +27,91%). Ни один режим не расширил проверенный диапазон успешной работы относительно своей базы без пакетирования. Парные значения повторов и изменения пропускной способности и ошибок сохранены в `batching_effect_per_repeat.csv`. Малую разницу Triton не следует трактовать как уверенно установленное статистическое ухудшение.
 
-The main matrix establishes no batching throughput gain in this tested workload. Since almost every execution remains size one, it does not measure the performance of sustained large batches. Enabled batching may add scheduling/waiting costs without producing groups, but the measurements do not isolate an exact cost decomposition or prove the reason batching rarely occurs. Higher pilot-load observations are not mixed into the main comparison. No additional high-rate series was run because the pilot rejected those common endpoints for generator timing.
+Основная серия не показала выигрыша пропускной способности от пакетирования при этой нагрузке. Почти все выполнения одиночные, поэтому устойчивая обработка крупных пакетов не исследована. Включённое пакетирование может добавлять ожидание и работу диспетчера, не формируя группы, но эти измерения не дают точного разложения затрат и не доказывают причину редкого объединения запросов. Данные более высоких пилотных нагрузок не смешиваются с основными. Дополнительную высоконагруженную серию не запускали: общие верхние точки пилота не прошли требования к своевременности генератора.
 
-![Observed batch behavior](batching.png)
+![Фактические размеры пакетов](batching.png)
 
-## Passing rates and queue evidence
+## Проверенные уровни нагрузки и очередь
 
-| Configuration | Highest tested passing rate /s | Next tested failing rate /s | Interpretation |
+| Конфигурация | Наибольшая успешная нагрузка, 1/с | Следующая неуспешная точка, 1/с | Интерпретация |
 | --- | --- | --- | --- |
-| FastAPI | 33.0 | 41.0 | tested pass/fail bracket |
-| Triton, unbatched | 41.0 | not reached | lower bound only |
-| BentoML, unbatched | 41.0 | not reached | lower bound only |
-| Triton, batching enabled | 41.0 | not reached | lower bound only |
-| BentoML, batching enabled | 41.0 | not reached | lower bound only |
+| FastAPI | 33.0 | 41.0 | между проверенными успешной и неуспешной точками |
+| Triton без пакетирования | 41.0 | не достигнута | только нижняя оценка |
+| BentoML без пакетирования | 41.0 | не достигнута | только нижняя оценка |
+| Triton с пакетированием | 41.0 | не достигнута | только нижняя оценка |
+| BentoML с пакетированием | 41.0 | не достигнута | только нижняя оценка |
 
-FastAPI has an observed pass at 33 and failure at 41 requests/s, rather than an exactly located capacity boundary. The four other modes pass at the top of the grid, giving a lower bound of 41 requests/s on short-run SLO compliance. No server-level queue measurements or long soak tests establish indefinite sustainability.
+У FastAPI наблюдается успешная работа при 33 и нарушение условий при 41 запросе/с; точный предел между этими точками не найден. Остальные четыре режима проходят на верхней точке сетки: 41 запрос/с — нижняя оценка нагрузки, при которой они выполняют SLO в коротких прогонах. Без серверных метрик очереди и длительных испытаний нельзя утверждать неограниченно долгую устойчивость.
 
-For every run, the first/final-third client pending medians, the frozen tolerance and the per-10-second peak-pending trajectories are retained in `recomputed_runs.json`. All 87 SLO-passing runs also pass the frozen pending check. At 41 requests/s, each of the four other modes has a first/final pending median of 2 → 2 in every repeat, while the three FastAPI runs show growth:
+Для каждого прогона в `recomputed_runs.json` сохранены медианы числа ожидающих запросов в первой и последней трети окна, зафиксированный допуск и максимумы по 10-секундным интервалам. Все 87 прогонов, выполнивших SLO, проходят и эту проверку очереди. При 41 запросе/с во всех повторах четырёх остальных режимов медиана составляет 2 → 2; у FastAPI число ожидающих запросов растёт:
 
-| Cell | Repeat | Run ID | p95 ms | Failures % | In-window completions/s | Pending first → last third |
+| Ячейка | Повтор | Идентификатор прогона | p95, мс | Ошибки, % | Успешных ответов/с внутри окна | Ожидание: первая → последняя треть |
 | --- | --- | --- | --- | --- | --- | --- |
 | 28 | 1 | attempt-01-71d97b7eea | 1871.14 | 41.12 | 24.14 | 25 → 82 |
 | 56 | 2 | attempt-01-9573a9fa04 | 1851.68 | 10.28 | 36.62 | 5 → 70 |
 | 89 | 3 | attempt-01-6f8da3bd86 | 1842.96 | 27.42 | 29.67 | 9 → 79 |
 
-The corresponding FastAPI counter deltas each report 4,920 model calls, even though only 2,897, 4,414 and 3,571 client operations respectively succeeded. A timeout is not a server-computation cancellation guarantee; counter snapshots taken after drainage can include work that was unsuccessful or late from the client's perspective. The histograms are not used to erase the measured timeouts or certify server backlog stability.
+Приращения счётчиков FastAPI в каждом таком прогоне показывают 4 920 вызовов модели, хотя успешно завершились соответственно 2 897, 4 414 и 3 571 клиентская операция. Тайм-аут не гарантирует отмену серверного вычисления: снимок после ожидания может включать работу, запоздавшую или неуспешную с точки зрения клиента. Гистограммы не используются для исключения тайм-аутов или подтверждения стабильности серверной очереди.
 
-![Pending request trajectories](pending.png)
+![Число ожидающих запросов во времени](pending.png)
 
-## Repetition variability
+## Разброс между повторами
 
-All figures show the median of three per-run metrics with a minimum–maximum band, except the explicitly pooled batch histograms and the individual pending trajectories. The percentiles are never described as percentiles of a pooled request population.
+Графики показывают медиану метрик трёх прогонов и диапазон минимум–максимум. Исключения явно обозначены: суммарные гистограммы пакетов и отдельные траектории ожидающих запросов. Перцентили отдельных прогонов не выдаются за перцентили объединённой выборки запросов.
 
-| Configuration | Rate /s | Median p95 ms | p95 min–max ms | Failure min–max % | SLO passes |
+| Конфигурация | Нагрузка, 1/с | Медиана p95, мс | Диапазон p95, мс | Диапазон ошибок, % | Прошли SLO |
 | --- | --- | --- | --- | --- | --- |
 | FastAPI | 4 | 82.84 | 80.91–84.71 | 0.00–0.00 | 3/3 |
 | FastAPI | 8 | 81.44 | 80.96–82.12 | 0.00–0.00 | 3/3 |
@@ -147,51 +148,51 @@ All figures show the median of three per-run metrics with a minimum–maximum ba
 | FastAPI | 24 | 89.05 | 88.39–137.95 | 0.00–0.00 | 3/3 |
 | FastAPI | 33 | 144.49 | 112.19–146.46 | 0.00–0.00 | 3/3 |
 | FastAPI | 41 | 1851.68 | 1842.96–1871.14 | 10.28–41.12 | 0/3 |
-| Triton, unbatched | 4 | 30.77 | 30.64–30.82 | 0.00–0.00 | 3/3 |
-| Triton, unbatched | 8 | 31.15 | 30.78–31.15 | 0.00–0.00 | 3/3 |
-| Triton, unbatched | 17 | 31.34 | 31.04–31.39 | 0.00–0.00 | 3/3 |
-| Triton, unbatched | 24 | 31.87 | 31.61–32.03 | 0.00–0.00 | 3/3 |
-| Triton, unbatched | 33 | 33.14 | 33.08–33.26 | 0.00–0.00 | 3/3 |
-| Triton, unbatched | 41 | 41.74 | 41.36–41.93 | 0.00–0.00 | 3/3 |
-| BentoML, unbatched | 4 | 36.33 | 36.13–36.81 | 0.00–0.00 | 3/3 |
-| BentoML, unbatched | 8 | 36.15 | 35.74–36.51 | 0.00–0.00 | 3/3 |
-| BentoML, unbatched | 17 | 36.55 | 36.54–36.74 | 0.00–0.00 | 3/3 |
-| BentoML, unbatched | 24 | 36.96 | 36.48–37.12 | 0.00–0.00 | 3/3 |
-| BentoML, unbatched | 33 | 39.39 | 39.02–39.52 | 0.00–0.00 | 3/3 |
-| BentoML, unbatched | 41 | 51.29 | 50.28–51.92 | 0.00–0.00 | 3/3 |
-| Triton, batching enabled | 4 | 36.17 | 36.12–36.79 | 0.00–0.00 | 3/3 |
-| Triton, batching enabled | 8 | 36.40 | 36.18–36.57 | 0.00–0.00 | 3/3 |
-| Triton, batching enabled | 17 | 36.14 | 35.85–36.39 | 0.00–0.00 | 3/3 |
-| Triton, batching enabled | 24 | 36.50 | 36.48–36.60 | 0.00–0.00 | 3/3 |
-| Triton, batching enabled | 33 | 46.36 | 46.12–46.42 | 0.00–0.00 | 3/3 |
-| Triton, batching enabled | 41 | 42.08 | 41.93–43.42 | 0.00–0.00 | 3/3 |
-| BentoML, batching enabled | 4 | 36.80 | 36.79–36.99 | 0.00–0.00 | 3/3 |
-| BentoML, batching enabled | 8 | 36.82 | 36.82–37.18 | 0.00–0.00 | 3/3 |
-| BentoML, batching enabled | 17 | 37.20 | 37.03–37.50 | 0.00–0.00 | 3/3 |
-| BentoML, batching enabled | 24 | 37.79 | 37.23–38.20 | 0.00–0.00 | 3/3 |
-| BentoML, batching enabled | 33 | 40.29 | 40.24–40.51 | 0.00–0.00 | 3/3 |
-| BentoML, batching enabled | 41 | 65.61 | 53.61–67.31 | 0.00–0.00 | 3/3 |
+| Triton без пакетирования | 4 | 30.77 | 30.64–30.82 | 0.00–0.00 | 3/3 |
+| Triton без пакетирования | 8 | 31.15 | 30.78–31.15 | 0.00–0.00 | 3/3 |
+| Triton без пакетирования | 17 | 31.34 | 31.04–31.39 | 0.00–0.00 | 3/3 |
+| Triton без пакетирования | 24 | 31.87 | 31.61–32.03 | 0.00–0.00 | 3/3 |
+| Triton без пакетирования | 33 | 33.14 | 33.08–33.26 | 0.00–0.00 | 3/3 |
+| Triton без пакетирования | 41 | 41.74 | 41.36–41.93 | 0.00–0.00 | 3/3 |
+| BentoML без пакетирования | 4 | 36.33 | 36.13–36.81 | 0.00–0.00 | 3/3 |
+| BentoML без пакетирования | 8 | 36.15 | 35.74–36.51 | 0.00–0.00 | 3/3 |
+| BentoML без пакетирования | 17 | 36.55 | 36.54–36.74 | 0.00–0.00 | 3/3 |
+| BentoML без пакетирования | 24 | 36.96 | 36.48–37.12 | 0.00–0.00 | 3/3 |
+| BentoML без пакетирования | 33 | 39.39 | 39.02–39.52 | 0.00–0.00 | 3/3 |
+| BentoML без пакетирования | 41 | 51.29 | 50.28–51.92 | 0.00–0.00 | 3/3 |
+| Triton с пакетированием | 4 | 36.17 | 36.12–36.79 | 0.00–0.00 | 3/3 |
+| Triton с пакетированием | 8 | 36.40 | 36.18–36.57 | 0.00–0.00 | 3/3 |
+| Triton с пакетированием | 17 | 36.14 | 35.85–36.39 | 0.00–0.00 | 3/3 |
+| Triton с пакетированием | 24 | 36.50 | 36.48–36.60 | 0.00–0.00 | 3/3 |
+| Triton с пакетированием | 33 | 46.36 | 46.12–46.42 | 0.00–0.00 | 3/3 |
+| Triton с пакетированием | 41 | 42.08 | 41.93–43.42 | 0.00–0.00 | 3/3 |
+| BentoML с пакетированием | 4 | 36.80 | 36.79–36.99 | 0.00–0.00 | 3/3 |
+| BentoML с пакетированием | 8 | 36.82 | 36.82–37.18 | 0.00–0.00 | 3/3 |
+| BentoML с пакетированием | 17 | 37.20 | 37.03–37.50 | 0.00–0.00 | 3/3 |
+| BentoML с пакетированием | 24 | 37.79 | 37.23–38.20 | 0.00–0.00 | 3/3 |
+| BentoML с пакетированием | 33 | 40.29 | 40.24–40.51 | 0.00–0.00 | 3/3 |
+| BentoML с пакетированием | 41 | 65.61 | 53.61–67.31 | 0.00–0.00 | 3/3 |
 
-FastAPI at 41 requests/s has failure fractions ranging from 10.28% to 41.12%, yet all three runs consistently fail and accumulate pending work. Below overload, its p95 at 17 and 24 requests/s is not monotonically ordered; the three-run ranges are retained above. Three repeats do not establish a smooth response curve or a precise cause for this variation. No thermal sensors or controlled frequency traces are available for causal attribution.
+У FastAPI при 41 запросе/с доля ошибок меняется от 10,28% до 41,12%, однако все три повтора нарушают условия и накапливают ожидающие запросы. До перегрузки p95 на уровнях 17 и 24 запроса/с не упорядочен монотонно; диапазоны трёх повторов приведены выше. Трёх повторов недостаточно для уверенного вывода о гладкой зависимости или точной причине вариации. Данных температурных датчиков и контролируемых частот нет.
 
-BentoML batching enabled at 41 requests/s has p95 53.61–67.31 ms, whereas its unbatched counterpart has p95 50.28–51.92 ms. Unbatched Triton at 41 spans 41.36–41.93 ms; batching enabled spans 41.93–43.42 ms. These ranges describe this sample, not population confidence intervals.
+У BentoML с пакетированием при 41 запросе/с p95 составляет 53,61–67,31 мс, без пакетирования — 50,28–51,92 мс. У Triton без пакетирования — 41,36–41,93 мс, с пакетированием — 41,93–43,42 мс. Это диапазоны наблюдаемой выборки, а не доверительные интервалы генеральной совокупности.
 
-## Direct inference reference
+## Прямой инференс без HTTP
 
-The nine direct trials were also recalculated from 9,000 saved call durations and matched their saved summaries. All recorded maximum absolute output deviations are zero. See `direct_audit.json` and `direct.csv`.
+Девять прямых прогонов пересчитаны по 9 000 сохранённых длительностей вызовов и совпали с исходными сводками. Во всех записях максимальное абсолютное отклонение выходов от эталона равно нулю. См. `direct_audit.json` и `direct.csv`.
 
-| ORT intra-op threads | Median p50 ms | Median p95 ms | Sequential images/s |
+| Потоки ORT intra-op | Медиана p50, мс | Медиана p95, мс | Последовательный инференс, изображений/с |
 | --- | --- | --- | --- |
 | 1 | 30.706 | 32.635 | 32.382 |
 | 2 | 16.140 | 17.380 | 61.437 |
 | 4 | 9.484 | 16.141 | 87.476 |
 
-This reference measures one sequential session and inference-call time only, under the same service quota. It is not a sixth HTTP implementation. The 1-thread p95 of 32.635 ms and 2-thread p95 of 17.380 ms contextualize the selected layouts, but subtracting them from independent HTTP p95 values does not give exact framework or transport overhead. Concurrent sessions can change model runtime.
+Этот ориентир измеряет только вызов инференса одной сессии с последовательной подачей изображений при той же квоте сервиса. Он не является шестым HTTP-сервисом. P95 32,635 мс для одного потока и 17,380 мс для двух помогают интерпретировать конфигурации, но их вычитание из независимых HTTP-перцентилей не даёт точных накладных расходов фреймворка или транспорта. Параллельные сессии могут менять время вычисления модели.
 
-## Practical setup and limitations
+## Практическая настройка и ограничения
 
-The implemented FastAPI path defines a request schema, lifecycle initialization, worker-local model and inference route. BentoML uses its service/worker API and native batch dispatcher; the shared model instrumentation verifies actual batches. Triton requires a model repository, explicit CPU instances, backend options, batching configuration and native inference protocol adapter. All require common orchestration, correctness checks and resource limits. Setup effort was not timed; this implementation evidence does not support a numerical productivity ranking.
+Реализация FastAPI задаёт схему запроса, инициализацию модели при старте, отдельную модель в каждом процессе и маршрут инференса. BentoML использует API сервисов и процессов и нативный диспетчер пакетов; общие счётчики подтверждают фактические размеры. Triton требует репозитория модели, явных CPU-инстансов, параметров backend, конфигурации пакетирования и адаптера нативного протокола. Всем решениям нужны оркестрация, проверки корректности и лимиты ресурсов. Время настройки не измерялось; численное сравнение трудозатрат не обосновано.
 
-Findings apply to one FP32 model, this CPU/laptop, Windows/WSL2 containers, the selected versions/layouts, JSON transport and a constant-rate deterministic input schedule. Native runtime builds can differ despite nominal release matching. Three repetitions, finite 120–250 s measurements and a coarse rate grid limit precision. Randomized ordering, AC power and recovery reduce some environmental variation, but host isolation, CPU frequency and thermals are not fully controlled. Real server queue state is unavailable. Rare observed batches leave large-batch behavior untested. Binary transport, burst arrivals, other models and GPUs require separate experiments.
+Выводы ограничены одной FP32-моделью, данным ноутбуком и CPU, Windows/WSL2, выбранными версиями и конфигурациями, JSON и постоянной интенсивностью с детерминированной последовательностью входов. Нативные сборки могут различаться при одинаковых номерах версий. Три повтора, окна 120–250 с и крупный шаг нагрузки ограничивают точность. Случайный порядок, питание от сети и восстановление снижают часть внешних влияний, но изоляция хоста, частоты и температура полностью не контролировались. Реальная серверная очередь недоступна. Редкие пакеты оставляют поведение крупных пакетов непроверенным. Бинарный транспорт, всплески нагрузки, другие модели и GPU требуют отдельных экспериментов.
 
-The evidence supports a lower-latency configured Triton path, a passing BentoML path, and FastAPI overload at 41 requests/s in this setup. It does not establish a universal framework ranking, an exact maximum capacity for the other modes, or a general absence of CPU batching benefits.
+Данные подтверждают меньшую задержку настроенного пути Triton, выполнение условий BentoML и перегрузку FastAPI при 41 запросе/с в этом окружении. Они не устанавливают универсальный рейтинг фреймворков, точный максимум остальных режимов или общее отсутствие пользы пакетирования на CPU.

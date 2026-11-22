@@ -13,10 +13,10 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'results/analysis/resnet18-cpu-json-v1'
 LABELS = {
     'fastapi_no_batch': 'FastAPI',
-    'bentoml_no_batch': 'BentoML без batching',
-    'triton_no_batch': 'Triton без batching',
-    'bentoml_batch': 'BentoML batching',
-    'triton_batch': 'Triton batching',
+    'bentoml_no_batch': 'BentoML без пакетирования',
+    'triton_no_batch': 'Triton без пакетирования',
+    'bentoml_batch': 'BentoML с пакетированием',
+    'triton_batch': 'Triton с пакетированием',
 }
 
 
@@ -140,7 +140,7 @@ def main():
     axes[0].set_title('Средний размер выполнения модели')
     axes[0].set_ylabel('Изображений на выполнение')
     axes[0].ticklabel_format(axis='y', style='plain', useOffset=False)
-    axes[1].set_title('Выполнения с размером batch > 1')
+    axes[1].set_title('Выполнения с размером пакета > 1')
     axes[1].set_ylabel('Доля выполнений, %')
     fig.legend(*axes[0].get_legend_handles_labels(), loc='lower center', ncol=2, frameon=False)
     fig.suptitle('Фактическое пакетирование в основной серии', fontsize=16)
@@ -171,7 +171,7 @@ def main():
     from matplotlib.lines import Line2D
     axes[1].legend([Line2D([], [], color=c) for c in colors[1:]], list(LABELS.values())[1:], frameon=False, fontsize=9)
     fig.suptitle('Клиентская очередь при 41 запросе/с — все три повтора', fontsize=16)
-    fig.text(.5, .045, 'Сплошная / штриховая / пунктирная линия: повторы 1 / 2 / 3. Серверный backlog напрямую не измерен.', ha='center', fontsize=9)
+    fig.text(.5, .045, 'Сплошная / штриховая / пунктирная линия: повторы 1 / 2 / 3. Серверная очередь напрямую не измерена.', ha='center', fontsize=9)
     fig.tight_layout(rect=(0, .08, 1, .94))
     fig.savefig(OUT/'pending.png', dpi=170)
     plt.close(fig)

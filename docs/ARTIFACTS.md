@@ -1,32 +1,32 @@
-# Artifact inventory and local preservation
+# Состав материалов и локальное хранение
 
-No final material has been uploaded by this workflow. Source, generated figures and tables are tracked locally; original measurements and prepared binary inputs remain outside Git. Run `python -m scripts.package_artifacts` after the final local commit to create a self-contained evidence ZIP under `.local/final/`.
+Итоговые материалы не загружались во внешние хранилища. Код, графики и таблицы сохранены в локальном Git; исходные измерения и подготовленные бинарные входы хранятся вне Git. После итогового локального коммита выполните `python -m scripts.package_artifacts`, чтобы создать ZIP со всеми материалами в `.local/final/`.
 
-| Location | Contents | Storage |
+| Расположение | Содержимое | Хранение |
 | --- | --- | --- |
-| `configs/frozen/` | Exact environment, images, hashes, layouts, rules and trial order | Git and archive |
-| `services/`, `common/`, `benchmark/`, `scripts/`, `requirements/` | Implemented source and pinned dependencies | Git and archive |
-| `results/analysis/resnet18-cpu-json-v1/` | Report, five figures, per-run/grouped metrics, source hashes, batch histograms, capacity evidence, direct audit | Git and archive |
-| `results/main/resnet18-cpu-json-v1/` | Campaign snapshot, all 90 original attempts, request/arrival/resource JSONL, counters, manifests and logs | Local raw files and archive |
-| `results/direct/` | Nine trials, 9,000 call times, metadata and logs | Local raw files and archive |
-| `results/pilot/` | All candidates, selection plans, transport profiles and failed/invalid endpoints | Local raw files and archive |
-| `results/probe/` | Harness diagnostics and frozen preflight evidence | Local raw files and archive |
-| `results/reproduction/` | Fresh-checkout reproduction logs and complete diagnostic attempt | Local raw files and archive |
-| `artifacts/model/`, `artifacts/corpus/`, `artifacts/checks/` | Prepared model/tensors, references, acquisition/preprocessing manifests and correctness reports | Local files and archive |
-| `source.bundle` (inside archive) | Full local Git history including measured revisions | Archive |
+| `configs/frozen/` | Окружение, образы, хеши, конфигурации, критерии и порядок прогонов | Git и архив |
+| `services/`, `common/`, `benchmark/`, `scripts/`, `requirements/` | Реализованный код и закреплённые зависимости | Git и архив |
+| `results/analysis/resnet18-cpu-json-v1/` | Отчёт, пять графиков, метрики прогонов и сводки, хеши, гистограммы пакетов, границы нагрузки, проверка прямого инференса | Git и архив |
+| `results/main/resnet18-cpu-json-v1/` | Снимок серии, все 90 исходных прогонов, JSONL запросов, расписаний и ресурсов, счётчики, манифесты и журналы | Локальные исходные файлы и архив |
+| `results/direct/` | Девять прогонов, 9 000 длительностей вызовов, метаданные и журналы | Локальные исходные файлы и архив |
+| `results/pilot/` | Все кандидаты, планы выбора, профили транспорта, неуспешные и недействительные граничные проверки | Локальные исходные файлы и архив |
+| `results/probe/` | Диагностика генератора и предварительная проверка зафиксированного окружения | Локальные исходные файлы и архив |
+| `results/reproduction/` | Журналы проверки в чистой копии кода и полный диагностический прогон | Локальные исходные файлы и архив |
+| `artifacts/model/`, `artifacts/corpus/`, `artifacts/checks/` | Модель, тензоры, эталонные выходы, происхождение и предобработка данных, проверки корректности | Локальные файлы и архив |
+| `source.bundle` внутри архива | Полная локальная история Git, включая ревизии измерений | Архив |
 
-The archive excludes `.venv`, `.local` scratch checkouts, original image/download caches, Docker images, credentials, and local planning/environment notes. No external retrieval URL is claimed because publication is deferred. Anyone with only the Git source can inspect the generated results but needs this archive (or the original local raw folders) to rerun request-level analysis.
+Исключены `.venv`, временные копии `.local`, кеши исходных изображений и загрузок, образы Docker, учётные данные и локальные рабочие заметки. Внешней ссылки для скачивания нет: публикация отложена. Копия только из Git позволяет изучить графики и таблицы, но для анализа отдельных запросов нужен этот архив или исходные локальные папки.
 
-## Verify and restore
+## Проверка и восстановление
 
-The packaging command prints the actual archive path, size, source revision and SHA-256. Beside the ZIP it saves `.sha256` and `.manifest.json` files. The JSON inventory records every member's relative path, byte count and SHA-256. Packaging checks the original main files against the analysis audit, verifies Git-bundle integrity, tests ZIP CRCs and hashes every member after compression.
+Команда упаковки выводит фактический путь архива, размер, ревизию кода и SHA-256. Рядом с ZIP сохраняются `.sha256` и `.manifest.json`. JSON-опись содержит относительный путь каждого файла, размер и SHA-256. При упаковке исходные основные записи сверяются с проверкой анализа, проверяются целостность Git bundle, CRC ZIP и SHA-256 каждого файла после сжатия.
 
-Before restoration, in PowerShell:
+Порядок восстановления в PowerShell:
 
-1. Assign the actual saved archive path to `$artifactZip` and compare `(Get-FileHash -LiteralPath $artifactZip -Algorithm SHA256).Hash` with the sibling `.sha256` file.
-2. Use `Expand-Archive -LiteralPath $artifactZip -DestinationPath .local/restored-evidence` in an empty destination. Preserve existing original folders rather than extracting over them.
-3. To recover Git history, run `git clone .local/restored-evidence/source.bundle .local/restored-project`. This is a local clone and does not contact GitHub.
-4. Copy the restored `artifacts/model`, `artifacts/corpus`, `artifacts/checks`, and raw `results/main`, `results/direct`, `results/pilot`, `results/probe`, `results/reproduction` directories into their matching locations under `.local/restored-project`. Source code and generated report/figures are already in the Git clone.
-5. Create the Python environment there using `requirements/analysis.txt`, then run the analysis commands in the README. The frozen serving check also needs the original Docker image IDs and the recorded host environment; those images are not in this ZIP.
+1. Запишите фактический путь ZIP в `$artifactZip`. Сравните `(Get-FileHash -LiteralPath $artifactZip -Algorithm SHA256).Hash` со значением в соседнем файле `.sha256`.
+2. Выполните `Expand-Archive -LiteralPath $artifactZip -DestinationPath .local/restored-evidence` в пустую папку. Не распаковывайте поверх существующих исходных результатов.
+3. Восстановите историю Git: `git clone .local/restored-evidence/source.bundle .local/restored-project`. Клонирование локальное, обращения к GitHub нет.
+4. Скопируйте восстановленные `artifacts/model`, `artifacts/corpus`, `artifacts/checks` и исходные папки `results/main`, `results/direct`, `results/pilot`, `results/probe`, `results/reproduction` в соответствующие места внутри `.local/restored-project`. Код и готовые отчёт с графиками уже содержатся в клонированном Git.
+5. Создайте там Python-окружение с `requirements/analysis.txt` и выполните команды анализа из README. Для зафиксированной проверки сервисов дополнительно нужны исходные ID образов Docker и записанное окружение хоста; сами образы в ZIP не входят.
 
-The original model export and input acquisition can also be rerun with the pinned preparation dependencies and fixed checksums. That regenerates model/input artifacts, not the historical request timings. Historical measurements must come from preserved evidence; rerunning a benchmark produces a new measurement series.
+Модель и входы можно также повторно подготовить с закреплёнными зависимостями и фиксированными контрольными суммами. Это восстанавливает модель и данные, но не исторические времена запросов. Измерения восстанавливаются из сохранённых записей; новый запуск эксперимента создаёт новую серию измерений.
